@@ -55,7 +55,7 @@ Q = Q.merge(N[["Country", "Month"] + CF], on=["Country", "Month"], how="left")
 g = Q.groupby("Period"); mr = g.Spillover_Reception.mean(); z = (mr - mr.mean()) / mr.std()
 for c in CF:
     cc = g.apply(lambda d: d[c].corr(d.Spillover_Reception)).dropna(); zz = z.loc[cc.index]
-    mm = sm.OLS(cc, sm.add_constant(zz)).fit(cov_type="HAC", cov_kwds={"maxlags": 24})
+    mm = sm.OLS(cc, sm.add_constant(zz)).fit(cov_type="HAC", cov_kwds={"maxlags": 12})
     obs = np.polyfit(zz, cc, 1)[0]; sl = [np.polyfit(np.roll(zz.values, s), cc.values, 1)[0] for s in range(12, len(zz) - 12)]
     say(f"  {c:14s} slope {mm.params.iloc[1]:+.3f} (HAC p {mm.pvalues.iloc[1]:.3f}; permutation p {np.mean(np.abs(sl) >= abs(obs)):.3f}); mean monthly corr {cc.mean():+.3f}")
 

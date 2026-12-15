@@ -1,0 +1,16 @@
+== 1. Table 6.4, partial r with weekly reception given regional means (n = 18)
+  Coreness_Z               -0.076
+  Network_Coreness         +0.042
+  Degree_Gini_Z            -0.315
+  Degree_Gini              -0.270
+  kappa                    -0.034
+  gateway_centrality       +0.380
+  eca_capres               +0.198
+  freeman_centralization   +0.024
+  mean_abs_corr            +0.064
+  Market_Integration       +0.446
+
+== 2. Section 6.11, firm-level regression by fixed-effect structure (SE clustered by event)
+  FE country x event            own exposure b1 -0.0660 (p 0.002) | neighbour b2 -0.0294 (one-sided p 0.114) | n 26684
+  FE sector x event             own exposure b1 -0.0170 (p 0.278) | neighbour b2 +0.0263 (one-sided p 0.868) | n 26684
+  FE country x sector x event   own exposure b1 +0.0007 (p 0.975) | neighbour b2 -0.0197 (one-sided p 0.195) | n 26684

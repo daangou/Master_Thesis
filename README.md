@@ -44,6 +44,7 @@ Appendix A of the thesis lists the script behind every table and figure. In shor
 | Out-of-sample test (§6.10.3) | `Code/34_h1r_out_of_sample.py` | console |
 | Table 6.10 (firm level) | `Code/40_dump_networks.py`, `Code/41_firm_fomc.py` | `Results/firm_fomc/` |
 | Table 6.11 | `Analysis/a50_robustness_table.py` | `Analysis/A2/a50_robustness_table.txt` |
+| Table 6.4 (column "region"), firm level within country, sector and event (§6.11) | `Analysis/a51_supplementary.py` | `Analysis/A2/a51_supplementary.txt` |
 | Table 6.12 | `Code/03_network_panel.py` (`--stars-beta`, `--window`), `Analysis/a41_construction_sensitivity.py` | `Analysis/A2/a41_sensitivity.txt` |
 | Figure 6.5, equivalence bounds | `Analysis/a43_bounds_speccurve.py` | `Analysis/A2/a43_output.txt` |
 | Absorption ratio (§6.3) | `Analysis/a44_common_factor.py` | `Analysis/A2/a44_common_factor.txt` |

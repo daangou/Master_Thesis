@@ -10,7 +10,8 @@ at nominal 5%:
 Noise is constant within country, so xW = 0 and the Mundlak regression reduces
 to the month-demeaned outcome on the country-level regressor.
 
-Run: python Analysis/a45_placebo_inference.py [--draws 300 --boot 399]
+Run: python Analysis/a45_placebo_inference.py [--draws 600 --boot 399]
+Writes Analysis/A2/a45_placebo_inference.txt (the thesis reports the 600-draw run).
 """
 import argparse, math
 import numpy as np, pandas as pd
@@ -20,7 +21,7 @@ WEBB = np.array([-np.sqrt(1.5), -1, -np.sqrt(.5), np.sqrt(.5), 1, np.sqrt(1.5)])
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--panel", default="Data/panel_A2_N20_weekly.csv")
-ap.add_argument("--draws", type=int, default=300)
+ap.add_argument("--draws", type=int, default=600)
 ap.add_argument("--boot", type=int, default=399)
 ap.add_argument("--seed", type=int, default=2026)
 a = ap.parse_args()
@@ -32,7 +33,7 @@ y = (P.Spillover_Reception - P.groupby("Month").Spillover_Reception.transform("m
 codes, C = pd.factorize(P.Country); G = len(C)
 mon = pd.factorize(P.Month)[0]
 ybar = P.groupby("Country").Spillover_Reception.mean().reindex(C).to_numpy()
-print(f"{len(P)} country-months, {G} countries")
+out = [f"{len(P)} country-months, {G} countries, {a.draws} draws, {a.boot} bootstrap replications, seed {a.seed}"]; print(out[0])
 
 def month_demean(v):
     s = np.bincount(mon, v); n = np.bincount(mon); return v - (s / n)[mon]
@@ -60,4 +61,5 @@ for d in range(a.draws):
     rej["means"] += 2 * stats.t.sf(abs(t), G - 2) < 0.05
 for k, n in rej.items():
     p = n / a.draws
-    print(f"{k:9s} rejection rate {p:.3f}  (MC s.e. {math.sqrt(p*(1-p)/a.draws):.3f})")
+    out.append(f"{k:9s} rejection rate {p:.3f}  (MC s.e. {math.sqrt(p*(1-p)/a.draws):.3f})"); print(out[-1])
+open("Analysis/A2/a45_placebo_inference.txt", "w").write("\n".join(out) + "\n")

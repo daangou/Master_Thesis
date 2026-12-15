@@ -80,12 +80,13 @@ ANALYSIS = [
      "Results/sens_beta005.csv", "Results/sens_beta015.csv", "Results/sens_win500.csv"],
     ["Analysis/a43_bounds_speccurve.py"],
     ["Analysis/a44_common_factor.py"],
-    ["Analysis/a45_placebo_inference.py"],
+    ["Analysis/a45_placebo_inference.py", "--draws", "600"],
     ["Analysis/a46_contagion_per_sender.py"],
     ["Analysis/a47_regime_lags.py"],
     ["Analysis/a48_null_degeneracy.py"],
     ["Analysis/a49_gateway_permutation.py"],
     ["Analysis/a50_robustness_table.py"],
+    ["Analysis/a51_supplementary.py"],
     ["Analysis/a42_figures.py"],
 ]
 

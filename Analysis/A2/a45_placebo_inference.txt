@@ -1,8 +1,4 @@
-2226 country-months, 18 countries
-boot      rejection rate 0.073  (MC s.e. 0.015)
-analytic  rejection rate 0.117  (MC s.e. 0.019)
-means     rejection rate 0.070  (MC s.e. 0.015)
-2226 country-months, 18 countries
-boot      rejection rate 0.073  (MC s.e. 0.015)
-analytic  rejection rate 0.117  (MC s.e. 0.019)
-means     rejection rate 0.063  (MC s.e. 0.014)
+2226 country-months, 18 countries, 600 draws, 399 bootstrap replications, seed 2026
+boot      rejection rate 0.063  (MC s.e. 0.010)
+analytic  rejection rate 0.098  (MC s.e. 0.012)
+means     rejection rate 0.058  (MC s.e. 0.010)

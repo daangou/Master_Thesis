@@ -35,20 +35,26 @@ Appendix A of the thesis lists the script behind every table and figure. In shor
 
 | Thesis | Script | Output |
 |---|---|---|
-| Table 5.1, 5.2, 6.4, 6.7 | `Analysis/a31_tables.py`, `Analysis/a40_supplementary_checks.py` | console / `Analysis/A2/a40_checks.txt` |
-| Tables 6.1–6.3, 6.5 | `Analysis/a20_amended.py`, `Analysis/a30_thesis_numbers.py` | `Analysis/A2/thesis_numbers.txt` |
-| Table 6.6, Fig. 6.3–6.4 | `Analysis/a31_tables.py`, `Analysis/a42_figures.py` | `Analysis/A2/` |
-| Table 6.8 | `Code/33_directional_tests.py` | `Analysis/A2/a33_directional_tests.txt` |
-| Regime test (§6.10.2) | `Analysis/a21_amended_extras.py`, `Analysis/a47_regime_lags.py` | `Analysis/A2/a47_regime_lags.txt` |
+| Tables 5.3, 6.5, 6.8 | `Analysis/a40_supplementary_checks.py` | `Analysis/A2/a40_checks.txt` |
+| Tables 6.2, 6.3, 6.4, 6.6 | `Analysis/a20_amended.py`, `Analysis/a30_thesis_numbers.py` | `Analysis/A2/thesis_numbers.txt` |
+| Placebo rejection rates (Table 6.3) | `Analysis/a45_placebo_inference.py` | `Analysis/A2/a45_placebo_inference.txt` |
+| Table 6.7, Figures 6.3–6.4, quantile regressions | `Analysis/a31_tables.py`, `Analysis/a32_qr.py` | console / `Analysis/A2/qr.txt` |
+| Table 6.9 | `Code/33_directional_tests.py` | `Analysis/A2/a33_directional_tests.txt` |
+| Regime and ex-ante tests (§6.10.2, §6.10.4) | `Analysis/a21_amended_extras.py`, `Analysis/a47_regime_lags.py` | console / `Analysis/A2/a47_regime_lags.txt` |
 | Out-of-sample test (§6.10.3) | `Code/34_h1r_out_of_sample.py` | console |
-| Table 6.9 (firm level) | `Code/40_dump_networks.py`, `Code/41_firm_fomc.py` | `Results/firm_fomc/` |
-| Tables 6.10, 6.11, Fig. 6.5 | `Analysis/a41_construction_sensitivity.py`, `Analysis/a43_bounds_speccurve.py` | `Analysis/A2/` |
-| Placebo rejection rates (Table 6.2) | `Analysis/a45_placebo_inference.py` | `Analysis/A2/a45_placebo_inference.txt` |
+| Table 6.10 (firm level) | `Code/40_dump_networks.py`, `Code/41_firm_fomc.py` | `Results/firm_fomc/` |
+| Table 6.11 | `Analysis/a50_robustness_table.py` | `Analysis/A2/a50_robustness_table.txt` |
+| Table 6.12 | `Code/03_network_panel.py` (`--stars-beta`, `--window`), `Analysis/a41_construction_sensitivity.py` | `Analysis/A2/a41_sensitivity.txt` |
+| Figure 6.5, equivalence bounds | `Analysis/a43_bounds_speccurve.py` | `Analysis/A2/a43_output.txt` |
 | Absorption ratio (§6.3) | `Analysis/a44_common_factor.py` | `Analysis/A2/a44_common_factor.txt` |
 | Contagion per sender (§6.8.1) | `Analysis/a46_contagion_per_sender.py` | `Analysis/A2/a46_contagion_per_sender.txt` |
 | Degenerate null models (§3.3.2) | `Analysis/a48_null_degeneracy.py` | `Analysis/A2/a48_null_degeneracy.txt` |
 | Gateway permutation null (§6.5) | `Analysis/a49_gateway_permutation.py` | `Analysis/A2/a49_gateway_permutation.txt` |
 | Figures 3.1, 5.1, 6.1, 6.2 | `Analysis/a42_figures.py` | `Analysis/A2/fig_*.pdf` |
+
+Table 5.2 counts the windows per market in `Results/network_panel_t24_A2_N20.csv` and averages
+reception in `Data/panel_A2_N20_weekly_macro.csv` and `Data/panel_A2_N20_daily.csv`. Tables 4.1, 5.1,
+6.1 and B.1 summarise the design, the sample rule and the results and are not produced by a script.
 
 ## Repository layout
 
@@ -67,7 +73,7 @@ Data/
   shocks/              US monetary policy surprises (Adams 2025, harmonised instruments)
   panel_A2_*.csv       merged estimation panels (weekly, daily, macro, N = 17, Israel cluster, 104-week VAR)
   master_thesis_panel_matchedN_macro.csv   earlier, variance-selected build (only for the
-                       "Earlier build" columns of Table 6.1)
+                       "Earlier build" columns of Table 6.2)
   Chin-Ito-Index.xls, Trade Openess.csv, Market Capatilazation.csv   macro controls (Chinn–Ito; WDI)
   trade_centrality.csv trade-network centrality (from the CEPII Gravity database, not included: 1.2 GB)
 Results/     network panels (primary, N = 17, stability thresholds, 500-day window, extended),

@@ -85,6 +85,7 @@ ANALYSIS = [
     ["Analysis/a47_regime_lags.py"],
     ["Analysis/a48_null_degeneracy.py"],
     ["Analysis/a49_gateway_permutation.py"],
+    ["Analysis/a50_robustness_table.py"],
     ["Analysis/a42_figures.py"],
 ]
 

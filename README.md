@@ -7,8 +7,8 @@ The thesis asks whether the internal network of a national equity market (a grap
 partial-correlation network of its twenty largest stocks) is associated with how much foreign spillover
 the market receives (Diebold–Yilmaz FROM connectedness), for eighteen markets between 2010 and 2023.
 
-This repository is private. The raw prices come from Yahoo Finance and are included so that the examiners
-can inspect and rerun everything. They should not be redistributed.
+The raw prices come from Yahoo Finance and are included so that every step can be inspected and rerun;
+they remain subject to Yahoo Finance's terms of use.
 
 ## Quick start
 
@@ -78,7 +78,7 @@ Data/
   trade_centrality.csv trade-network centrality (from the CEPII Gravity database, not included: 1.2 GB)
 Results/     network panels (primary, N = 17, stability thresholds, 500-day window, extended),
              stored per-window networks (networks_t24_A2_N20.pkl, 17 non-US markets), firm-level output
-docs/        analysis plan of August 2026, amendment 2 (November 2026), the firm-level
+docs/        analysis plan of August 2026 (with amendment 1), amendment 2 (November 2026), the firm-level
              specification, and the sample selection rule
 Paper/       LaTeX source of the thesis (XeLaTeX + Biber) and the submitted PDF
 ```

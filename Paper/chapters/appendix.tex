@@ -1,0 +1,77 @@
+\appendix
+\titleformat{\chapter}[display]
+  {\sectionfont\huge\bfseries}
+  {Appendix \thechapter}
+  {20pt}
+  {\sectionfont\Huge\bfseries}
+\jadschapter{Reproduction}\label{app:repro}
+
+All code, the data, and the \LaTeX{} source of this thesis are in the repository \url{https://github.com/daangou/Master_Thesis}, which is shared with the supervisors and assessors. The raw prices from Yahoo Finance are included for inspection but may not be redistributed. All numbers in Chapters~\ref{chapter:data} and~\ref{chapter:results} are produced by the scripts listed below from the files in \texttt{Data/}, with paths given relative to the repository. The script \texttt{run\_all.py} runs them in order: \texttt{run\_all.py} alone reproduces every table and figure from the stored panels, \texttt{run\_all.py build} first rebuilds the panels from the stored raw prices, and \texttt{run\_all.py oos} runs the out-of-sample test. Each script writes its output next to the stored version, so a difference after a rerun is visible directly. The repository's \texttt{README} gives installation instructions and run times, and its \texttt{docs/} folder contains the analysis plan of August 2026 and its amendment.
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{p{5.6cm} p{8.4cm}}
+\toprule
+Script & Produces \\
+\midrule
+\texttt{Code/01c\_prepare\_t24\_panel.py} & Estimation price panel, sectors and capitalisation (thesis24 universe) \\
+\texttt{Code/02p\_indices\_spillovers.py} & Country indices; daily FROM (Python port of the R step, validated) \\
+\texttt{Code/02q\_decompositions.py} & Sign and frequency decompositions (daily) \\
+\texttt{Code/02w\_weekly\_spillovers.py} & Weekly FROM, clustered decomposition, dyadic panel \\
+\texttt{Code/03\_network\_panel.py} & Networks and topology measures (\texttt{--n-stocks 20 --strict-n}) \\
+\texttt{Code/03b\_merge\_singlelayer\_panel.py}, \texttt{06\_merge\_macro\_controls.py} & Estimation panels \\
+\texttt{Code/33\_directional\_tests.py} & Table~\ref{tab:res:directional} (output in \texttt{Analysis/A2/a33\_directional\_tests.txt}) \\
+\texttt{Code/34\_h1r\_out\_of\_sample.py} & Out-of-sample H1-R test \\
+\texttt{Code/40\_dump\_networks.py}, \texttt{41\_firm\_fomc.py} & Firm-level test (Table~\ref{tab:res:firm}) \\
+\texttt{Analysis/a20\_amended.py}, \texttt{a30\_thesis\_numbers.py} & Tables~\ref{tab:res:diag}, \ref{tab:res:mundlak}, \ref{tab:res:main}, \ref{tab:res:clustered} \\
+\texttt{Analysis/a21\_amended\_extras.py} & Regime and ex-ante tests \\
+\texttt{Analysis/a31\_tables.py}, \texttt{a32\_qr.py} & Table~\ref{tab:res:contagion}; Figures~\ref{fig:res:frequency} and~\ref{fig:res:regime}; quantile regressions \\
+\texttt{Analysis/a40\_supplementary\_checks.py} & Tables~\ref{tab:data:desc}, \ref{tab:res:ladder}, and~\ref{tab:res:dyadic}; macro controls, within-region and ex-Sweden results, reliability (Spearman--Brown), dyadic standard errors \\
+\texttt{Code/03\_network\_panel.py} with \texttt{--stars-beta} or \texttt{--window}; \newline \texttt{Analysis/a41\_construction\_}\-\texttt{sensitivity.py} & Construction sensitivity (Table~\ref{tab:res:sens}) \\
+\texttt{Analysis/a43\_bounds\_}\-\texttt{speccurve.py} & Equivalence bounds and power; Figure~\ref{fig:res:speccurve}; outcome after the topology window; sector and trade controls; penalty-grid check \\
+\texttt{Analysis/a44\_common\_}\-\texttt{factor.py} & Common-factor cohesion (absorption ratio); re-estimates the network panel with the current \texttt{03\_network\_panel.py}, which reproduces all $2{,}597$ primary windows exactly \\
+\texttt{Analysis/a45\_placebo\_}\-\texttt{inference.py} & Placebo rejection rates of the wild bootstrap, analytic clustered SEs, and the country-mean test (Table~\ref{tab:res:mundlak}) \\
+\texttt{Analysis/a46\_contagion\_}\-\texttt{per\_sender.py} & Contagion per sender outside the region (Sections~\ref{sec:res:clustered} and~\ref{sec:res:contagion}) \\
+\texttt{Analysis/a47\_regime\_lags.py} & Regime test with one lag rule (twelve lags) and its robustness (Section~\ref{sec:res:regime}) \\
+\texttt{Analysis/a48\_null\_}\-\texttt{degeneracy.py} & Degenerate random-graph nulls and the sensitivity of the results to extreme $z$-scores (Section~\ref{sec:meth:nulls}) \\
+\texttt{Analysis/a49\_gateway\_}\-\texttt{permutation.py} & Gateway centrality against a permutation null (Section~\ref{sec:res:h3}) \\
+\texttt{Analysis/a42\_figures.py} & Figures~\ref{fig:meth:networks}, \ref{fig:data:reception}, \ref{fig:res:forest}, and~\ref{fig:res:scatter} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The trading-session hours used for the overlap measure (UTC, standard time) are: New Zealand 22:00--04:45 (previous day), Australia 23:00--05:00, Japan 00:00--06:00, Hong Kong 01:30--08:00, Singapore 01:00--09:00, India 03:45--10:00, Israel 07:00--15:25, Europe and the United Kingdom 08:00--16:30, Brazil 13:00--20:00, United States, Canada, and Mexico 14:30--21:00. Lunch breaks and daylight-saving shifts are ignored.
+
+\jadschapter{Changes to the Analysis Plan}\label{app:changes}
+
+The analysis plan was written in August 2026, before the estimation panel was built. Table~\ref{tab:design:deviations} lists every point at which the thesis departs from it and when each change was made. Two changes stand out. Change~4 replaced the raw statistics of the plan with normalised ones after an earlier panel had been estimated, which is exactly the kind of change an analysis plan is meant to prevent; the raw measures are therefore reported throughout, and on the estimation panel both versions lead to the same conclusions. Change~6 has the largest consequences, because the decision test of the plan would have declared most measures in this thesis significant, several of them with contradictory signs.
+
+\begin{table}[h]
+\centering
+\caption{Changes to the analysis plan of August 2026.}
+\label{tab:design:deviations}
+\footnotesize
+\begin{tabular}{p{0.4cm} p{4.0cm} p{4.2cm} p{4.6cm}}
+\toprule
+ & Analysis plan & This thesis & When and status \\
+\midrule
+1 & Hypotheses numbered H1 = alignment, H2 = coreness, H3 = $\kappa$/Gini & H1 = cohesion, H2 = concentration, H3 = entry structure & Relabelling only \\
+2 & Stability threshold $\beta = 0.05$ & $0.10$ & Changed 6 Aug 2026 on pilot evidence, before estimation; $0.05$ and $0.15$ reported \\
+3 & Matched node count left open & $N = 20$ & Closes an open item; $N = 17$ reported \\
+4 & Raw primary measures (coreness; $\kappa$; cap-residualised alignment) & $z$-scores against random-graph nulls; Gini primary; gateway co-primary & Changed Sep 2026 after an earlier panel had been estimated, not recorded in the plan at the time; raw measures reported throughout \\
+5 & Concentration $\beta > 0$ & --- & Judged against the planned sign \\
+6 & Decision test: M3 with Driscoll--Kraay SEs & Country-mean tests; M3 with wild cluster bootstrap & Planned test has an $84\%$ false-positive rate (Section~\ref{sec:res:inference}); still reported \\
+7 & Daily reception & Weekly reception primary; contagion co-primary & Changed Nov 2026, after daily results on the corrected panel were known and before any weekly result; daily reported \\
+8 & $w_k$ on contemporaneous foreign factors & Lag-augmented $w_k$ & Changed Nov 2026, before any result with the new attribute \\
+9 & Screened universe, capitalisation-ranked nodes & As planned, after correction of an implementation error & Calendar-dependent screens applied per window (Section~\ref{sec:data:source}) \\
+10 & MM-quantile regression primary for coreness & Pooled quantile regression with country bootstrap; regime regression; out-of-sample test & Different estimators, same prediction; out-of-sample test fixed before its data were collected \\
+11 & Dyadic: generalised $\theta$, all pairs, two-way clustered SEs & Clustered $\theta$, cross-region pairs, wild bootstrap & All-pairs panel not estimated; two-way clustered SEs reported \\
+12 & Granger arm; spectral radius; $\kappa \times$ alignment & Not estimated & Dropped \\
+13 & Trade-network and sector controls & Partial correlations on country means & Reported (Section~\ref{sec:res:controls}) \\
+14 & Construction sensitivity, $\beta \in \{0.05, 0.15\}$ & As planned, plus $500$-day window, penalty-grid check, and outcome on a later VAR window & Reported \\
+15 & Macro controls in M3 & Partial correlations on country means & Same variables, estimator suited to between-only regressors \\
+16 & --- & Firm-level propagation test & The second amendment (Nov 2026) stated that it would not be run; added later in Nov 2026, with design and decision rule fixed before any event return was computed \\
+\bottomrule
+\end{tabular}
+\end{table}

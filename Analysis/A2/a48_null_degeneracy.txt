@@ -1,0 +1,30 @@
+Primary network panel: 2597 windows
+  Coreness z (degree-preserving)   null SD=0 (NaN):  49  |z|>4:   88 (3.4%)  |z|>6:  23  range [-4.25, 10.49]
+  Coreness z (ER)                  null SD=0 (NaN):   0  |z|>4:    7 (0.3%)  |z|>6:   0  range [-3.52, 5.35]
+  Degree Gini z (ER)               null SD=0 (NaN):   0  |z|>4:  214 (8.2%)  |z|>6:  13  range [-4.15, 7.05]
+  kappa z (ER)                     null SD=0 (NaN):   0  |z|>4:  459 (17.7%)  |z|>6: 165  range [-3.01, 11.92]
+
+Coreness z NaN windows: mean edges 11.4 (panel 22.4); by country:
+Country
+Mexico         20
+Finland        15
+USA             3
+UK              2
+India           2
+Belgium         2
+Australia       1
+Brazil          1
+Canada          1
+Israel          1
+Netherlands     1
+Coreness |z|>6 windows: mean edges 28.5, mean largest-comp share 0.74
+
+Between-country correlation with weekly reception (n=18):
+  Coreness_Z     primary                  r -0.105 (p 0.680)
+  Coreness_Z     winsorised at +/-4       r -0.149 (p 0.555)
+  Coreness_Z     |z|>4 windows dropped    r -0.232 (p 0.353)
+  Coreness_Z     rank within month        r -0.194 (p 0.440)
+  Degree_Gini_Z  primary                  r -0.367 (p 0.134)
+  Degree_Gini_Z  winsorised at +/-4       r -0.343 (p 0.164)
+  Degree_Gini_Z  |z|>4 windows dropped    r -0.280 (p 0.261)
+  Degree_Gini_Z  rank within month        r -0.339 (p 0.168)

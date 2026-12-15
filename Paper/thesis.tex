@@ -1,0 +1,84 @@
+%% Master thesis, Daan Gouwy -- JADS thesis template v2.2
+%% Compile with XeLaTeX + Biber (Overleaf: Menu > Settings > Compiler = XeLaTeX).
+%% \DocumentMetadata is left disabled, as in the template (it breaks titlesec).
+
+\documentclass[a4paper, 10pt, twoside]{report}
+
+%% Bibliography: author--year (APA), as the template prescribes
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage[hidelinks,hyperfootnotes=false]{hyperref}
+\hypersetup{bookmarksnumbered=true, colorlinks=false}
+
+% --- EDIT ONLY AFTER THIS LINE ------------------------------------------------
+
+\usepackage[
+        titlepage=true,
+        singleauthor=true,
+        toc=true,
+        identity=none,
+        ]
+        {template/jads}
+
+%% Extra packages
+\usepackage{rotating}
+\usepackage{placeins}
+\usepackage{threeparttable}
+
+%% Commands
+\setlength{\emergencystretch}{2em}
+\newcommand{\wbar}{\overline{w}}
+
+%% Report details
+\title{Domestic Market Topology and Cross-Border Shock Reception}
+\subtitle{Is the internal network of a national equity market associated with how much foreign spillover it absorbs?}
+\degree{Master Thesis}
+\shorttitle{D. Gouwy --- Domestic Market Topology and Cross-Border Shock Reception}
+
+\author{Daan Gouwy}
+
+\supervisors[Thesis Committee]{First supervisor: Prof.\ dr.\ Roger Leenders \\ Second supervisor: Dr.\ Claudia Zucca}
+\version{Draft for supervisor review}
+\makeatletter
+\renewcommand{\preparedby}{Prepared by: \@author \\ Student number: 2024531}
+\makeatother
+\date{'s-Hertogenbosch, December 2026}
+
+
+\begin{document}
+
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\counterwithin{figure}{chapter}
+\counterwithin{table}{chapter}
+\counterwithin{equation}{chapter}
+
+\beforetoc{
+    \input{chapters/0_abstract}
+    \input{chapters/0_preface}
+}
+\aftertoc{
+    \listoffigures
+    \listoftables
+}
+
+\makecover
+\maketitle
+
+\include{chapters/1_introduction}
+\include{chapters/2_literature}
+\include{chapters/3_methodology}
+\include{chapters/4_experimental_design}
+\include{chapters/5_data}
+\include{chapters/6_results}
+\include{chapters/7_discussion}
+\include{chapters/8_conclusion}
+
+\myprintbibliography
+
+\newpage
+\include{chapters/appendix}
+
+\end{document}

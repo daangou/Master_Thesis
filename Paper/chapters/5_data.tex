@@ -1,0 +1,148 @@
+\jadschapter{Data Description}\label{chapter:data}
+
+\section{Sample Rule}\label{sec:data:sample}
+
+Countries enter the sample through a rule fixed before estimation, so that the sample is determined by an external criterion rather than by which markets happen to produce significant results.
+
+The sampling frame consists of the MSCI Developed Markets plus three emerging markets: Brazil, India, and Mexico. Because an index provider makes the classification, eligibility of the developed markets does not depend on choices made in this study. The three emerging markets were carried over from the thesis proposal and were not selected by size or data availability; larger emerging markets with a single-country iShares fund, such as China, Taiwan, and South Africa, fall outside the frame. Their inclusion is thus a choice of this study, albeit one made before any data were collected. South Korea featured in an earlier version of the sample, but it is not part of this frame and does not appear in the estimation panel.
+
+Within this frame, a market is included only if a single-country iShares MSCI exchange-traded fund exists for it, which ensures that constituents are selected by the same rule everywhere, and if that fund holds at least twenty constituents, the number of nodes in each network (Section~\ref{sec:meth:nodes}). Each market's universe consists of the holdings of its fund, capped at the sixty largest names by market capitalisation.
+
+Portugal has no single-country iShares MSCI fund. Norway is not in the sample either, because the sample rule wrongly recorded that it had no such fund. Austria and Denmark satisfy the rule, but the holdings files of their funds could not be retrieved with the automated procedure used for the other markets, so they were left out. That decision was taken before any outcome had been computed for either market and was therefore not influenced by results, although it does cost two markets in a design where the number of markets is the binding constraint. Spain ($17$ holdings), New Zealand ($18$), Ireland ($17$), and Singapore ($19$) have fewer than twenty constituents. They remain in the panel of country indices from which the dependent variable is estimated, so they can send spillovers, but they never act as receivers. In a sensitivity check with seventeen nodes per network Spain enters the panel, whereas New Zealand and Ireland still fail the eligibility rules in most windows (Section~\ref{sec:res:robust}). Table~\ref{tab:data:funnel} summarises how the twenty-six markets of the frame reduce to eighteen.
+
+\begin{table}[t]
+\centering
+\caption{From sampling frame to estimation panel.}
+\label{tab:data:funnel}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm} r >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+Step & Markets & Markets lost \\
+\midrule
+Sampling frame: MSCI Developed Markets plus Brazil, India, Mexico & 26 & \\
+No single-country iShares MSCI fund & 25 & Portugal \\
+Fund wrongly recorded as absent & 24 & Norway \\
+Holdings file not retrievable & 22 & Austria, Denmark \\
+Fewer than twenty constituents (senders only) & 18 & Spain, Ireland, New Zealand, Singapore \\
+\midrule
+Estimation panel (receivers) & 18 & \\
+Index panel for the VAR (senders) & 22 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The number of markets is limited by three features of the design rather than by a lack of equity markets. The first is the requirement that all universes come from one fund family, which keeps the selection of constituents identical across countries but excludes markets without such a fund. The second is the matched graph size: because topology statistics depend on the number of nodes (Section~\ref{sec:meth:nulls}), every network needs exactly twenty eligible constituents, which rules out the smaller markets of the frame as receivers. The third is the use of free data, through which the holdings of two eligible funds could not be retrieved and some constituents could only be matched to listings with short or patchy price histories. Relaxing any of these would add markets at the cost of comparability, and the sensitivity check with seventeen nodes shows how little one additional market changes.
+
+\section{Realised Panel}\label{sec:data:realised}
+
+The final sample consists of eighteen markets. Networks are estimated for $2{,}597$ country--months between December 2010 and December 2023, each with exactly twenty nodes. The primary analysis, which relates topology to weekly reception from January 2013 onwards, uses $2{,}226$ of these country--months; the daily robustness analysis starts in May 2011 and uses $2{,}524$. Table~\ref{tab:data:sample} gives the coverage per market.
+
+\begin{table}[t]
+\centering
+\caption{Realised panel. ``Networks'' counts country--months with twenty eligible constituents. ``Weekly'' and ``Daily'' are mean reception on the weekly (primary) and daily (robustness) measures over each market's estimation sample.}
+\label{tab:data:sample}
+\small
+\begin{tabular}{l l r l r r}
+\toprule
+Market & Region & Networks & Span & Weekly & Daily \\
+\midrule
+Australia    & Asia-Pacific & 157 & 2010-12 -- 2023-12 & 87.7 & 80.6 \\
+Belgium      & Europe       & 157 & 2010-12 -- 2023-12 & 91.2 & 88.5 \\
+Brazil       & Americas     & 156 & 2011-01 -- 2023-12 & 80.3 & 68.2 \\
+Canada       & Americas     & 157 & 2010-12 -- 2023-12 & 88.3 & 80.2 \\
+Finland      & Europe       & 157 & 2010-12 -- 2023-12 & 90.9 & 87.9 \\
+France       & Europe       & 157 & 2010-12 -- 2023-12 & 92.0 & 89.8 \\
+Germany      & Europe       & 157 & 2010-12 -- 2023-12 & 91.8 & 89.3 \\
+Hong Kong    & Asia-Pacific & 154 & 2011-01 -- 2023-12 & 85.9 & 74.7 \\
+India        & Asia-Pacific & 157 & 2010-12 -- 2023-12 & 81.8 & 68.6 \\
+Israel       & Europe       & 150 & 2011-03 -- 2023-12 & 83.1 & 61.4 \\
+Italy        & Europe       &  88 & 2016-09 -- 2023-12 & 90.5 & 87.1 \\
+Japan        & Asia-Pacific & 156 & 2011-01 -- 2023-12 & 87.2 & 81.1 \\
+Mexico       & Americas     & 134 & 2011-03 -- 2023-12 & 82.3 & 71.6 \\
+Netherlands  & Europe       & 157 & 2010-12 -- 2023-12 & 91.6 & 89.2 \\
+Sweden       & Europe       &  32 & 2021-02 -- 2023-12 & 90.8 & 88.0 \\
+Switzerland  & Europe       & 157 & 2010-12 -- 2023-12 & 89.8 & 87.8 \\
+UK           & Europe       & 157 & 2010-12 -- 2023-12 & 91.3 & 88.5 \\
+USA          & Americas     & 157 & 2010-12 -- 2023-12 & 89.9 & 82.7 \\
+\midrule
+\multicolumn{2}{l}{\textbf{18 markets}} & \textbf{2{,}597} & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The panel is unbalanced because of how the universe is built, not because markets were selected on their results. Several funds hold stocks that were listed, or picked up by the data source, only later in the period, so that their markets lack twenty eligible constituents in the early windows. Sweden and Italy are the two clear cases. For Sweden, only twenty-two of the fund's holdings could be matched to a price series, and only eight of these are Stockholm listings; the others are London listings from the international order book, Frankfurt or Stuttgart listings, a Helsinki listing, and one ticker without an exchange (Section~\ref{sec:data:source}). The London listings in particular contain long trading halts and runs of unchanged prices, so that they fail the coverage and stale-price rules applied in each window. With twenty-two candidates and twenty nodes required, two failures already suffice to drop a window, and the Swedish universe first has twenty eligible constituents in February 2021, giving thirty-two months. Replacing these listings by the Stockholm listings of the same companies would have meant rebuilding the universe after the results were known and re-estimating every VAR in which Sweden acts as a sender; since excluding Sweden altogether changes no conclusion (Section~\ref{sec:res:robust}), this was not done. For Italy, twenty-three holdings could be matched, all on the home exchange, but several of them were listed only during the sample period, and the twentieth eligible constituent appears in September 2016, giving eighty-eight months. Since the outcome follows a strong common pattern over time, country means computed over different periods are not fully comparable, and the main results are therefore also reported for the balanced subsample and for a common window.
+
+\section{Data Sources and Screening}\label{sec:data:source}
+
+Each market's universe is the published holdings list of its single-country iShares MSCI fund as of mid-2026 \parencite{iSharesHoldings}. Using one fund family means that the same method is applied in every market. National benchmarks such as the S\&P~500, the FTSE All-Share, and TOPIX follow different construction rules, so comparing network structure across countries on those indices would confound differences in structure with differences in index design. Daily prices are adjusted closing prices from Yahoo Finance \parencite{YahooFinance} in local currency. Following \textcite{RaddantKenett2021}, returns are not converted to a common currency, since that would add the currency as a common factor to every stock in every market.
+
+The exclusion rules of \textcite{RaddantKenett2021} are applied in two steps. Rules that do not depend on the trading calendar, those for double listings and very low prices, are applied once to the whole sample. Rules that do depend on it, for coverage, stale prices, and trading halts, are applied within each estimation window and on each market's own calendar, as part of the node eligibility rules of Section~\ref{sec:meth:nodes}.
+
+The split was not part of the original design. In an earlier version, the calendar-dependent rules were applied to the whole sample on a calendar of days on which both London and New York were open, following \textcite{RaddantKenett2021}, whose sample is made up of Western markets. On such a calendar every Asian public holiday counts as a missing or stale day for Asian stocks, and every Friday does so for Israeli stocks. As a result, the rules removed all eighteen New Zealand constituents and fifty-nine of the sixty Israeli ones, for reasons that have nothing to do with data quality.
+
+An earlier version of the estimation panel also contained an implementation error. It was built on a different price panel, the full unscreened holdings lists with up to several hundred stocks per market, and it selected the twenty nodes by their return variance in each window, because the market capitalisation data never reached the selection step. In the larger markets the node set consequently changed almost completely from one month to the next. All results in this thesis use the corrected construction. Section~\ref{sec:res:measurement} shows how the correction changed the measures, which in itself says something about how sensitive network statistics are to the selection of nodes.
+
+The holdings lists identify each security by the ticker of the listing that the fund trades. In most markets all nodes are listings on the home exchange, but Sweden is an exception: of the twenty securities that serve as Swedish nodes, eight are listed in Stockholm, the others are London or Frankfurt listings of Swedish companies, and one ticker could not be matched to an exchange. Such listings may trade in other currencies and with different liquidity than the home listing, which can affect both the Swedish network and the Swedish index. Isolated foreign listings also appear among the nodes of France, Italy, Mexico, Switzerland, and Hong Kong. Sweden contributes only $32$ months, and all country-level results are also reported without it in Section~\ref{sec:res:robust}.
+
+Because the holdings list is a single snapshot taken in mid-2026, the universe is subject to survivorship bias: firms delisted during the period are missing, and the early windows contain only firms that were still fund constituents in 2026. This follows the design of \textcite{RaddantKenett2021} and is reported but not corrected. As the capitalisation used to rank the nodes comes from the same snapshot (Section~\ref{sec:meth:nodes}), node selection in the early windows also draws on information from after the end of the sample. The bias is present in every market, so it distorts the comparison between countries only if its strength differs across markets, something these data cannot reveal. The start of the sample, the end of 2009, is set with an attrition analysis along the lines of \textcite{RaddantKenett2021}. Stepping back from December 2023 in half-year steps, attrition jumps at fourteen and a half years, and the sample begins at the last stable point before the jump, fourteen years before December 2023.\footnote{While replicating the construction of \textcite{RaddantKenett2021}, I found an inconsistency in that paper. The text describes windows of $190$ days with a step of $95$ days, which gives twelve windows over their sample, whereas their table lists thirteen twelve-month windows with a step of six months. Only the second scheme reproduces the table, so the replication code uses that one.}
+
+\section{Descriptive Statistics}\label{sec:data:desc}
+
+Table~\ref{tab:data:desc} summarises the estimated networks and the outcome for the $2{,}226$ country--months of the primary analysis. The graphs are sparse, with about twenty-three of $190$ possible edges and six connected components on average. The raw statistics vary far more over time within markets than between them: for mean coreness, the standard deviation of the country means is $0.51$ against a pooled standard deviation of $0.87$. The normalised measures fluctuate strongly from month to month; normalised coreness ranges from $-4.3$ to $10.5$, while the standard deviation of its country means is only $0.29$. Figure~\ref{fig:data:reception} plots reception over time by region.
+
+\begin{table}[t]
+\centering
+\caption{Descriptive statistics of the estimation panel: $2{,}226$ country--months, eighteen markets, topology at month $t$ and weekly reception at month $t+1$, January~2013 to December~2023. ``Between SD'' is the standard deviation of the eighteen country means.}
+\label{tab:data:desc}
+\small
+\begin{tabular}{l r r r r r r}
+\toprule
+ & Mean & SD & Min & Median & Max & Between SD \\
+\midrule
+\multicolumn{7}{l}{\emph{Graph}} \\
+Edges (of 190)                   & 22.88 & 12.78 & 3 & 20 & 95 & 7.59 \\
+Density                          & 0.120 & 0.067 & 0.016 & 0.105 & 0.500 & 0.040 \\
+Connected components             & 6.03 & 3.44 & 1 & 6 & 17 & 2.19 \\
+Largest-component share          & 0.678 & 0.226 & 0.100 & 0.700 & 1.000 & 0.129 \\
+Factors removed ($k$)            & 2.34 & 1.92 & 1 & 2 & 8 & 1.22 \\
+Selected penalty $\lambda$       & 0.208 & 0.024 & 0.100 & 0.214 & 0.301 & 0.010 \\
+\multicolumn{7}{l}{\emph{Topology measures}} \\
+Coreness, raw (H1)               & 1.557 & 0.874 & 0.300 & 1.350 & 7.000 & 0.509 \\
+Coreness, $z$ (H1)               & 0.446 & 1.547 & $-4.254$ & 0.240 & 10.493 & 0.294 \\
+Degree Gini, raw (H2)            & 0.429 & 0.126 & 0.111 & 0.441 & 0.810 & 0.078 \\
+Degree Gini, $z$ (H2)            & 1.550 & 1.611 & $-4.146$ & 1.445 & 6.826 & 0.764 \\
+$\kappa$, raw (H2)               & 3.551 & 1.261 & 1.000 & 3.372 & 10.116 & 0.717 \\
+Gateway centrality (H3)          & 0.063 & 0.046 & 0.000 & 0.054 & 0.240 & 0.023 \\
+Alignment (H3)                   & 0.053 & 0.258 & $-0.574$ & 0.030 & 0.837 & 0.068 \\
+Absorption ratio $\lambda_1/p$   & 0.382 & 0.089 & 0.181 & 0.374 & 0.657 & 0.061 \\
+\multicolumn{7}{l}{\emph{Controls and outcome}} \\
+Mean residual corr.\ $\bar c$                  & 0.113 & 0.021 & 0.070 & 0.112 & 0.191 & 0.015 \\
+Mean exposure $\wbar$            & 0.064 & 0.020 & 0.022 & 0.060 & 0.163 & 0.016 \\
+Weekly reception                 & 87.98 & 5.34 & 59.01 & 89.82 & 93.40 & 3.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_reception_time.pdf}
+\caption{Weekly reception (left) and its cross-region contagion share (right), averaged over the markets of each region, January 2013 to December 2023. Values are rolling $156$-week estimates averaged within months. The steps in early 2020 and early 2023 occur when the March 2020 crash enters and leaves the estimation window.}
+\label{fig:data:reception}
+\end{figure}
+
+\section{Trading Calendars}\label{sec:data:calendar}
+
+National holidays need special treatment. On a holiday the market is closed, but a handful of constituents with a listing abroad may still trade, so a filter that drops only days without any prices keeps the day while all purely domestic stocks show missing values. A day on which fewer than half of a market's constituents have a price is therefore treated as a non-trading day for that market and removed before returns are computed, so that the return across a closure is a proper close-to-close return. The country indices used for the dependent variable follow the same rule, which keeps topology and spillover on the same calendars.
+
+When the daily index returns of all markets are combined, a market that is closed while others are open receives a return of zero. For most markets this affects between $1.9$ and $5.7$ percent of the days, but for Israel it affects $23.5$ percent. Until January 2026 the Tel Aviv Stock Exchange traded from Sunday to Thursday, and the price data used here contain no Sunday observations, so the Israeli series covers Monday to Thursday only: the price change of the Sunday session ends up in the Monday return, and every Friday counts as a closed day. Since January 2026 the exchange trades from Monday to Friday, which becomes relevant for the out-of-sample test in Section~\ref{sec:res:regime}. Weekly aggregation makes the zero imputation unnecessary, which is one of the two reasons for using the weekly measure as the primary outcome (Section~\ref{sec:meth:nonsync}).
+
+\section{Macro Controls}\label{sec:data:macro}
+
+Capital-account openness \parencite{ChinnIto2008}, trade openness, and stock market capitalisation relative to GDP \parencite{WorldBankWDI} are merged by country and year. Capitalisation relative to GDP is missing for Finland, Italy, and Sweden, so specifications that include it use fifteen markets. All three controls vary almost exclusively between countries; capital-account openness, for instance, is at its maximum for every developed market in the sample.
+
+\section{The Dependent Variable in Cross-Section}\label{sec:data:dv}
+
+Weekly reception differs little between countries. Country means range from $80.3$ for Brazil to $92.0$ for France, with a standard deviation of $3.9$ points, and the differences follow regional lines: the regional means are $90.3$ for Europe, $85.2$ for the Americas, and $85.6$ for Asia-Pacific. The eight highest values all belong to European markets, with the United States in ninth place. Israel, grouped with Europe in line with MSCI's Europe and Middle East region, has the fourth-lowest value.
+
+The cross-sectional design thus has to work with an outcome that varies within a narrow band close to its maximum and is largely determined by region. Section~\ref{sec:res:dv} decomposes it further.
+

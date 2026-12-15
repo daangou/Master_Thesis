@@ -1,0 +1,28 @@
+== Results/network_panel_t24_A2_N20.csv: 2226 country-months, 18 markets, mean edges 22.9, mean largest-component share 0.68, non-converged windows 2
+  Coreness_Z           r -0.108 (p 0.671) | contagion +0.114 (p 0.652) | split-half +0.50
+  Network_Coreness     r -0.101 (p 0.690) | contagion +0.284 (p 0.253) | split-half +0.95
+  Degree_Gini_Z        r -0.360 (p 0.143) | contagion +0.103 (p 0.685) | split-half +0.68
+  gateway_centrality   r +0.354 (p 0.150) | contagion +0.034 (p 0.894) | split-half +0.93
+  eca_capres           r +0.206 (p 0.412) | contagion -0.136 (p 0.591) | split-half +0.43
+  Market_Integration   r +0.654 (p 0.003) | contagion -0.431 (p 0.074) | split-half +0.98
+== Results/sens_beta005.csv: 2226 country-months, 18 markets, mean edges 10.1, mean largest-component share 0.32, non-converged windows 0
+  Coreness_Z           r -0.041 (p 0.872) | contagion +0.248 (p 0.321) | split-half +0.50
+  Network_Coreness     r -0.155 (p 0.539) | contagion +0.304 (p 0.221) | split-half +0.93
+  Degree_Gini_Z        r -0.190 (p 0.451) | contagion -0.006 (p 0.981) | split-half +0.68
+  gateway_centrality   r -0.165 (p 0.512) | contagion +0.311 (p 0.210) | split-half +0.91
+  eca_capres           r +0.308 (p 0.213) | contagion -0.107 (p 0.672) | split-half +0.52
+  Market_Integration   r +0.654 (p 0.003) | contagion -0.431 (p 0.074) | split-half +0.98
+== Results/sens_beta015.csv: 2226 country-months, 18 markets, mean edges 39.1, mean largest-component share 0.91, non-converged windows 12
+  Coreness_Z           r +0.028 (p 0.912) | contagion +0.214 (p 0.394) | split-half +0.32
+  Network_Coreness     r -0.028 (p 0.913) | contagion +0.274 (p 0.271) | split-half +0.96
+  Degree_Gini_Z        r -0.487 (p 0.040) | contagion +0.232 (p 0.355) | split-half +0.76
+  gateway_centrality   r +0.415 (p 0.086) | contagion -0.096 (p 0.705) | split-half +0.59
+  eca_capres           r +0.149 (p 0.554) | contagion -0.107 (p 0.673) | split-half +0.43
+  Market_Integration   r +0.654 (p 0.003) | contagion -0.431 (p 0.074) | split-half +0.98
+== Results/sens_win500.csv: 2205 country-months, 18 markets, mean edges 18.3, mean largest-component share 0.52, non-converged windows 4
+  Coreness_Z           r +0.005 (p 0.983) | contagion +0.279 (p 0.262) | split-half +0.65
+  Network_Coreness     r -0.027 (p 0.916) | contagion +0.216 (p 0.388) | split-half +0.97
+  Degree_Gini_Z        r -0.342 (p 0.165) | contagion -0.072 (p 0.776) | split-half +0.97
+  gateway_centrality   r +0.270 (p 0.278) | contagion -0.026 (p 0.920) | split-half +0.96
+  eca_capres           r +0.279 (p 0.263) | contagion +0.004 (p 0.987) | split-half +0.84
+  Market_Integration   r +0.617 (p 0.006) | contagion -0.406 (p 0.095) | split-half +0.99

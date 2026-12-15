@@ -1,0 +1,95 @@
+\jadschapter{Experimental Design}\label{chapter:design}
+
+Where Chapter~\ref{chapter:methodology} introduced the methods, this chapter explains how they are put to work: which measures represent each hypothesis, which estimator decides on it, and which choices were fixed before the data were seen.
+
+\section{Analysis Plan}\label{sec:design:prereg}
+
+With eighteen countries and more than a dozen candidate topology measures, there is a real danger of stumbling on a significant result simply by trying enough specifications. To guard against this, an analysis plan written in August 2026, before the estimation panel was built, fixed the network construction, a primary measure and predicted sign for each hypothesis, the decision test, the controls, and the analyses to be reported whatever their outcome. The plan and its two amendments are dated documents in the thesis repository. They were not registered with an external registry, so their dates rest on the author's own record and cannot be verified independently.
+
+Several choices were revised after data had been collected. The most consequential were the switch from raw to normalised topology measures; the addition of gateway centrality, which the plan did not contain, as a co-primary measure for H3; the move from daily to weekly reception as the primary outcome; an exposure measure that includes lagged foreign returns; and the corrected eighteen-market panel built after an implementation error had come to light (Section~\ref{sec:data:source}). Each of these changes was made when at least some results were already known. Appendix~\ref{app:changes} lists every change together with what was known at the time, and wherever the original choice can still be evaluated, its result is reported in Chapter~\ref{chapter:results}. The raw measures from the plan appear throughout, and on the estimation panel they lead to the same conclusions as the normalised ones.
+
+Only two tests were specified before their data existed or had been looked at, and these are the confirmatory part of the thesis: the out-of-sample regime test, specified before any price after 2023 was downloaded, and the firm-level test, specified before any stock return around an event was computed. The firm-level test was not part of the original plan. The second amendment, of November 2026, still stated that it would not be carried out within the thesis period; it was added later that month in a separate specification, again before any event return had been computed. All other analyses test hypotheses formulated in advance, but with a design that was adjusted along the way.
+
+Three elements of the plan were left untouched. First, the plan expected specifications with country fixed effects to show nothing, since they remove the between-country variation the hypotheses are about. Second, it imposed a reliability requirement on measures built from the estimated exposure $w_k$: such a measure could only be primary if its first-order autocorrelation was at least $0.30$ and at least fifteen percent of its variance lay between countries. The plan applied this requirement only to exposure-based measures. Applied to all measures, it would also have ruled out the primary cohesion measure, normalised coreness, whose first-order autocorrelation is $0.19$ and whose between-country share is only $3.6$ percent (Table~\ref{tab:res:diag}). Normalised coreness is nevertheless kept as primary, its results are read with its limited reliability in mind, and the raw measure, which passes the requirement, is always reported alongside it. Third, any cohesion result has to survive a control for the mean absolute residual correlation in the domestic market, so that it cannot simply reflect the general level of co-movement.
+
+\section{Operationalising the Hypotheses}\label{sec:design:measures}
+
+Each hypothesis has one primary measure and several robustness measures (Table~\ref{tab:design:measures}). The normalised measures are primary, and the raw measures from the analysis plan are reported next to them.
+
+\subsection{H1: Cohesion}\label{sec:design:h1}
+
+In a market with a deep, densely connected core, a disturbance arriving at any stock is passed on to the rest of the market, so it ends up as systematic variance instead of averaging out in the index. \textcite{Kitsak2010} show that the most effective spreaders sit in the innermost $k$-core rather than among the nodes with the highest degree, which is what sets this hypothesis apart from H2. \textcite{AcemogluOzdaglarTahbazSalehi2015} add that interconnection dampens small disturbances and amplifies large ones.
+
+The primary measure is the mean $k$-core shell index \parencite{SeidmanCore1983}, expressed as a $z$-score against the degree-preserving null. Robustness measures are the raw shell index, which was primary in the analysis plan, the $z$-score against the Erdős--Rényi null, density, and the share of nodes in the largest component. H1 predicts that $\beta > 0$, that the effect is larger for the long-horizon band than for the short-horizon band, and that the association is stronger in months of high spillover than in calm months (H1-R).
+
+\subsection{H2: Concentration}\label{sec:design:h2}
+
+When connections are concentrated in a few nodes, idiosyncratic disturbances fail to diversify away \parencite{AcemogluCarvalhoOzdaglarTahbazSalehi2012,Gabaix2011}, and the network tolerates random failures but is vulnerable to shocks that hit its hubs \parencite{AlbertJeongBarabasi2000}.
+
+The primary measure is the Gini coefficient of the degree distribution, expressed as a $z$-score against the Erdős--Rényi null. Robustness measures are the raw Gini coefficient, Freeman centralisation \parencite{Freeman1978}, and the heterogeneity ratio $\kappa = \langle k^2\rangle/\langle k\rangle$ \parencite{MolloyReed1995}, the statistic behind the attack-tolerance result and the primary measure in the analysis plan. The plan predicted $\beta > 0$, and the hypothesis is judged against that sign. Later drafts described the sign as uncertain, since hubs can amplify shocks while a large periphery can contain them; Chapter~\ref{chapter:discussion} discusses this argument, but it is not used to reinterpret the test. H2 further predicts that concentration is more strongly related to bad than to good reception.
+
+\subsection{H3: Entry structure}\label{sec:design:h3}
+
+Because integration with world markets differs across industries within a country \parencite{BekaertHarveyLundbladSiegel2011}, foreign disturbances enter through a particular group of firms, and whether they spread further depends on where those firms sit in the domestic network.
+
+H3 has two primary measures. Gateway centrality is the exposure-weighted mean betweenness, $\sum_k w_k\,BC_k$ divided by $\sum_k w_k$, with betweenness computed on distances $1/|\rho^p|$. Unlike coreness and the degree Gini, gateway centrality is not expressed as a $z$-score against a random graph. Betweenness is already scaled by the number of node pairs, the number of nodes is the same in every network, and a degree-preserving or Erd\H{o}s--R\'enyi null does not address what the measure is about, namely whether the exposed firms occupy central positions. Gateway centrality does, however, depend on how connected the graph is: it shrinks to a fifth of its primary value when the stricter stability threshold leaves twelve components (Section~\ref{sec:res:robust}). The appropriate null therefore holds the graph fixed and shuffles the exposures over its nodes. This permutation $z$-score was computed after the main results were known and is reported as a robustness check in Section~\ref{sec:res:h3}. Alignment is the cross-sectional correlation between betweenness and $w_k$ after both have been residualised on log market capitalisation. This is the measure named in the analysis plan; the residualisation keeps alignment from merely reflecting that large firms tend to be both central and internationally exposed. Alignment is subject to the reliability requirement and is compared with a placebo version whose foreign loadings are estimated on an earlier, non-overlapping window. At country level the prediction is $\beta > 0$; at firm level (Section~\ref{sec:meth:firm}), stocks with exposed neighbours should react more strongly to a foreign shock.
+
+\begin{table}[t]
+\centering
+\caption{Operationalisation of the three hypotheses. All measures are computed on the partial-correlation graph of the residual dependence between twenty stocks after removal of the common factors, so they are proxies for the constructs.}
+\label{tab:design:measures}
+\small
+\begin{tabular}{p{0.7cm} p{3.0cm} p{2.2cm} p{2.4cm} p{2.4cm} p{1.9cm}}
+\toprule
+ & Primary measure & Null & Operational cite & Mechanism cite & Sign \\
+\midrule
+H1 & Mean $k$-core shell index & degree-preserving & \parencite{SeidmanCore1983,MaslovSneppen2002} & \parencite{Kitsak2010,AcemogluOzdaglarTahbazSalehi2015} & $>0$; long$>$short; stronger in high regimes \\
+H2 & Degree Gini & Erdős--Rényi & \parencite{MolloyReed1995} & \parencite{Gabaix2011,AlbertJeongBarabasi2000} & $>0$; bad$>$good \\
+H3 & Gateway centrality; alignment & --- & \parencite{NicosiaLatora2015,PukthuanthongRoll2009} & \parencite{Kitsak2010,BekaertHarveyLundbladSiegel2011} & $>0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Outcomes and Controls}\label{sec:design:controls}
+
+Weekly generalised reception is the primary outcome. Weekly cross-region contagion serves as a second primary outcome, because the hypotheses concern transmission and contagion is the part of reception that comes closest to it. The daily measures are robustness checks, except for the directional decompositions and the regime test, which were specified on daily data.
+
+The mean exposure of a market in a given month, $\overline{w}$, is the stock-level counterpart of the integration measure of \textcite{PukthuanthongRoll2009}. It is always included as a control for H3, because gateway centrality is weighted by the same exposure. Since $\overline{w}$ and reception both measure a share of variance that originates abroad, a strong association between the two is to be expected; it serves as a benchmark for the topology measures rather than as a finding in its own right.
+
+The mean absolute pairwise correlation of the factor-adjusted returns, $\bar c$, captures how much residual co-movement the graph is built on. Together with density and the number of edges, it is used to make sure that a coefficient does not simply reflect a basic property of the graph.
+
+Capital-account openness, trade openness, and stock market capitalisation relative to GDP barely vary within countries and are therefore used only in between-country tests, as partial correlations on country means. Capitalisation relative to GDP is missing for three markets, so the specification that includes it rests on fifteen.
+
+\section{Estimation and Inference}\label{sec:design:estimation}
+
+\subsection{Cross-sectional estimand}
+
+The research question is about differences between countries. Because the structure of a domestic market changes slowly, an estimator with country fixed effects throws away precisely the variation the hypotheses concern. Five specifications are estimated: a model with month fixed effects only (M1), the between estimator on country means (M2), the Mundlak correlated random effects model (M3; \cite{Mundlak1978}), and models with country fixed effects (M4) and with both country and month fixed effects (M5).
+
+\subsection{Inference on between-country effects}\label{sec:design:inference}
+
+The analysis plan named M3 with Driscoll--Kraay standard errors \parencite{DriscollKraay1998} as the decision test. These standard errors are consistent as the number of periods grows and work well for coefficients identified from variation over time, but not for a coefficient identified only from country means. There, the regressor is constant within each country and the residual contains a time-invariant country component, a persistence that a kernel estimator with finite bandwidth cannot capture. \textcite{Petersen2009} describes the same problem for standard errors clustered by time in the presence of a persistent unit effect. Section~\ref{sec:res:inference} uses a placebo test to show how large it is on this panel.
+
+The decisions are therefore based on inference whose effective sample size is the number of countries. Each primary measure is tested through its correlation with reception across the eighteen country means, with $p$-values from the exact $t$-distribution, Fisher-$z$ confidence intervals \parencite{Fisher1915}, and a Holm correction \parencite{Holm1979} over the four primary measures named in the design, using one-sided tests in the predicted direction. Alignment is counted among the four even though it later became exploratory (Section~\ref{sec:res:measurement}); without it, the correction would be over three measures. To keep tables comparable with the literature, every $p$-value in the tables and in the running text is two-sided unless it is explicitly labelled one-sided. The decisions on the hypotheses use the one-sided tests, which for an association in the predicted direction equal half the two-sided value, and for an association with the opposite sign are at least $0.5$. The between coefficient of M3 is reported with $p$-values from a restricted wild cluster bootstrap over countries with the six-point weights of \textcite{Webb2023}, which are recommended when clusters are few \parencite{CameronGelbachMiller2008}; Section~\ref{sec:res:inference} checks its size with the same placebo test. M3 with Driscoll--Kraay standard errors is reported as well, so that the consequences of the original choice remain visible.
+
+\subsection{Statistical power}\label{sec:design:power}
+
+With $n = 18$, a two-sided test at the five percent level needs $|r| \geq 0.47$ for significance and $|r| \geq 0.62$ for eighty percent power, so the country-level design can only detect large associations. All results therefore come with confidence intervals, which make clear which effect sizes can and cannot be ruled out.
+
+\subsection{Dyadic, regime, and out-of-sample designs}\label{sec:design:dyadic}
+
+The clustered decomposition yields a value $\theta_{i \leftarrow j}$ for every ordered pair of markets in different regions. In the dyadic design, this value is regressed on the topology of the receiving market, with fixed effects for every combination of sender and month, so that the coefficient is identified from differences between receivers facing the same sender in the same month. A second version adds the receiver's region to the fixed effects and thus compares only receivers within the same region. Receiver topology enters as the receiver's country mean, scaled by its between-country standard deviation, so that the coefficient refers to the cross-sectional variation the hypotheses are about. Inference relies on a restricted wild cluster bootstrap over the eighteen receivers with Rademacher weights, which with eighteen clusters already allow $2^{18}$ distinct draws. Because cluster sizes in the clustered decomposition differ by region (Section~\ref{sec:meth:clustered}), the dyadic design, which compares receivers pair by pair, is also the one design in which the contagion component is unaffected by the number of senders outside the receiver's region.
+
+For the regime analysis, the cross-market correlation between a topology measure and next-month reception is computed month by month. These monthly correlations are regressed on the standardised mean reception in that month, with Newey--West standard errors \parencite{NeweyWest1987} with twelve lags and a permutation test based on circular shifts; a positive slope means that the between-country association is stronger when spillovers are high. Pooled quantile regressions with region and year effects and a bootstrap over countries complement the analysis.
+
+The ex-ante check relates topology averaged over December 2015 to December 2019 to weekly reception in 2020, so that predictor and outcome are estimated on separate periods.
+
+For the out-of-sample test of H1-R, the regime test for normalised coreness was specified in November 2026, before any later data had been collected. It is estimated on January 2024 to the last available month of 2026 with the same code and tickers, using Newey--West standard errors with six lags and a one-sided test at the five percent level.
+
+\subsection{Firm-level test}
+
+The firm-level design of Section~\ref{sec:meth:firm} tests the mechanism behind H3 separately. It was specified before any return around an event had been computed, and the hypothesis counts as supported only if the coefficient on neighbour exposure is significantly negative and lies below the fifth percentile of both placebo distributions.
+
+\section{Robustness Checks}\label{sec:design:robustness}
+
+The robustness checks vary the sample, the outcome, the inference method, the specification, the network construction, the controls, and the timing. On the sample side, the results are repeated for a balanced subsample of markets with at least $120$ months, for a common window starting in July 2019, without Israel, without Sweden (Section~\ref{sec:data:source}), for developed markets only, within regions, and with networks of seventeen instead of twenty nodes. The outcome is varied by using the daily measure, a VAR window of $104$ weeks, and a version in which Israel forms its own cluster. For inference, Driscoll--Kraay standard errors are shown next to the wild bootstrap, the dyadic design is also estimated with analytical standard errors clustered by receiver and two-way, and the firm-level design with two-way clustering as well. The specification alternates between month fixed effects, country fixed effects, and both. The networks are re-estimated with stability thresholds of $0.05$ and $0.15$ and with a $500$-day window, and the penalty grid is checked for whether it constrains the selected penalties. The controls cover sector composition and trade-network centrality, both listed in the analysis plan, as well as the macroeconomic controls. Finally, the timing is varied with an outcome whose VAR window starts only after the topology window has ended.

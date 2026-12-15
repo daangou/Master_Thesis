@@ -1,0 +1,158 @@
+\jadschapter{Methodology}\label{chapter:methodology}
+
+This chapter sets out the methods: how the domestic networks are estimated from returns, how their statistics are made comparable across markets, how each stock's foreign-exposure attribute is constructed, how the dependent variable is built, and how the firm-level test is specified. The experimental design in which these methods are used follows in Chapter~\ref{chapter:design}, and the data in Chapter~\ref{chapter:data}.
+
+\section{Design Overview}\label{sec:meth:overview}
+
+The unit of observation is the country--month. For each country $i$ and month $t$, the pipeline produces a domestic partial-correlation network, estimated on a rolling window of daily constituent returns; a foreign-exposure weight $w_k$ for each stock; a set of topology measures computed on the network, both raw and relative to a random-graph null; and a Diebold--Yilmaz measure of spillover reception, computed from a separate panel of country-index returns. Topology measured at the end of month~$t$ is then related to reception in month~$t+1$.
+
+The quantity of interest is cross-sectional, namely whether markets with differently structured networks receive systematically different amounts of foreign spillover. What this implies for inference is discussed in Section~\ref{sec:design:estimation}. In addition, Section~\ref{sec:meth:firm} describes a firm-level design that tests the mechanism behind the third hypothesis within markets.
+
+\section{Domestic Network Construction}\label{sec:meth:network}
+
+\subsection{Node selection}\label{sec:meth:nodes}
+
+Every network has exactly twenty nodes. Within each window, a constituent is eligible if it has prices on at least ninety percent of the market's trading days, a return variance above zero, and returns of exactly zero on no more than eight percent of the days. The last condition is the stale-price rule of \textcite{RaddantKenett2021}; it is applied window by window and on the market's own trading calendar, for reasons given in Section~\ref{sec:data:source}. Of the eligible constituents, the twenty with the largest market capitalisation form the network. A country--month with fewer than twenty eligible constituents is dropped rather than estimated with fewer nodes.
+
+Market capitalisation comes from the holdings snapshot that also defines the universe (Section~\ref{sec:data:source}). That snapshot dates from mid-2026, two and a half years after the end of the sample, because free data sources offer no historical capitalisation series. The ranking is therefore constant over time and based on information from 2026, so that in the early windows the twenty nodes are the firms that would later become the largest, not necessarily the largest firms at the time. This amounts to look-ahead in the selection of nodes. It is accepted here because it keeps the node set stable, which the measures require, and it belongs to the survivorship problem discussed in Section~\ref{sec:data:source}.
+
+With a fixed ranking, the node set changes little from month to month: in the large markets fewer than $0.05$ of the twenty nodes are replaced per month on average, and in Israel and Hong Kong, where the stale-price rule bites more often, about $0.5$. An earlier version of the pipeline selected nodes by their return variance in each window instead, which in the larger markets replaced most nodes every month. Section~\ref{sec:res:measurement} shows what this did to the reliability of the measures.
+
+\subsection{Pre-processing}\label{sec:meth:prefilter}
+
+Before dependence is estimated, returns are filtered for conditional heteroskedasticity by dividing each series by its conditional volatility from a GARCH(1,1) model \parencite{Bollerslev1986}, as in \textcite{RaddantKenett2021}. The filter addresses the point made by \textcite{ForbesRigobon2002} that correlations estimated on unfiltered returns rise mechanically with volatility, which would make the networks denser during crises for reasons unrelated to their structure.
+
+Next, a small number of principal components is removed from each window, with the number chosen by the information criterion of \textcite{BaiNg2002}. Without this step a single market factor dominates the covariance matrix. At any fixed moderate penalty the graphical lasso then returns an almost complete graph, but such dense graphs are unstable across subsamples, so that the stability criterion of Section~\ref{sec:meth:stars} ends up choosing the sparsest graph on the grid. In a pilot on three windows of a forty-node German network, run before the number of nodes was fixed, the version without factor removal selected the penalty at the upper end of the grid and kept seven edges scattered over thirty-three components.
+
+Removing the common factors changes what the networks represent. The graph describes the dependence that is left once the main common factors are gone, and in practice this residual dependence mostly reflects industries. The cohesion mechanism of H1, by contrast, is about how strongly the stocks of a market move together, and the most direct measure of that is the strength of the very domestic factor that is removed before the graph is estimated. Strictly speaking, then, the topology measures test whether the structure of the remaining dependence is related to reception. To get closer to the cohesion mechanism itself, each window also records the strength of the common factor: the share of variance explained by the first principal component of the filtered returns of the twenty nodes before any factor is removed, $\lambda_1/p$, also known as the absorption ratio. The mean pairwise correlation is stored as well. Both measures were added after the main results were known and are treated as exploratory.
+
+\subsection{The graphical lasso}\label{sec:meth:glasso}
+
+For each country--month, the domestic network is estimated as a sparse partial-correlation graph on a rolling window of $250$ trading days, giving $n/p = 12.5$ with twenty nodes. The estimator is the graphical lasso of \textcite{FriedmanHastieTibshirani2008},
+\begin{equation}
+\hat{\Theta} = \arg\max_{\Theta \succ 0} \; \log\det\Theta - \operatorname{tr}(S\Theta) - \lambda\lVert\Theta\rVert_{1},
+\end{equation}
+where $S$ is the sample correlation matrix of the filtered and factor-adjusted returns. After normalisation,
+\begin{equation}
+\rho^{p}_{jk} = -\hat{\Theta}_{jk}\big/\sqrt{\hat{\Theta}_{jj}\hat{\Theta}_{kk}},
+\end{equation}
+the off-diagonal elements of $\hat{\Theta}$ are the partial correlations between stocks $j$ and $k$, conditional on all other stocks in the market.
+
+A partial-correlation edge indicates contemporaneous conditional dependence; it says nothing about the direction of transmission \parencite{AnufrievPanchenko2015}. The theoretical results behind the hypotheses, in contrast, were derived for observed exposure networks such as interbank claims, input--output links, and cross-holdings, where an edge is a contractual link along which a disturbance can travel. For that reason the graph is described in this thesis in terms of coupling and aggregation.
+
+\subsection{Penalty selection by edge stability}\label{sec:meth:stars}
+
+The penalty is chosen separately for each country--month with the stability approach of \textcite{LiuRoederWasserman2010}. For every candidate penalty the graph is estimated on $20$ subsamples of size $\lfloor 10\sqrt{n}\rfloor$, and the instability of the resulting edge sets is measured as
+\begin{equation}
+\hat{D}(\lambda) = \frac{2}{p(p-1)}\sum_{j<k} 2\hat\theta_{jk}\left(1-\hat\theta_{jk}\right),
+\end{equation}
+where $\hat\theta_{jk}$ is the share of subsamples in which edge $(j,k)$ is selected. The search runs from sparse to dense over a grid of $20$ points on $[0.10, 0.50]$, $\hat{D}$ is made monotone, and the selected penalty is the densest one at which instability stays below $\beta = 0.10$. The threshold was raised from the default of $0.05$ before estimation, on the basis of the same forty-node pilot: at $0.05$ the pilot graphs broke into twenty or more components and left almost no $k$-core structure for H1 to measure. On the twenty-node estimation panel, $\beta = 0.05$ leaves about ten edges on average, with two-thirds of the nodes outside the largest component (Table~\ref{tab:res:sens}).
+
+The resulting graphs are sparse (Table~\ref{tab:data:desc}, Figure~\ref{fig:meth:networks}). On the estimation panel they contain on average $22.9$ of $190$ possible edges, a mean degree of $2.3$. A typical graph falls apart into six connected components, its largest component holds about two-thirds of the nodes, and $22$ percent of the nodes have no edges. In the $2{,}440$ graphs of the seventeen non-US markets, which were stored for the firm-level design of Section~\ref{sec:meth:firm},, the deepest $k$-core has a shell index of $1$ or $2$ in $56$ percent of cases and of $4$ or more in only $11$ percent.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_networks.pdf}
+\caption{Three estimated domestic networks for December 2019, twenty nodes each. Edge width is proportional to $|\rho^p_{jk}|$; node colour is the stock's foreign exposure $w_k$ (Section~\ref{sec:meth:gateway}). Layouts are force-directed and carry no geographic meaning.}
+\label{fig:meth:networks}
+\end{figure}
+
+This sparsity matters for construct validity. The mechanisms behind the hypotheses were derived for large networks: the spreader result of \textcite{Kitsak2010} concerns the inner core of networks with thousands of nodes, and the results of \textcite{AlbertJeongBarabasi2000} concern heavy-tailed degree distributions. A graph with twenty nodes and about two edges per node has a shallow core, and its degree distribution cannot be heavy-tailed in any meaningful sense. The topology measures are thus rough proxies for the theoretical constructs, and the tests show whether these proxies are related to reception rather than testing the mechanisms themselves. Chapter~\ref{chapter:discussion} returns to this point.
+
+\section{Comparability Across Markets}\label{sec:meth:nulls}
+
+\subsection{Matching graph size}\label{sec:meth:matchedn}
+
+Most graph statistics depend on the number of nodes and edges as well as on the pattern of connections. In an unmatched version of the panel, where markets had between twenty and sixty constituents, mean coreness correlates $+0.87$ with the number of nodes. Since the number of constituents is related to market development, and market development to financial integration, this size effect would carry straight over into the relation with the dependent variable. Using the same number of nodes in every market removes it.
+
+Matching the number of nodes does not, however, fix the number of edges. With twenty nodes the edge count is just another way of expressing density, and the raw shell index becomes almost a function of it: on the estimation panel, raw coreness correlates $+0.99$ with the number of edges. Density is a meaningful property of a market, but because it is mechanically tied to every other statistic, the measures are also normalised, as described next.
+
+\subsection{Normalisation against random-graph nulls}
+
+Each measure that depends on graph size is also expressed as a $z$-score relative to $50$ random graphs,
+\begin{equation}
+z(m) = \frac{m(G) - \mathbb{E}\!\left[m(G^{*})\right]}{\sqrt{\operatorname{Var}\!\left[m(G^{*})\right]}}.
+\end{equation}
+The degree-preserving null rewires the observed graph through repeated double-edge swaps \parencite{MaslovSneppen2002}, leaving the degree of every node unchanged. A positive $z$-score against this null means that the core is deeper than the degree sequence alone would lead one to expect, so the score is free of density and degree heterogeneity. The Erdős--Rényi null \parencite{ErdosRenyi1959} draws graphs with the same number of nodes and edges. Degree concentration is compared with this second null, since against a degree-preserving null it would be zero by construction.
+
+Normalisation also changes what each hypothesis tests. Against the degree-preserving null, cohesion no longer measures how deep the core is, but how much deeper it is than would be expected by chance given the degree sequence. The concept is cleaner, but also narrower, which is why raw and normalised measures are reported side by side throughout.
+
+With about twenty-three edges, a fifth of the nodes isolated, fifty null graphs, and a statistic as coarse as the mean shell index, the null distribution is sometimes degenerate. When all fifty rewired graphs have the same mean shell index, its standard deviation is zero and the $z$-score is undefined; this happens in $49$ of the $2{,}597$ windows for normalised coreness, mostly in sparse windows for Mexico ($20$) and Finland ($15$), with on average eleven edges against twenty-two in the panel. These windows are left missing rather than imputed. When the null standard deviation is small but not zero, the $z$-score becomes large: normalised coreness exceeds $4$ in absolute value in $88$ windows and $6$ in $23$, which explains its range of $-4.3$ to $10.5$ (Table~\ref{tab:data:desc}). Against the Erd\H{o}s--R\'enyi null, whose graphs vary more, coreness never exceeds $5.4$, whereas the normalised degree Gini exceeds $4$ in $8$ percent of the windows. Because the hypotheses are tested on country means over more than a hundred months, a few extreme windows carry little weight. Winsorising the $z$-scores at $\pm 4$, dropping windows beyond that bound, or replacing the $z$-score by its rank within the month leaves the between-country correlation with reception between $-0.15$ and $-0.23$ for normalised coreness and between $-0.28$ and $-0.34$ for the normalised Gini, none of them significant (\texttt{a48\_null\_degeneracy.py}).
+
+\section{The Gateway Attribute}\label{sec:meth:gateway}
+
+Each stock $k$ carries an attribute $w_k \in [0,1]$ that measures its foreign exposure, adapted from the global integration measure of \textcite{PukthuanthongRoll2009}. For country $c$ and window $t$, principal components are extracted from the daily returns of the other country indices, and the first $K$ components that together explain seventy percent of the foreign variance are retained. For each domestic stock,
+\begin{equation}
+r_{k,t} = \alpha + \beta\, r_{\mathrm{dom},t} + \sum_{j=1}^{K}\left(\gamma_j\,\mathrm{PC}_{j,t} + \delta_j\,\mathrm{PC}_{j,t-1}\right) + \varepsilon_{k,t},
+\end{equation}
+where $r_{\mathrm{dom},t}$ is the equally weighted return of the twenty nodes. The exposure $w_k$ is the partial $R^2$ of the foreign components,
+\begin{equation}
+w_k = \left(\mathrm{SSR}_{\mathrm{dom}} - \mathrm{SSR}_{\mathrm{full}}\right)\big/\,\mathrm{SSR}_{\mathrm{dom}}.
+\end{equation}
+
+The lagged components follow \textcite{Dimson1979} and correct for non-synchronous trading. A stock in a market that closes before other markets open cannot respond to their news on the same day, so without the lag its exposure would be understated and $w_k$ would partly measure overlap in trading hours rather than economic exposure. A lead is deliberately left out, because it would pick up foreign markets reacting to the domestic stock. Including the lag lowers the cross-country correlation between mean exposure and overlap in trading hours from $0.67$ to $0.56$ (Section~\ref{sec:res:dv}).
+
+Three limitations remain. Being based on $R^2$, the measure rises with the share of systematic variance in a stock's returns, so $w_k$ mixes foreign exposure with general sensitivity to factors. It is computed on GARCH-filtered rather than raw returns. And it is an estimate, so every statistic built on it inherits estimation error.
+
+\section{Dependent Variable: Spillover Reception}\label{sec:meth:dv}
+
+\subsection{The Diebold--Yilmaz FROM measure}
+
+The dependent variable is the directional FROM spillover of \textcite{DieboldYilmaz2009,DieboldYilmaz2012,DieboldYilmaz2014}. A VAR(1) is estimated on country-index returns and followed by a generalised forecast-error variance decomposition over ten steps \parencite{PesaranShin1998,KoopPesaranPotter1996}. With $\tilde{\phi}_{ij}(H)$ denoting the normalised contribution of market $j$ to the $H$-step forecast-error variance of market $i$,
+\begin{equation}
+\mathrm{Reception}_{i,t} = 100 \sum_{j \neq i}\tilde{\phi}_{ij}(H).
+\end{equation}
+
+In the primary version, which uses weekly data, each country index is the equally weighted average of the daily log returns of the market's constituents, computed on the market's own trading calendar. The index covers the whole universe of up to sixty stocks (Section~\ref{sec:data:sample}), so the twenty network nodes are a subset of the stocks in the index. Daily returns are summed into weeks running from Thursday to Wednesday, following \textcite{BuchwalterDieboldYilmaz2026}. The VAR is estimated on a rolling window of $156$ weeks, the measure is computed every week, and the weekly values are averaged within each month. The system contains twenty-two markets: the eighteen markets of the estimation panel plus four that are part of the index panel but not of the network panel (Section~\ref{sec:data:sample}). These four can send spillovers but never act as receivers. As the window spans three years and the sample starts in January 2010, the weekly measure is available from January 2013 onwards.
+
+The daily version, used as a robustness check, estimates the same system on daily returns, assigning a return of zero to days on which a market is closed and using a rolling window of $\max(250, 15K) = 330$ days. This was the original specification, and it remains the outcome of the regime test, which was first specified on daily data.
+
+Both versions are computed with a Python port of the original R pipeline (the \texttt{Connectedness}\-\texttt{Approach} package; \cite{Gabauer_ConnectednessApproach}), which reproduces the R results on the earlier panel with a correlation of $0.99998$.
+
+Under generalised identification the VAR shocks remain correlated. The decomposition is then independent of the ordering of the variables, but it cannot separate transmission from contemporaneous co-movement, so a strongly correlated regional group adds to reception even when nothing has been transmitted \parencite{BuchwalterDieboldYilmaz2026}.
+
+\subsection{Choice of weekly data}\label{sec:meth:nonsync}
+
+On daily data across time zones, same-day co-movement between markets that are open at the same time enters the residual covariance matrix and is counted as connectedness, whereas news that reaches Asian markets only on the following day enters through the lag coefficients. The first effect inflates co-movement among the European markets. Zero returns on closed days make matters worse. Until January 2026 the Tel Aviv Stock Exchange traded from Sunday to Thursday, and the price data used here contain no Sunday observations, so the Israeli series covers Monday to Thursday only and Israel counts as closed on almost a quarter of the days on which the other markets trade (Section~\ref{sec:data:calendar}). Israel's reception accordingly drops from $83$ on weekly data to $61$ on daily data. For these reasons the original applications of the connectedness framework and of its clustered version to international equity markets work with weekly returns \parencite{DieboldYilmaz2009,BuchwalterDieboldYilmaz2026}, and so does this thesis.
+
+Weekly data come at a cost, however. The estimation window grows from one year to three, so the outcome moves slowly and lags behind the one-year topology window. Reception also lies closer to its upper limit: with twenty-two markets and a high average correlation, the off-diagonal share lies between $80$ and $92$ for every market, and its standard deviation across countries on the estimation panel is only $3.9$ points.
+
+\subsection{Clustered identification}\label{sec:meth:clustered}
+
+Following \textcite{BuchwalterDieboldYilmaz2026}, the markets are divided into $C$ clusters, and the reduced-form residuals of the VAR are made orthogonal across clusters while remaining correlated within them. This is achieved by sequential block projection. With $\boldsymbol{u}_c$ the residuals of cluster $c$ and $\boldsymbol{u}_{<c}$ those of all earlier clusters,
+\begin{equation}
+\boldsymbol{\varepsilon}_c = \boldsymbol{u}_c - \boldsymbol{\Sigma}_{c,<c}\,\boldsymbol{\Sigma}_{<c,<c}^{-1}\,\boldsymbol{u}_{<c}.
+\end{equation}
+Stacked over the clusters, this defines a lower block-triangular matrix $\boldsymbol{Q}_C^{-1}$ with identity matrices on the diagonal, such that $\boldsymbol{\Omega}_C = \boldsymbol{Q}_C^{-1}\boldsymbol{\Sigma}\boldsymbol{Q}_C^{-\top}$ is block diagonal. The clustered decomposition is
+\begin{equation}
+\tilde{\theta}^{C}_{ij}(H) = \frac{\omega_{C,jj}^{-1}\sum_{h=0}^{H-1}\left(\boldsymbol{e}_i^{\top}\boldsymbol{A}_h\boldsymbol{Q}_C\boldsymbol{\Omega}_C\boldsymbol{e}_j\right)^{2}}{\sum_{h=0}^{H-1}\boldsymbol{e}_i^{\top}\boldsymbol{A}_h\boldsymbol{\Sigma}\boldsymbol{A}_h^{\top}\boldsymbol{e}_i},
+\end{equation}
+normalised so that each row sums to one and averaged over the $3! = 6$ possible orderings of the clusters. Each market's reception then splits into an own share, a co-movement share from markets in the same cluster, and a contagion share from markets in other clusters. The clusters are the three regions of Table~\ref{tab:data:sample}; of the four markets that only send spillovers, Spain and Ireland belong to Europe and New Zealand and Singapore to Asia-Pacific. The clusters are therefore of unequal size, with twelve of the twenty-two markets in Europe, six in Asia-Pacific, and four in the Americas. A European receiver thus has ten senders outside its own cluster, an Asia-Pacific receiver sixteen, and a receiver in the Americas eighteen. Because the contagion share sums over senders in other clusters, it depends on the size of the receiver's cluster as well as on transmission, a point Section~\ref{sec:res:dv} takes up. The contagion share has no causal interpretation either. It is the part of reception attributed to other regions under the assumption that shocks are orthogonal across regions, and as the component that comes closest to transmission it serves as a second primary outcome. Clustered and generalised measures are computed from the same VAR, and with $C = 1$ the two coincide.
+
+\subsection{Timing}\label{sec:meth:lag}
+
+Topology in the window ending in month~$t$ is related to reception in month~$t+1$. This lag does not identify a causal effect. Since the one-year topology window lies inside the three-year outcome window, the lag puts the information in order but does not separate the samples. Only the ex-ante check of Section~\ref{sec:design:estimation}, in which predictor and outcome periods do not overlap, and the firm-level design, in which the network is estimated before each event, achieve that separation.
+
+\subsection{Sign and frequency decompositions}\label{sec:meth:decomp}
+
+The directional predictions rely on two decompositions of the daily measure. The sign decomposition follows \textcite{BarunikKocendaVacha2016} and splits reception into a ``bad'' component estimated on $r_t^2\mathbf{1}\{r_t<0\}$ and a ``good'' component estimated on $r_t^2\mathbf{1}\{r_t>0\}$, a daily approximation of their measure based on realised semivariances. The frequency decomposition follows \textcite{BarunikKrehlik2018} and uses the spectral representation of the variance decomposition to split reception into a short band, covering cycles of up to ten trading days, and a long band covering slower cycles. Both are computed on daily data as originally planned, since defining frequency bands on weekly data would have meant introducing a new choice.
+
+\section{Firm-Level Propagation Test}\label{sec:meth:firm}
+
+Whereas the country-level design compares markets with different network structures, the mechanism behind H3 also implies a sharper prediction at the firm level: a foreign shock enters through internationally exposed firms and spreads from there to their neighbours in the domestic network. Testing this requires an exogenous foreign shock and a network measured before it. The approach resembles that of \textcite{OzdagliWeber2017}, who show that monetary policy shocks spread through production networks in the US stock market, and draws on the network autocorrelation literature \parencite{Leenders2002}.
+
+The shock series is the high-frequency US monetary policy surprise from the US Monetary Policy Event-Study Database \parencite{AcostaEtAl2025}, an extension of the series of \textcite{BauerSwanson2023}. It covers $110$ events between 2011 and 2023 and is standardised to unit variance, with positive values denoting hawkish surprises. As a second series I use the pure monetary policy shock of \textcite{JarocinskiKaradi2020}, which strips out central-bank information effects. Both are taken from the harmonised collection of \textcite{Adams2025shocks}.
+
+For each of the seventeen non-US markets and each event, the response of stock $k$ is $R_{kce} = 100 \times \log(P_{\text{after}} / P_{\text{before}})$, where $P_{\text{before}}$ is the last local closing price before the event date and $P_{\text{after}}$ the first local closing price after it. The window thus spans the event day and the day after, which contains the announcement in every time zone.
+
+The network is the twenty-node graph of Section~\ref{sec:meth:network}, estimated on the window ending at the last month-end before the event. A stock's neighbour exposure is the mean exposure of its neighbours, weighted by the partial correlations, $N_k = \sum_j |\rho^p_{kj}| w_j / \sum_j |\rho^p_{kj}|$, and its strength is $s_k = \sum_j |\rho^p_{kj}|$. Stocks without neighbours have no neighbour exposure and are dropped. The specification is
+\begin{equation}
+R_{kce} = \alpha_{ce} + \beta_1 S_e w_k + \beta_2 S_e N_k + \beta_3 S_e s_k + \gamma_1 w_k + \gamma_2 N_k + \gamma_3 s_k + \varepsilon_{kce},
+\end{equation}
+with $w_k$, $N_k$, and $s_k$ standardised. The country-by-event fixed effect $\alpha_{ce}$ absorbs the average response of each market, so the coefficients are identified from differences between stocks in the same market reacting to the same event. The hypothesis is $\beta_2 < 0$: after a hawkish surprise, stocks with exposed neighbours should fall further, given their own exposure and strength. Standard errors are clustered by event.
+
+Neighbours in a graphical lasso network are themselves defined by co-movement, which could produce a spurious neighbour effect. Two placebo tests guard against this. In the first, each pre-event network is rewired with degree-preserving swaps that keep the edge weights, and $\beta_2$ is re-estimated $200$ times; if the particular network structure matters, the observed coefficient should lie in the lower tail of this distribution. In the second, the $110$ shock values are assigned in random order to $110$ randomly drawn days without an event, again $200$ times. The hypothesis counts as supported only if $\beta_2$ is significantly negative and also falls below the fifth percentile of both placebo distributions.
+
+\section{Computational Reproducibility}\label{sec:meth:repro}
+
+The graphical lasso is solved with \texttt{scikit-learn}~1.7.2 \parencite{Pedregosa2011}. Version~1.9.0 fails to converge for some penalties in the range covered by the stability search, and when warnings are suppressed it does so silently and returns wrong graphs. The pipeline therefore records the number of non-converged fits in each window: $3$ of the $2{,}597$ windows of the primary panel contain one, against $136$ of $2{,}694$ on the sensitivity panel with $N = 17$, of which $58$ are in Brazil. Subsampling for the stability selection and the random-graph ensembles use fixed seeds, and each window is estimated independently. Appendix~\ref{app:repro} lists the script behind every table.

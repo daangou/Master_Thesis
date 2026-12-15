@@ -1,0 +1,44 @@
+== 1. Equivalence bounds (country means, n = 18)
+  MDE, one-sided 5%, 80% power: |r| = 0.566;  two-sided 5%, 80%: |r| = 0.619
+  Coreness (z)         r -0.108 | one-sided 95% upper bound in registered direction +0.307 | TOST equivalence bound 0.487
+  Degree Gini (z)      r -0.360 | one-sided 95% upper bound in registered direction +0.048 | TOST equivalence bound 0.665
+  Gateway centrality   r +0.354 | one-sided 95% upper bound in registered direction +0.661 | TOST equivalence bound 0.661
+  Alignment            r +0.206 | one-sided 95% upper bound in registered direction +0.561 | TOST equivalence bound 0.561
+  Firm-level: beta2 -0.0294 (se 0.0242); MDE one-sided 5%/80% = 0.0602; own-exposure beta1 = -0.0660; one-sided 95% bound on beta2 = -0.0692
+
+== 2. Specification curve (5 constructions x 4 outcomes = 20 per measure)
+  Coreness (z)         median r -0.021 | range [-0.133, +0.279] | positive 10/20 | p<0.05 0/20 (signs: [])
+  Degree Gini (z)      median r -0.199 | range [-0.486, +0.232] | positive 2/20 | p<0.05 2/20 (signs: [-1, -1])
+  Gateway centrality   median r +0.264 | range [-0.246, +0.411] | positive 14/20 | p<0.05 0/20 (signs: [])
+  Alignment            median r +0.187 | range [-0.206, +0.328] | positive 13/20 | p<0.05 0/20 (signs: [])
+  check primary reproduces Table 6.3: {'Coreness (z)': -0.104, 'Degree Gini (z)': -0.361, 'Gateway centrality': 0.351, 'Alignment': 0.209}
+
+== 3. Disjoint-window outcome: topology month t vs reception whose VAR window starts after t
+  weekly, 156-week window, outcome dated t+36: 1953 country-months, 17 markets, topology months 2010-12..2020-12
+    Coreness (z)         r +0.026 (p 0.921)
+    Degree Gini (z)      r -0.375 (p 0.138)
+    Gateway centrality   r +0.326 (p 0.202)
+    Alignment            r +0.493 (p 0.044)
+    Mean exposure        r +0.631 (p 0.007)
+  daily, 330-day window, outcome dated t+16: 2309 country-months, 18 markets, topology months 2010-12..2022-08
+    Coreness (z)         r -0.104 (p 0.683)
+    Degree Gini (z)      r -0.346 (p 0.159)
+    Gateway centrality   r +0.349 (p 0.156)
+    Alignment            r +0.255 (p 0.308)
+    Mean exposure        r +0.671 (p 0.002)
+
+== 4. v1 controls: sector composition and trade-network centrality (partial correlations on country means)
+  trade centrality available for 17 markets; r with reception +0.134
+  Coreness (z)         | sector weights -0.230 (p 0.409) | sector HHI -0.100 (p 0.703) | trade centrality -0.045 (p 0.869, n 17)
+  Degree Gini (z)      | sector weights -0.545 (p 0.036) | sector HHI -0.379 (p 0.134) | trade centrality -0.357 (p 0.175, n 17)
+  Gateway centrality   | sector weights +0.526 (p 0.044) | sector HHI +0.353 (p 0.164) | trade centrality +0.392 (p 0.134, n 17)
+  Alignment            | sector weights +0.062 (p 0.826) | sector HHI +0.210 (p 0.419) | trade centrality +0.406 (p 0.118, n 17)
+  Mean exposure        | sector weights +0.671 (p 0.006) | sector HHI +0.654 (p 0.004) | trade centrality +0.706 (p 0.002, n 17)
+
+== 5. Penalty grid [0.10, 0.50]: selected lambda min 0.100, max 0.301; share at lower edge 0.0019, at upper edge 0.0000
+
+== 4b. With sector weights AND mean exposure (the mandatory H3 control)
+  Coreness (z)         +0.041 (p 0.890, df 12)
+  Degree Gini (z)      -0.447 (p 0.109, df 12)
+  Gateway centrality   +0.317 (p 0.270, df 12)
+  Alignment            +0.290 (p 0.315, df 12)

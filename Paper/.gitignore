@@ -1,0 +1,35 @@
+## LaTeX build artifacts
+*.aux
+*.acn
+*.acr
+*.alg
+*.glg
+*.bbl
+*.bcf
+*.bcf-SAVE-ERROR
+*.blg
+*.fdb_latexmk
+*.fls
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.pdfxref
+*.run.xml
+*.stderr
+*.stdout
+*.synctex.gz
+*.tdo
+*.toc
+*.xdv
+*-blx.bib
+texput.log
+
+## Compiled output (figures/assets PDFs are source files, keep those)
+/main.pdf
+/thesis.pdf
+/exam.pdf

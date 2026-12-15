@@ -1,0 +1,90 @@
+== DIAGNOSTICS (A2 primary panel) | old legacy panel
+Coreness_Z               AR1 0.19 btw   3.6% pF 0.000 split +0.50 || old AR1 0.17 btw   1.1% split -0.10
+Coreness_Z_ER            AR1 0.22 btw   6.9% pF 0.000 split +0.63 || old AR1 0.20 btw   0.7% split +0.18
+Network_Coreness         AR1 0.69 btw  33.9% pF 0.000 split +0.95 || old AR1 0.54 btw  19.3% split +0.88
+Net_Density              AR1 0.72 btw  35.2% pF 0.000 split +0.95 || old AR1 0.56 btw  20.0% split +0.88
+Degree_Gini_Z            AR1 0.64 btw  22.5% pF 0.000 split +0.68 || old AR1 0.50 btw   9.7% split +0.60
+Degree_Gini              AR1 0.67 btw  38.6% pF 0.000 split +0.95 || old AR1 0.38 btw  19.3% split +0.95
+kappa                    AR1 0.71 btw  32.2% pF 0.000 split +0.90 || old AR1 0.58 btw  17.8% split +0.78
+Kappa_Z                  AR1 0.62 btw  18.7% pF 0.000 split +0.70 || old AR1 0.50 btw   9.8% split +0.64
+freeman_centralization   AR1 0.55 btw  14.4% pF 0.000 split +0.83 || old AR1 0.46 btw  12.5% split +0.70
+gateway_centrality       AR1 0.50 btw  24.7% pF 0.000 split +0.93 || old AR1 0.34 btw  20.8% split +0.92
+eca_capres               AR1 0.62 btw   6.7% pF 0.000 split +0.43 || old AR1 0.48 btw   6.8% split +0.60
+eca_capres_placebo       AR1 0.64 btw   5.5% pF 0.000 split +0.23 || old AR1 0.46 btw   6.8% split +0.61
+mean_abs_corr            AR1 0.89 btw  49.0% pF 0.000 split +0.99 || old AR1 0.78 btw  31.1% split +0.95
+Market_Integration       AR1 0.86 btw  58.3% pF 0.000 split +0.98 || old AR1 0.81 btw  51.5% split +0.97
+Spillover_Reception      AR1 0.97 btw  51.6% pF 0.000 split +0.98 || old AR1 0.97 btw  56.5% split +0.98
+corr country means raw coreness vs density 0.998
+placebo alignment vs DV 0.08 real 0.206
+
+== SIZE: corr with n_edges (pooled, A2 network panel)
+  coreness raw   +0.99
+  gini raw       -0.76
+  coreness z     +0.00
+  gini z         -0.05
+  kappa z        -0.04
+  mean edges 22.4 mean degree 2.24
+
+== ORTHOGONALITY pooled (country means)
+  Coreness_Z x Degree_Gini_Z: +0.02 (-0.22)
+  Coreness_Z x gateway_centrality: -0.08 (+0.14)
+  Degree_Gini_Z x gateway_centrality: -0.18 (-0.18)
+  kappa_z vs gini_z 0.967 kappa_z vs coreness_z 0.009
+
+== MUNDLAK between coef: DK auto p, DK24 p
+  Coreness_Z             bB  -0.707 pDK 0.3330 pDK24 0.5957
+  Network_Coreness       bB  -0.547 pDK 0.0040 pDK24 0.0645
+  Degree_Gini_Z          bB  -2.913 pDK 0.0000 pDK24 0.0000
+  Degree_Gini            bB  -1.393 pDK 0.0000 pDK24 0.0000
+  kappa                  bB  -1.243 pDK 0.0000 pDK24 0.0011
+  gateway_centrality     bB  +2.976 pDK 0.0000 pDK24 0.0000
+  eca_capres             bB  +6.244 pDK 0.0000 pDK24 0.0000
+  mean_abs_corr          bB  -0.364 pDK 0.0312 pDK24 0.1447
+  Market_Integration     bB  +3.373 pDK 0.0000 pDK24 0.0000
+  placebo rejection rates {'DK': np.float64(0.84), 'DK24': np.float64(0.69), 'cl': np.float64(0.097)}
+
+== WITHIN (2WFE, two-way clustered)
+  Coreness_Z             b -0.116 p 0.354
+  Degree_Gini_Z          b -0.263 p 0.264
+  Network_Coreness       b -0.093 p 0.767
+  gateway_centrality     b -0.182 p 0.228
+  Market_Integration     b -0.030 p 0.856
+
+== DV STRUCTURE (weekly, 2013-2023)
+  regional means gen: {'Americas': 85.2, 'AsiaPacific': 85.6, 'Europe': 90.3}  SD 3.86  range 80.3 92.0
+  Europe R2 gen 0.42 contag 0.891 ex-Israel gen 0.605
+  regional clustered means:
+              own  comov  contag  total
+Region                                 
+Americas     26.3   18.5    55.2   73.7
+AsiaPacific  25.4   20.1    54.6   74.6
+Europe       12.9   51.2    36.0   87.1
+  Europe own/comov/contag {'own': 12.9, 'comov': 51.2, 'contag': 36.0, 'total': 87.1}  non-Europe {'own': 25.8, 'comov': 19.3, 'contag': 54.9, 'total': 74.2}
+                  Region   gen   own  comov  contag  total
+Country                                                   
+Italy             Europe  90.5  12.9   56.0    31.1   87.1
+Belgium           Europe  91.2  11.0   54.3    34.7   89.0
+Israel            Europe  83.1  28.3   36.7    35.1   71.7
+Finland           Europe  90.9  11.8   53.1    35.1   88.2
+France            Europe  92.0   9.1   55.5    35.4   90.9
+Switzerland       Europe  89.8  13.8   50.2    36.0   86.2
+Germany           Europe  91.8   9.5   54.3    36.2   90.5
+Netherlands       Europe  91.6   9.8   53.2    37.0   90.2
+Sweden            Europe  90.8  12.0   49.2    38.8   88.0
+UK                Europe  91.3  10.4   49.3    40.3   89.6
+Brazil          Americas  80.3  32.8   17.3    49.9   67.2
+Mexico          Americas  82.3  31.3   18.4    50.3   68.7
+India        AsiaPacific  81.8  31.1   18.3    50.6   68.9
+Hong Kong    AsiaPacific  85.9  24.3   22.4    53.3   75.7
+Japan        AsiaPacific  87.2  24.1   18.8    57.1   75.9
+Australia    AsiaPacific  87.7  22.0   20.8    57.3   78.0
+Canada          Americas  88.3  21.3   19.4    59.3   78.7
+USA             Americas  89.9  19.9   18.7    61.4   80.1
+  DAILY: Europe comov/contag {'comov': 64.9, 'contag': 17.6} non-Europe {'comov': 18.6, 'contag': 44.7} Europe R2 contag 0.847 SD gen 8.89 Israel daily 61.4 weekly 83.1
+  corr(overlap, gen weekly) +0.575
+  corr(overlap, wbar(lag)) +0.557
+  corr(overlap, comov w) +0.934
+  corr(overlap, contag w) -0.931
+  corr(overlap, gen daily) +0.539
+  corr(overlap, comov d) +0.946
+  corr(overlap, contag d) -0.965

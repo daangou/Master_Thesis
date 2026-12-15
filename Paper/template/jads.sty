@@ -1,0 +1,837 @@
+% jads.sty
+
+% --- METADATA -----------------------------------------------------------------
+\NeedsTeXFormat{LaTeX2e}
+% NOTE: 'template/jads' (not 'jads') so the name matches how it is loaded;
+% otherwise LaTeX warns "requested package `template/jads', provides `jads'".
+\ProvidesPackage{template/jads}[2026/06/19 v2.2 JADS report]
+%2026 Developed by Iris Van Ysacker
+
+% Define copyright text
+\newcommand{\templatecopyright}{\textcopyright\ 2026, Iris Van Ysacker. JADS template v2.2  adatpted to JADS thesis V1  by A.G.Bocsardi}
+
+
+% --- PACKAGES AND SETUP -------------------------------------------------------
+%% Core LaTeX utilities and option handling 
+\RequirePackage{keyval}        % For handling package options
+\RequirePackage{ifthen}
+\RequirePackage{etoolbox}
+\RequirePackage{xparse}       % For advanced command definitions
+%% Fonts and encoding
+\RequirePackage{iftex}
+% microtype's TU/OTF character-slot inheritance emits harmless warnings under
+% XeLaTeX; keep its full optimisations for pdfLaTeX and disable only these
+% features for the XeLaTeX path.
+\ifxetex
+  \RequirePackage[protrusion=false,expansion=false]{microtype}
+\else
+  \RequirePackage{microtype}
+\fi
+%% Colors and graphics 
+\RequirePackage[dvipsnames,table]{xcolor} % 'usenames' is obsolete and only warns
+\RequirePackage{graphicx}      % Include images
+\RequirePackage{tikz}
+\usetikzlibrary{matrix, positioning, shadows}
+%% Page layout and geometry 
+\RequirePackage{geometry}
+\RequirePackage{emptypage}
+\RequirePackage{setspace}
+\RequirePackage{hanging}
+%% Sectioning, titles, and headers 
+\RequirePackage{titlesec}
+\RequirePackage{titling}
+% The titling package fully expands \@author at \author time
+% (\protected@xdef\theauthor), and hyperref expands it for PDF metadata —
+% both before the titlepage locally defines \And/\AND. Provide safe global
+% separators here; \@maketitle shadows them with richer tabular versions.
+\providecommand{\And}{, }
+\providecommand{\AND}{, }
+\RequirePackage{fancyhdr}
+%% Lists and enumeration 
+\RequirePackage[shortlabels]{enumitem}
+%% Tables 
+\RequirePackage{array}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{multirow}
+\RequirePackage{multicol}
+%% Figures and captions 
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\captionsetup{position=bottom} % Set captions below
+\captionsetup[subfloat]{position=bottom} % Set captions of subelements below
+%% Mathematics 
+\RequirePackage{amsmath}       % AMS math package
+\RequirePackage{amssymb}       % AMS symbols
+\RequirePackage{amsthm}        % For writing proofs
+\RequirePackage{siunitx}
+%% Algorithms and code 
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+\RequirePackage{listings}
+%% Document structure and TOC 
+\RequirePackage{appendix}
+\RequirePackage{chngcntr}
+\RequirePackage[acronym]{glossaries}
+%% Miscellaneous 
+\RequirePackage{shortvrb}
+\RequirePackage{datetime}
+\RequirePackage{xstring}
+\RequirePackage{xpatch}
+\RequirePackage{mdframed}
+
+
+% --- OPTION DECLARATIONS ------------------------------------------------------
+% Declare toc option
+\DeclareOption{toc=true}{\def\@toctrue{true}}
+\DeclareOption{toc=false}{\def\@toctrue{false}}
+
+% Set default value for toc
+\ifx\@toctrue\undefined
+  \def\@toctrue{false} % Default to true if not specified
+\fi
+
+
+% Declare the identity option
+\DeclareOption{identity=none}{\def\@identity{none}}
+\DeclareOption{identity=normal}{\def\@identity{normal}}
+\DeclareOption{identity=full}{\def\@identity{full}}
+
+% Set default value for identity
+\ifx\@identity\undefined
+  \def\@identity{normal} % Default to normal if not specified
+\fi 
+
+
+% Declare title page option
+\DeclareOption{titlepage=true}{\def\@titlepage{true}}
+\DeclareOption{titlepage=false}{\def\@titlepage{false}}
+
+% Set default value for titlepage
+\ifx\@titlepage\undefined
+  \def\@titlepage{true} % Default to true if not specified (was wrongly setting \@toctrue)
+\fi
+
+% Declare single author option
+\newif\ifsingleauthor
+\singleauthorfalse
+
+\DeclareOption{singleauthor=true}{\singleauthortrue}
+\DeclareOption{singleauthor=false}{\singleauthorfalse}
+
+
+
+
+
+% Process the all options
+\ProcessOptions %\relax
+
+
+
+% --- TABLE OF CONTENTS, BEFORE AND AFTER --------------------------------------
+% Include before TOC, such as absract and preface
+\newcommand{\beforetoc}[1]{%
+    \def\@beforetoc{#1}%
+}
+
+% Command to include the TOC based on the option
+\newcommand{\showtoc}{
+  \ifthenelse{\equal{\@toctrue}{true}}{
+    {\color{darkbluetext} \hypersetup{linkcolor=darkbluetext} \tableofcontents }
+  }{}
+}
+
+\newcommand{\aftertoc}[1]{%
+    \def\@aftertoc{#1}%
+}
+
+% Default to empty when the user never calls \beforetoc/\aftertoc,
+% otherwise \@maketitle hits 'Undefined control sequence'.
+\providecommand{\@beforetoc}{}
+\providecommand{\@aftertoc}{}
+
+
+% --- COLOR DEFINITIONS --------------------------------------------------------
+
+\definecolor{midnight}{RGB}{45,47,127}
+\definecolor{siena}{RGB}{143,53,42}
+\definecolor{mint}{RGB}{139,203,183}
+\definecolor{army}{RGB}{76,85,57}
+\definecolor{ice}{RGB}{207,225,235}
+\definecolor{petrol}{RGB}{12,94,121}
+\definecolor{sunset}{RGB}{202,49,85}
+\definecolor{desert}{RGB}{172,143,45}
+\definecolor{darkbluetext}{RGB}{12,12,33} % #0c0c21, (25 darker)
+
+%% Color gradients
+% petrol - mint
+% petrol - sunset
+% sunset - desert
+
+% mid gradients
+\definecolor{sea}{RGB}{76,149,152}
+\definecolor{patinaviolet}{RGB}{107,87,103}
+\definecolor{spice}{RGB}{187,111,65}
+
+
+
+% --- DOCUMENT BEGINNNING ------------------------------------------------------
+
+% Make author separators (\And/\AND) and line breaks safe for PDF metadata:
+% hyperref expands pdfauthor={\@author} at \begin{document}, before the
+% titlepage defines them.
+\@ifundefined{pdfstringdefDisableCommands}{}{%
+  \pdfstringdefDisableCommands{%
+    \def\And{, }%
+    \def\AND{, }%
+    \def\\{ }%
+  }%
+}
+
+% hyperref is expected to be loaded before jads (as in the template files).
+% Set the preamble-only hyperref options here (setting them in \AtBeginDocument
+% only produces 'option already used' warnings), and load bookmark for
+% well-formed PDF outlines.
+\@ifundefined{hypersetup}{}{%
+  \hypersetup{pdfdisplaydoctitle=true, pdfstartview={Fit}}%
+  \RequirePackage{bookmark}%
+}
+
+% Set the default font color for the document
+\AtBeginDocument{
+    \color{darkbluetext}
+     \hypersetup{
+        pdftitle={\@title: \@subtitle},
+        pdfauthor={\@author},
+        pdfcreator={JADS LaTeX Template v2.2}
+      }% pdfdisplaydoctitle/pdfstartview are set at package load (preamble-only)
+}
+
+% --- FONT SELECTION -----------------------------------------------------------
+\ifxetex
+  \RequirePackage{fontspec}
+  % Set fonts as needed
+  \ifthenelse{\equal{\@identity}{normal}}{
+    \setmainfont{Arial}
+    \newfontface\sectionfont{Arial}
+  }{
+    \ifthenelse{\equal{\@identity}{full}}{
+      \setmainfont{Swiss 721}[
+            Path=./template/fonts/,
+            Extension = .otf,
+            UprightFont=* Light,
+            BoldFont=* Medium,
+            ItalicFont=* Light,
+            ItalicFeatures={FakeSlant=0.2},
+            BoldItalicFont=* Bold Italic
+            ]
+        \newfontface\sectionfont{GravurCondensed}[
+            Path=./template/fonts/,
+            Extension = .otf,
+            UprightFont=*-Regular,
+            BoldFont=*-Bold,
+            % ItalicFont=*-Italic,
+            % BoldItalicFont=*-BoldItalic
+            ]         
+    }{
+      % Default LaTeX fonts (identity=none)
+      % \sectionfont falls back to a no-op so headings use the current font
+      \providecommand{\sectionfont}{}
+    }
+  }
+\else
+  % pdfLaTeX/LuaLaTeX: approximate the JADS look with T1 Type 1 fonts
+  % (Swiss 721 -> Nimbus Sans/Helvetica, GravurCondensed -> Helvetica Narrow Bold)
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern} % scalable Type 1 Latin Modern (avoids bitmap EC fonts)
+  % Load the mono font definitions before adding the missing bold-condensed alias.
+  \InputIfFileExists{t1lmtt.fd}{}{}
+  \DeclareFontShape{T1}{lmtt}{bc}{n}{<->ssub*lmtt/b/n}{}
+  \ifdefined\pdfsuppresswarningpagegroup
+    \pdfsuppresswarningpagegroup=1 % JADS logos trigger a harmless page-group nit
+  \fi
+  \ifthenelse{\equal{\@identity}{none}}{
+    % Keep the default LaTeX fonts; set up your own (and \sectionfont) here
+    \providecommand{\sectionfont}{} % no-op: titles use the current font
+  }{
+    \RequirePackage[scaled=0.95]{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+    \newcommand{\sectionfont}{\fontfamily{phv}\fontseries{bc}\selectfont}
+  }
+\fi
+
+
+
+% --- HEADER, FOOTER -----------------------------------------------------------
+
+% Extra variable definitions
+\newcommand{\printsemester}{}
+\newcommand{\printsupervisorstitle}{}
+\newcommand{\printsupervisorsnotitle}{}
+\newcommand{\printthirdpartytitle}{}
+\newcommand{\printthirdpartynotitle}{}
+\newcommand{\printversion}{}
+\newcommand{\printquote}{We do cool stuff that matters, with data}
+
+% Define keyword environment
+\newcommand{\keywords}[1]{%
+    \def\@keywords{#1}% Store it (matches your style)
+    \par\noindent\textbf{Keywords:} #1\par % Print in document
+    \hypersetup{pdfkeywords={#1}}% Apply to PDF metadata immediately
+}
+
+\renewcommand{\title}[1]{%
+  \def\@title{#1}%
+}
+\newcommand{\subtitle}[1]{%
+  \def\@subtitle{#1}%
+  \renewcommand{\printquote}{\@subtitle}
+}
+
+\newcommand{\degree}[1]{%
+  \def\@degree{#1}%
+}
+\def\@degree{Master Thesis}
+
+\newcommand{\shorttitle}[1]{%
+    \def\@shorttitle{#1}%
+}
+
+\newcommand{\coursecode}[1]{%
+    \def\@coursecode{#1}%
+}
+\newcommand{\course}[1]{%
+    \def\@course{#1}%
+}
+\newcommand{\printcourse}{
+    \@coursecode~\@course
+}
+
+\newcommand{\semester}[1]{\renewcommand{\printsemester}{
+  {#1 Semester~}%
+  \ifthenelse{\equal{#1}{Fall}}{%
+    \ifnum\the\month < 4\relax%
+      \the\numexpr\year-1\relax-\the\year%
+    \else%
+      \the\year-\the\numexpr\year+1\relax%
+    \fi%
+  }{%
+    \the\numexpr\year-1\relax-\the\year%
+  }%
+}}
+
+\newcommand{\preparedby}{Prepared by: \@author}
+
+\newcommand{\thirdparty}[2][Prepared for]{%
+    \def\@thirdparty{#2}%
+    \renewcommand{\printthirdpartytitle}{\noindent\hangindent=1.5em\hangafter=0 #1: #2 \par\vspace{1em}
+        }
+    \renewcommand{\printthirdpartynotitle}{#1\\ #2 \par\vspace{1em}
+        }
+}
+\newcommand{\supervisors}[2][Supervisors]{%
+    \def\@supervisors{#2}%
+    \renewcommand{\printsupervisorstitle}{\noindent\hangindent=1.5em\hangafter=0 #1: #2 \par\vspace{1em}
+        }
+    \renewcommand{\printsupervisorsnotitle}{#1\\ #2 \par\vspace{1em}
+        }
+}
+
+\newcommand{\thirdpartylogo}[1]{\def\@thirdpartylogo{#1}}
+
+\newcommand{\version}[1]{%
+    \def\@version{#1}%
+    \renewcommand{\printversion}{{#1} \par \vspace{1em}
+        }
+}
+
+%Redefine date format
+\renewcommand{\today}{\the\day~\monthname[\the\month]~\the\year}
+
+% Header and footer first page
+\fancypagestyle{plain}{%
+    \fancyhf{}
+    \fancyhead[LE,RO]{}
+    \fancyfoot[LO,RE]{\@shorttitle}
+    \fancyfoot[LE,RO]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+}
+
+
+\fancypagestyle{titlepage}{%
+    \fancyhf{}
+    \begin{tikzpicture}[remember picture, overlay]
+        \fill[left color=petrol, right color=mint] (current page.south west) rectangle (current page.north east);
+    \end{tikzpicture}
+    \fancyfoot[C]{
+    % [0pt][0pt]: the banner is taller than \footskip; zero declared height/depth
+    % keeps its position while avoiding fancyhdr's '\footskip is too small'.
+    \raisebox{0pt}[0pt][0pt]{\includegraphics[width=1\textwidth]{template/assets/official-logo-banner-small.pdf}}
+    }
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+\fancypagestyle{coverimage}{%
+    \fancyhf{}
+    \fancyhead[C]{%
+        \includegraphics[width=1\textwidth]{template/assets/official-logo-banner-small-shadow.pdf}
+    }
+    \fancyfoot[L]{%
+    \begin{minipage}[b][3cm][c]{7.5cm}
+        \flushleft
+        {\sectionfont \bfseries \large \color{midnight} \printquote}
+    \end{minipage}
+    }
+    \fancyfoot[R]{%
+        \begin{minipage}[b][3cm][c]{8.5cm}
+            \raggedright
+            \ifdefined\@thirdpartylogo
+                \makebox[\dimexpr\textwidth+2cm][r]{%
+                    \hfill
+                    \includegraphics[height=2cm]{template/assets/JADS_logo_CMYK.pdf}
+                    \includegraphics[height=2cm,width=5cm]{\@thirdpartylogo}
+                }
+            \else
+                \makebox[\dimexpr\textwidth+1cm][r]{%
+                    \hfill
+                    \includegraphics[height=2cm]{template/assets/JADS_logo_CMYK.pdf}
+                }
+            \fi
+        \end{minipage}
+    }
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+    
+    \fancypage{\begin{tikzpicture}[remember picture, overlay]
+    % Top image
+    \node[anchor=north west, inner sep=0pt, minimum width=\paperwidth, minimum height=19.2cm] at (current page.north west) {
+        \makebox[\paperwidth][c]{%
+            \includegraphics[height=19.2cm]{\@coverimage}
+        }
+    };
+    % Gradient from a to b
+    \fill[left color=petrol, right color=mint]
+      (current page.north west) ++(0,-19.2cm) rectangle ++(\paperwidth,-7cm);
+    \end{tikzpicture}
+    }{}
+}
+
+
+% --- REPORT VS ARTICLE---------------------------------------------------------
+
+% Define functions based on enabled report class
+    %% For report/book class
+    % Define geometry
+    \geometry{a4paper,twoside, total={6in, 9.2in}, bindingoffset=0.5in}
+
+    % Do include Contents in TOC
+    \RequirePackage{tocbibind}
+    
+    % Redefine section commands to use the new font
+    \titleformat{\chapter}[display]
+      {\sectionfont\huge\bfseries} % Format for "Chapter X"
+      {Chapter \thechapter} % Label
+      {20pt} % Vertical separation between label and title
+      {\sectionfont\Huge\bfseries} % Format for chapter title
+    \titleformat{\section}
+      {\sectionfont\Large\bfseries}
+      {\thesection}
+      {1em}
+      {}
+    \titleformat*{\subsection}{\sectionfont\large\bfseries}
+    \titleformat*{\subsubsection}{\sectionfont\bfseries}
+    \titleformat*{\paragraph}{\bfseries}
+    \titleformat*{\subparagraph}{\bfseries}
+
+    %makecover
+    \NewDocumentCommand{\makecover}{O{}}{%
+        \def\@coverimage{#1}%
+        \@makecover
+        \newgeometry{twoside=false, total={5in,9.2in}, bindingoffset=0in}
+        \setlength{\parindent}{0pt}
+    }
+    \newcommand{\@makecover}{%
+        % \clearpage
+        \pagenumbering{roman}
+        \ifx\@coverimage\@empty
+            % --- Gradient cover
+            \thispagestyle{titlepage}
+            {\color{white}\parindent\z@ % avoid spurious 15pt indents (overfull boxes)
+              \linewidth\hsize
+              \vspace*{1em}
+              {\includegraphics{template/assets/JADS_logo_WHITE.pdf}} \vskip 2em
+              \ifx\@degree\empty\else{\Large \@degree \par \vskip 1em}\fi
+              {\sectionfont \huge \@title \par \rule{\textwidth}{0.4pt} \vskip 1em}
+              \ifx\@subtitle\empty\else{\sectionfont \Large \@subtitle \par \vskip 2em}\fi
+              {\preparedby \par \vskip 0.5em}
+              {\hspace*{-1.5em}\printthirdpartytitle \par \vskip 2em}
+              {\printversion}
+              {\@date}
+              \par \vskip 2em
+              {\printsupervisorsnotitle \par \vskip 1em}
+              {Jheronimus Academy of Data Science \par \vskip 0.25em}
+              {Mari\"{e}nburg \\\\ Sint Janssingel 92 \\\\ 5221 DA 's-Hertogenbosch \par}
+            }
+        \else
+            % --- Image cover
+            \thispagestyle{coverimage}
+            \newgeometry{twoside=false, total={6in, 9.2in}, bindingoffset=0in}
+            \vspace*{16.1cm}
+            \begin{minipage}[c][6.8cm][c]{\textwidth} % Adjust height/width as needed
+                {\color{white}
+                    \ifx\@degree\empty\else{\Large \@degree \par \vskip 1em}\fi
+                    {\sectionfont \huge \@title} \par \vskip 1em \rule{\textwidth}{0.4pt} \vskip 1.5em
+                    {\preparedby \par} \vskip 0.5em
+                    {\hspace*{-1.75em} \printthirdpartytitle} \vskip 0.5em
+                    {\@version} \par \vskip 0.5em
+                    {\@date}
+                }
+            \end{minipage}
+    \fi
+        \newpage
+    }
+    
+    % Header and footer other pages
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyhead[LE,RO]{\nouppercase{\leftmark}}
+    \fancyfoot[LO,RE]{\@shorttitle}
+    \fancyfoot[LE,RO]{\thepage}
+    \renewcommand{\headrulewidth}{0.4pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \setlength{\topmargin}{-3em}
+    \setlength{\headsep}{2em}
+
+    \setlist[itemize]{label={\textbullet}} % For all itemize levels
+    \setlist[enumerate]{label={\arabic*.}}
+    \setlist{nosep, topsep=1em} % No spacing between lists
+
+    % Include bibliography in TOC automatically
+    \newcommand{\myprintbibliography}{%
+      \addcontentsline{toc}{chapter}{Bibliography} % Add to ToC
+      \printbibliography
+    }
+      
+    % Define jads chapter command 
+    \newcommand{\jadschapter}[1]{\chapter{#1}}
+
+
+
+% --- TITLE GROUP --------------------------------------------------------------
+
+% Title group
+\def\maketitle{\par 
+ \begingroup
+   \@maketitle \@thanks
+ \endgroup
+ \let\maketitle\relax \let\@maketitle\relax
+ \gdef\@thanks{}\gdef\@author{}\gdef\@title{}\let\thanks\relax}
+
+
+    \def\@maketitle%
+        {%
+            \ifdefined\makecover
+                % The cover (\makecover) already prints the full title info
+                % (title, author, supervisors, institute); skip the former
+                % second title page and go straight into the front matter.
+                \restoregeometry
+                \setlength{\parindent}{15pt}
+                
+                {\@beforetoc}
+                {\showtoc}
+                {\@aftertoc}
+                \newpage
+                \pagenumbering{arabic}
+            \else
+                % Standard titlepage (article or no cover)
+                \pagenumbering{roman}
+                \thispagestyle{titlepage}
+                {\color{white}\parindent\z@ % avoid spurious 15pt indents (overfull boxes)
+                    \linewidth\hsize
+                    \vspace*{1em}
+                    {\includegraphics{template/assets/JADS_logo_WHITE.pdf}} \vskip 2em
+                    {\sectionfont \huge \@title \par \rule{\textwidth}{0.4pt} \vskip 1em
+                    \ifx\@subtitle\empty
+                    \else
+                        { \Large \@subtitle \par \vskip 2em}
+                    \fi}%
+                    \ifsingleauthor
+                        \noindent\hspace*{8pt}\begin{tabular}[t]{l}
+                            \@author
+                        \end{tabular}
+                    \else
+                        {\def\and{\unskip\enspace{\rm and}\enspace}%
+                        \def\And{\end{tabular}\hss \egroup \hskip 1in plus 2fil
+                        \hbox to 0pt\bgroup\hss \begin{tabular}[t]{c}}%
+                        \def\AND{\end{tabular}\hss\egroup \hfil\hfil\egroup
+                        \vskip 1em
+                        \hbox to \linewidth\bgroup \hfil\hfil
+                        \hbox to 0pt\bgroup\hss \begin{tabular}[t]{c}}
+                        \hbox to \linewidth\bgroup \hfil\hfil
+                        \hbox to 0pt\bgroup\hss \begin{tabular}[t]{c}\@author
+                        \end{tabular}\hss\egroup
+                        \hfil\hfil\egroup}
+                    \fi
+                    \vskip 2em
+                    {\printthirdpartytitle}
+                    {\printsupervisorstitle}
+                    {\printversion}
+                    {\@date}
+                } %end white text color
+                \newpage
+                {\@beforetoc}
+                {\showtoc}
+                {\@aftertoc}
+                \newpage
+                \pagenumbering{arabic}
+            \fi
+        }
+
+% Report class only: also restore the geometry changed by \makecover.
+\renewcommand{\maketitle}{\@maketitle\restoregeometry}
+
+
+% --- CODE LANGUAGES -----------------------------------------------------------
+
+% Define custom lstset for LaTeX
+\lstdefinestyle{tex}{
+    language=TeX, 
+    % Additional document structure
+    morekeywords={begin,end,documentclass,usepackage,maketitle,tableofcontents,listoffigures,listoftables,include,input,clearpage,cleardoublepage},%
+    % Text formatting
+    morekeywords=[2]{textcolor,colorbox,fcolorbox,centering,raggedright,raggedleft,justify},%
+    % Math
+    morekeywords=[3]{align,gather,multline,cases,pmatrix,bmatrix,vmatrix,Vmatrix,mathbb,mathcal,mathbf,mathrm,displaystyle,textstyle},%
+    % Tables and figures
+    morekeywords=[4]{tabular,includegraphics,multicolumn,multirow,toprule,midrule,bottomrule},%
+    % Boxes and spacing
+    morekeywords=[5]{hfill,vfill,noindent,linebreak,pagebreak,smallskip,medskip,bigskip,quad,qquad,makebox,framebox,fbox,parbox,minipage},%
+    % Advanced commands
+    morekeywords=[6]{newcommand,renewcommand,newenvironment,renewenvironment,setcounter,addtocounter,stepcounter,hyperref,url,href,autoref},%
+    % Page layout
+    morekeywords=[7]{geometry,setlength,textwidth,textheight,pagestyle,thispagestyle,fancyhf,fancyhead,fancyfoot},%
+    % Bibliography
+    morekeywords=[8]{bibitem,citep,citet,citealp,citealt,nocite,printbibliography,addbibresource},%
+    % Graphics and colors
+    morekeywords=[9]{graphicspath,definecolor,colorlet,pagecolor},%
+    % Listings and custom packages
+    morekeywords=[10]{lstset,lstlisting,lstinputlisting,lstdefinestyle,newtcblisting,newtcolorbox,tcbuselibrary},%
+    sensitive=true,%
+    backgroundcolor=\color{ice!20},   % Background color
+    basicstyle=\ttfamily\small,      % Font style and size
+    numberstyle=\tiny\color{gray},   % codeline numbers font size and color
+    numbersep=8pt,
+    keywordstyle=\color{midnight}\bfseries,        % Keywords color
+    commentstyle=\color{army}, % Comments color
+    stringstyle=\color{sunset},          % Strings color
+    frame=none,                     % Frame around the code
+    breaklines=true,                  % Automatic line breaking
+    captionpos=b, % Set caption position to bottom
+    showspaces=false,
+    showstringspaces=false,           % Don't show spaces in strings
+    showtabs=false,
+    tabsize=2
+}
+
+% Define custom lstset for Python
+\lstdefinestyle{python}{
+    language=Python,
+    % Control flow and definitions
+    morekeywords={access,and,break,class,continue,def,del,elif,else,except,exec,finally,for,from,global,if,import,in,is,lambda,not,or,pass,print,raise,return,try,while,with,as,assert,yield,None,True,False,async,await,nonlocal},%
+    % Built-in functions and types
+    morekeywords=[2]{abs,all,any,basestring,bin,bool,bytearray,callable,chr,classmethod,cmp,compile,complex,delattr,dict,dir,divmod,enumerate,eval,execfile,file,filter,float,format,frozenset,getattr,globals,hasattr,hash,help,hex,id,input,int,isinstance,issubclass,iter,len,list,locals,long,map,max,memoryview,min,next,object,oct,open,ord,pow,property,range,raw_input,reduce,reload,repr,reversed,round,set,setattr,slice,sorted,staticmethod,str,sum,super,tuple,type,unichr,unicode,vars,xrange,zip,apply,buffer,coerce,intern,bytes,ascii,breakpoint,exec,print},%
+    % Common data science libraries - numpy
+    morekeywords=[3]{numpy,np,array,zeros,ones,arange,linspace,eye,random,dot,transpose,reshape,flatten,concatenate,vstack,hstack,split,mean,median,std,var,min,max,sum,prod,cumsum,cumprod,sort,argsort,argmin,argmax,where,unique,nan,inf,pi,e},%
+    % pandas
+    morekeywords=[4]{pandas,pd,DataFrame,Series,read_csv,read_excel,read_sql,read_json,to_csv,to_excel,to_sql,to_json,head,tail,info,describe,shape,columns,index,loc,iloc,at,iat,drop,dropna,fillna,isna,notna,isnull,notnull,groupby,merge,join,concat,pivot,pivot_table,melt,apply,map,applymap,value_counts,sort_values,sort_index,reset_index,set_index,astype,replace,rename,query},%
+    % matplotlib
+    morekeywords=[5]{matplotlib,plt,plot,scatter,bar,barh,hist,boxplot,pie,imshow,subplot,subplots,figure,show,savefig,xlabel,ylabel,title,legend,grid,xlim,ylim,xticks,yticks,tight_layout,axis,clf,cla,close},%
+    % scikit-learn
+    morekeywords=[6]{sklearn,fit,predict,transform,fit_transform,score,train_test_split,cross_val_score,GridSearchCV,RandomizedSearchCV,Pipeline,make_pipeline,StandardScaler,MinMaxScaler,LabelEncoder,OneHotEncoder,accuracy_score,precision_score,recall_score,f1_score,confusion_matrix,classification_report,mean_squared_error,mean_absolute_error,r2_score},%
+    sensitive=true,%
+    backgroundcolor=\color{ice!20},   % Light background color
+    basicstyle=\ttfamily\small,      % Font style and size
+    numberstyle=\tiny\color{gray},   % codeline numbers font size and color
+    numbersep=8pt,
+    keywordstyle=\color{midnight}\bfseries, % Keywords color and bold
+    commentstyle=\color{army}, % Comments color
+    stringstyle=\color{sunset},        % Strings color
+    frame=none,                    % Frame around the code
+    breaklines=true,                 % Automatic line breaking
+    captionpos=b, % Set caption position to bottom
+    showspaces=false,
+    showstringspaces=false,           % Don't show spaces in strings
+    showtabs=false,}
+
+% Define custom lstset for SQL
+\lstdefinestyle{sql}{
+    language=SQL,
+    % DML and query keywords
+    morekeywords={SELECT,FROM,WHERE,JOIN,INNER,LEFT,RIGHT,FULL,OUTER,CROSS,ON,AS,AND,OR,NOT,IN,BETWEEN,LIKE,IS,NULL,ORDER,BY,GROUP,HAVING,LIMIT,OFFSET,UNION,INTERSECT,EXCEPT,DISTINCT,ALL,ANY,SOME,EXISTS,CASE,WHEN,THEN,ELSE,END,WITH,RECURSIVE},%
+    % DDL and schema keywords
+    morekeywords=[2]{CREATE,ALTER,DROP,TABLE,VIEW,INDEX,DATABASE,SCHEMA,PRIMARY,KEY,FOREIGN,REFERENCES,CONSTRAINT,UNIQUE,CHECK,DEFAULT,AUTO_INCREMENT,IDENTITY,TRUNCATE,RENAME,COMMENT},%
+    % DML modifications
+    morekeywords=[3]{INSERT,INTO,VALUES,UPDATE,SET,DELETE,MERGE,REPLACE,RETURNING},%
+    % Data types
+    morekeywords=[4]{INT,INTEGER,BIGINT,SMALLINT,TINYINT,DECIMAL,NUMERIC,FLOAT,REAL,DOUBLE,PRECISION,DATE,TIME,TIMESTAMP,DATETIME,YEAR,VARCHAR,CHAR,TEXT,BLOB,CLOB,BOOLEAN,BOOL,BINARY,VARBINARY,ENUM,JSON,XML,UUID},%
+    % Aggregate and window functions
+    morekeywords=[5]{COUNT,SUM,AVG,MIN,MAX,STDDEV,VARIANCE,MEDIAN,MODE,PERCENTILE,GROUP_CONCAT,STRING_AGG},%
+    % Window functions
+    morekeywords=[6]{OVER,PARTITION,ROW_NUMBER,RANK,DENSE_RANK,NTILE,LAG,LEAD,FIRST_VALUE,LAST_VALUE,NTH_VALUE,ROWS,RANGE,UNBOUNDED,PRECEDING,FOLLOWING,CURRENT},%
+    % String and math functions
+    morekeywords=[7]{CONCAT,SUBSTRING,SUBSTR,LENGTH,CHAR_LENGTH,UPPER,LOWER,TRIM,LTRIM,RTRIM,REPLACE,POSITION,INSTR,LEFT,RIGHT,REPEAT,REVERSE,ROUND,FLOOR,CEIL,CEILING,ABS,SQRT,POWER,MOD,SIGN,RANDOM,RAND},%
+    % Date/time functions
+    morekeywords=[8]{NOW,CURRENT_DATE,CURRENT_TIME,CURRENT_TIMESTAMP,DATE_ADD,DATE_SUB,DATEDIFF,DATEPART,EXTRACT,YEAR,MONTH,DAY,HOUR,MINUTE,SECOND,QUARTER,WEEK,DAYOFWEEK,DAYOFYEAR,TO_DATE,TO_TIMESTAMP,INTERVAL},%
+    % Conversion and conditional functions
+    morekeywords=[9]{CAST,CONVERT,COALESCE,NULLIF,IFNULL,NVL,DECODE,GREATEST,LEAST},%
+    % Transaction and control
+    morekeywords=[10]{BEGIN,COMMIT,ROLLBACK,TRANSACTION,SAVEPOINT,LOCK,UNLOCK,GRANT,REVOKE,PRIVILEGES,PROCEDURE,FUNCTION,TRIGGER,CURSOR,DECLARE,FETCH,OPEN,CLOSE},%
+    % Other common keywords
+    morekeywords=[11]{ASC,DESC,USING,NATURAL,CASCADE,RESTRICT,NULLS,FIRST,LAST,ANALYZE,EXPLAIN,VACUUM,SHOW,DESCRIBE,DESC,USE,GO},%
+    sensitive=false,%
+    backgroundcolor=\color{ice!20},   % Light background color
+    basicstyle=\ttfamily\small,      % Font style and size
+    numberstyle=\tiny\color{gray},   % codeline numbers font size and color
+    numbersep=8pt,
+    keywordstyle=\color{midnight}\bfseries, % Keywords color and bold
+    commentstyle=\color{army}, % Comments color
+    stringstyle=\color{sunset},        % Strings color
+    morecomment=[l]{--},              % Single line comments
+    morecomment=[s]{/*}{*/},          % Multi-line comments
+    morestring=[b]',                  % Strings with single quotes
+    morestring=[b]",                  % Strings with double quotes
+    frame=none,                    % Frame around the code
+    breaklines=true,                 % Automatic line breaking
+    captionpos=b, % Set caption position to bottom
+    showspaces=false,
+    showstringspaces=false,           % Don't show spaces in strings
+    showtabs=false,}
+
+% Define custom lstset for R
+\lstdefinestyle{r}{
+    language=R,
+    % include all keywords sna packages for R
+    morekeywords={eval,edgeperturbation,event2dichot,gplot,layout,random,loadcent,simmelian,as,sociomatrix,sna,gplot,layout,mds,gclust,centralgraph,gplot,vertex,plot,lnam,print,bbnam,pooled,bn,nlpl,triad,kpath,census,bn_lpl_triad_R,plot,qaptest,is,edgelist,sna,structdist,geodist_val_R,lubness,print,equiv,clust,plot,bbnam,pooled,bn_mcmc_R,reachability,netcancor,summary,bbnam,gclust,boxstats,gplot3d,layout,princoord,gplot,layout,princoord,print,bbnam,fixed,se,lnam,lab,optimize,lab,optimize,anneal,bn_ptriad_R,gplot,arrow,plot,blockmodel,structure,statistics,reachability_R,summary,cugtest,print,summary,cugtest,blockmodel,expand,triad_classify_R,summary,bbnam,actor,gplot,layout,adj,cliques_R,potscalered,mcmc,print,netlm,plot,equiv,clust,coef,lnam,clique,census,summary,blockmodel,redist,kcores_R,bn,print,summary,netlm,print,cug,test,neighborhood,print,netlogit,add,isolates,summary,qaptest,print,summary,bbnam,pooled,degree,evcent,triad,census,pathCensus_R,summary,netlm,rewire,ws,hierarchy,rgnm,rgbern_R,bicomponents_R,gplot,target,rgnmix,read,dot,summary,bayes,factor,diag,remove,bbnam,cutpointsDir_R,bbnam,jntlik,slice,triad,classify,as,edgelist,sna,geodist_adj_R,plot,cugtest,netlogit,gplot_layout_kamadakawai_R,gplot_layout_target_R,betweenness,print,bbnam,gplot3d,layout,fruchtermanreingold,blockmodel,equiv,clust,gplot3d,layout,mds,logsub_R,geodist,infocent,undirComponents_R,summary,netlogit,gplot3d,layout,rmds,bn,nlpl,dyad,gscor,bn_cftp_R,gplot3d,summary,bbnam,pooled,cugtest,gscov,gplot,layout,hall,centralgraph,plot,bbnam,fixed,grecip,stresscent_R,component,largest,logMean,rgbn,stresscent,coef,bn,make,stochastic,bbnam,fixed,component,size,byvertex,lower,tri,remove,gplot3d,layout,segeo,isolates,lab,optimize,exhaustive,gplot3d,layout,adj,compsizes_R,sr2css,gplot3d,layout,random,flowbet,efficiency,print,summary,brokerage,summary,netcancor,gplot,layout,kamadakawai,wsrewire_R,bn_dyadstats_R,gplot3d,layout,geodist,betweenness_R,sociomatrixplot,gplot,layout,eigen,centralization,ego,extract,pstar,sedist,gplot,symmetrize,components,print,summary,blockmodel,gplot3d,layout,eigen,bn,nlpl,edge,bicomponent,dist,gplot3d,layout,kamadakawai,nacf,mutuality,summary,bbnam,fixed,lnam,print,qaptest,gcor,bn_triadstats_R,logSub,gt,gplot,loop,gcov,bn_lpl_dyad_R,gplot,layout,rmds,rewire,ud,bbnam,jntlik,netlm,gplot,layout,spring,gplot,layout,seham,logSum,print,summary,bayes,factor,bbnam,probtie,print,summary,netlogit,gplot3d_layout_kamadakawai_R,gplot,layout,springrepulse,triad_census_R,lab,optimize,hillclimb,component_dist_R,gtrans,gplot,layout,circrand,gplot3d_layout_fruchtermanreingold_R,aggarray3d_R,dyadcode_R,bbnam,bf,prestige,kcores,is,isolate,print,netcancor,plot,bn,npostpred,brokerage,connectedness,geodist_R,graphcent,print,cugtest,gplot,layout,segeo,gapply,consensus,print,summary,bbnam,actor,gplot3d,layout,hall,print,summary,lnam,interval,graph,print,summary,bbnam,is,connected,bn,nltl,rguman,transitivity_R,cutpointsUndir_R,lab,optimize,mc,plot,sociomatrix,c,matrix,component,dist,nties,print,lnam,degree_R,print,bn,cycleCensus_R,gplot,layout,circle,print,bayes,factor,gplot_layout_fruchtermanreingold_R,print,summary,netcancor,print,blockmodel,rgraph,kcycle,census,print,summary,bn,cutpoints,rmperm,print,bbnam,actor,summary,brokerage,hdist,cug,test,gplot,layout,fruchtermanreingold,lubness_con_R,numperm,evcent_R,gplot3d,arrow,gdist,plotstats,plot,cug,test,read,nos,udrewire_R,plot,bbnam,actor,upper,tri,remove,write,nos,closeness,stackcount,summary,bn,dyad,census,gplot,layout,target,rgws,gdist,plotdiff,gliop,gvectorize,print,summary,qaptest,bbnam,actor,gplot3d,layout,seham,bonpow,gilschmidt_R,print,summary,bbnam,fixed,maxflow_EK_R,gilschmidt,gplot3d,loop,qaptest,write,dl,brokerage_R,sdmat,connectedness_R,gden,lab,optimize,gumbel,gplot_layout_fruchtermanreingold_old_R,maxflow,gplot,layout,geodist,plot,bbnam,summary,lnam,bbnam,pooled,rperm,logadd_R,rstudiofy,packagefy,snaversify,check_r_equal,check_sna4tutti,open_sna4tutti_tutorials,broken_info,check_r_equal_or_larger,check_rstudio_equal,check_rstudio_equal_or_larger,print,create_census_graph,fix_cug_input,v_degree,g_density,remove_vertices,remove_isolates,add_graph_attribute,g_efficiency,to_matrix,count_edges,contract_vertices,extract_vertex_names,is_weighted,extract_egonet,stat_nam_summary,make_union,v_bottleneck,has_vertex_attributes,remove_edge_weight,g_reciprocity,d_structural_equivalence,remove_vertex_attribute,extract_all_vertex_attributes,extract_loops_vertex,g_diameter,count_dyads,plot_network_slices,make_edgelist,is_connected,g_secrecy,create_bipartite,v_eigenvector,plot_centralities,has_edge_attributes,d_distance,stat_nam,g_vuln_attack,g_compactness,v_geokpath,to_igraph,to_binary_matrix,make_perturbed_graph,is_igraph,create_random_graph,stat_plot_gof,v_harmonic,list_edge_attributes,add_vertex_names,add_edge_attributes,stat_ef_int,has_isolates,make_mixingmatrix,extract_graph_attribute,list_graph_attributes,plot,extract_edge_id,v_eccentricity,extract_comm_fastgreedy,extract_intersection,v_secrecy,g_mean_distance,extract_vertex_attribute,v_stress,v_pagerank,add_vertex_attributes,extract_neighbors,make_nodelist,v_distance,stat_plot_gof_as_btergm,plot_nam,is_directed,count_unique_edges_in_interval,create_components_graph,g_transitivity,plot_comm_dendrogram,v_geokpath_w,to_network,extract_subgraph,remove_graph_attribute,extract_edge_attribute,withWarnings,is_network,remove_loops,to_edgelist,merge_membership,create_empty_graph,is_bipartite,g_correlation,g_degree_distribution,v_closeness,count_triads,make_matrix_from_vertex_attribute,g_centralize,has_loops,remove_vertex_names,create_community_graph,is_signed,g_summary,has_vertex_attribute,g_vuln_efficiency,g_radius,create_manual_graph,count_edges_in_interval,remove_edge_attribute,has_edge_attribute,g_vuln_paths,count_vertices,v_shapley,extract_comm_louvain,extract_comm_girvan,to_symmetric_matrix,extract_comm_walktrap,v_betweenness,extract_isolates,list_vertex_attributes,has_vertexnames,extract_loops},
+    morekeywords={sna,SNA4DSData,sna4tutti,snafun,snaverse},
+    sensitive=true,%
+    backgroundcolor=\color{ice!20},   % Background color
+    basicstyle=\ttfamily\small,      % Font style and size
+    numberstyle=\tiny\color{gray},   % codeline numbers font size and color
+    numbersep=8pt,
+    keywordstyle=\color{midnight}\bfseries,        % Keywords color
+    commentstyle=\color{army}, % Comments color
+    stringstyle=\color{sunset},          % Strings color
+    frame=none,                     % Frame around the code
+    breaklines=true,                  % Automatic line breaking
+    captionpos=b, % Set caption position to bottom
+    showspaces=false,
+    showstringspaces=false,           % Don't show spaces in strings
+    showtabs=false,
+    tabsize=2
+}
+
+
+
+% --- EXTRA MINOR EDITS --------------------------------------------------------
+
+% look for figures in the figures directory
+\graphicspath{{figures/}}
+
+% file command
+\newcommand{\file}[1]{\texttt{\color{midnight}#1}}
+
+
+% --- CUSTOM COMMANDS ----------------------------------------------------------
+% Define custom commands for Input and Output for pseudocode
+\newcommand{\Input}[1]{\State \textbf{Input:} #1}
+\newcommand{\Output}[1]{\State \textbf{Output:} #1}
+
+
+%% Exercise and subexercise
+% Define exercise and subexercise counters
+\newcounter{exercise}
+\newcounter{subexercise}
+
+\counterwithin{subexercise}{exercise}
+
+% Format subexercise as 1.a
+\def\thesubexercise{\theexercise.\alph{subexercise}}
+
+% Set autoref names
+\newcommand{\exerciseautorefname}{Exercise}
+\newcommand{\subexerciseautorefname}{Exercise}
+
+% Exercise command: numbered and unnumbered
+\NewDocumentCommand{\exercise}{s o}{%
+  \IfBooleanTF{#1}{% Starred: unnumbered
+    \addcontentsline{toc}{subsection}{Exercise\IfValueT{#2}{: #2}}%
+    \subsection*{Exercise\IfValueT{#2}{: #2}}%
+  }{% Unstarred: numbered
+    \refstepcounter{exercise}%
+    \addcontentsline{toc}{subsection}{Exercise~\theexercise\IfValueT{#2}{: #2}}%
+    \subsection*{Exercise~\theexercise\IfValueT{#2}{: #2}}%
+  }
+}
+
+% Flag for hierarchical subexercise numbering
+\newif\ifcounterwithinsubexercise
+\counterwithinsubexercisefalse % Default: not hierarchical
+
+% Subexercise command
+\newcommand*{\subexercise}[1][]{%
+    \ifx\relax#1\relax % Check if #1 is empty
+        \refstepcounter{subexercise} % Increment the subexercise counter only if #1 is empty
+        \addcontentsline{toc}{subsubsection}{(\alph{subexercise})} % Add to TOC
+        \ifcounterwithinsubexercise
+            \paragraph{(\theexercise.\alph{subexercise})} % Hierarchical display
+        \else
+            \paragraph{(\alph{subexercise})} % Simple display
+        \fi
+    \else
+        \addcontentsline{toc}{subsubsection}{(#1)} % Add to TOC
+        \ifcounterwithinsubexercise
+            \paragraph{(\theexercise.#1)} % Hierarchical display with custom label
+        \else
+            \paragraph{(#1)} % Simple display with custom label
+        \fi
+    \fi
+}
+
+%% Case study
+\newcounter{casestudy}
+\newcommand{\casestudyautorefname}{Case Study}
+
+% Case study command: numbered and unnumbered
+\NewDocumentCommand{\casestudy}{s o}{%
+  \IfBooleanTF{#1}{% Starred version: unnumbered
+    \addcontentsline{toc}{subsection}{Case Study\IfValueT{#2}{: #2}}%
+    \subsection*{Case Study\IfValueT{#2}{: #2}}%
+  }{% Unstarred version: numbered
+    \refstepcounter{casestudy}%
+    \addcontentsline{toc}{subsection}{Case Study~\thecasestudy\IfValueT{#2}{: #2}}%
+    \subsection*{Case Study~\thecasestudy\IfValueT{#2}{: #2}}%
+  }
+}
+
+
+%% Example
+\newcounter{example}
+\newcommand{\exampleautorefname}{Example}
+
+% Example command: numbered and unnumbered
+\NewDocumentCommand{\example}{s o}{%
+  \IfBooleanTF{#1}{% Starred: unnumbered
+    \addcontentsline{toc}{subsection}{Example\IfValueT{#2}{: #2}}%
+    \subsection*{Example\IfValueT{#2}{: #2}}%
+  }{% Unstarred: numbered
+    \refstepcounter{example}%
+    \addcontentsline{toc}{subsection}{Example~\theexample\IfValueT{#2}{: #2}}%
+    \subsection*{Example~\theexample\IfValueT{#2}{: #2}}%
+  }
+}
+
+
+% --- END PACKAGE --------------------------------------------------------------
+\endinput

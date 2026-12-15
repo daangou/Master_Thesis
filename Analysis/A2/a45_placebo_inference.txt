@@ -1,0 +1,8 @@
+2226 country-months, 18 countries
+boot      rejection rate 0.073  (MC s.e. 0.015)
+analytic  rejection rate 0.117  (MC s.e. 0.019)
+means     rejection rate 0.070  (MC s.e. 0.015)
+2226 country-months, 18 countries
+boot      rejection rate 0.073  (MC s.e. 0.015)
+analytic  rejection rate 0.117  (MC s.e. 0.019)
+means     rejection rate 0.063  (MC s.e. 0.014)

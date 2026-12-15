@@ -1,0 +1,23 @@
+== re-run reproduces primary panel: 2597/2597 windows matched, max abs difference in topology columns 0
+  merged 2226 of 2226 country-months
+
+== descriptives and reliability
+  pc1_share      mean 0.382 sd 0.089 | AR(1) 0.95 | between share 46.8% | split-half +0.97
+  pck_share      mean 0.494 sd 0.165 | AR(1) 0.92 | between share 53.2% | split-half +0.98
+  mean_raw_corr  mean 0.327 sd 0.098 | AR(1) 0.95 | between share 47.6% | split-half +0.98
+  correlations of country means: pc1_share with raw coreness +0.26, coreness z -0.10, residual corr +0.43, mean exposure +0.29
+
+== country level (n = 18): r with reception | | w-bar | | region | contagion | co-movement
+  pc1_share      +0.387 (p 0.113) | +0.275 (p 0.285) | +0.350 (p 0.168) | -0.135 (p 0.595) | +0.272 (p 0.275)
+  pck_share      +0.319 (p 0.198) | +0.113 (p 0.666) | +0.410 (p 0.102) | +0.126 (p 0.619) | +0.061 (p 0.810)
+  mean_raw_corr  +0.414 (p 0.088) | +0.310 (p 0.226) | +0.349 (p 0.169) | -0.190 (p 0.449) | +0.323 (p 0.191)
+
+== regime dependence (daily DV, as for the graph measures): slope of monthly cross-sectional corr on standardised mean reception
+  pc1_share      slope -0.006 (HAC p 0.874; permutation p 0.875); mean monthly corr +0.276
+  pck_share      slope -0.056 (HAC p 0.040; permutation p 0.398); mean monthly corr +0.206
+  mean_raw_corr  slope -0.034 (HAC p 0.375; permutation p 0.539); mean monthly corr +0.307
+
+== within country (two-way FE, clustered by country), weekly reception
+  pc1_share      -0.112 (p 0.839)
+  pck_share      -0.014 (p 0.945)
+  mean_raw_corr  +0.182 (p 0.763)

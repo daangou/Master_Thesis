@@ -1,0 +1,38 @@
+[project]
+name = "domestic-topology-spillover"
+version = "0.1.0"
+description = "Code and data for the MSc thesis Domestic Market Topology and Cross-Border Shock Reception (D. Gouwy, JADS 2026)"
+requires-python = ">=3.12"
+dependencies = [
+    "matplotlib>=3.11.0",
+    "networkx>=3.6.1",
+    "numpy>=2.5.1",
+    "openpyxl>=3.1.5",
+    # PINNED BELOW 3.0 (Aug 2026). pandas 3.0 removed `is_float_dtype` from
+    # pandas.api.types, and yfinance still imports it at module level:
+    #     yfinance/utils.py:38  from pandas.api.types import is_float_dtype
+    # so `import yfinance` raises ImportError on pandas 3.x. yfinance 1.5.2 is
+    # the latest release and is NOT fixed, so there is no upgrade path — the
+    # constraint has to sit on pandas. Nothing in Code/ uses a pandas-3-only
+    # API (checked: no DataFrame.append, no applymap, no copy_on_write
+    # options), so 2.x is a safe target.
+    # REVISIT when a yfinance release drops that import.
+    "pandas>=2.2,<3",
+    "requests>=2.34.2",
+    "scikit-learn==1.7.2",
+    "scipy>=1.18.0",
+    "tqdm>=4.68.4",
+    "xlrd>=2.0.2",
+    "yfinance>=1.5.1",
+    # GARCH(1,1) return filtering — Raddant & Kenett (2021) §3.1,
+    # Code/02_rk_garch_filter.py
+    "arch>=7.0",
+    "plotly>=6.9.0",
+    "statsmodels>=0.14",
+    "linearmodels>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]

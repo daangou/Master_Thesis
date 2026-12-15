@@ -1,0 +1,83 @@
+== 1. DESCRIPTIVES, pooled country-months (n = 2226) and SD of country means
+  n_edges                mean   22.879 sd  12.779 min    3.000 p50   20.000 max   95.000 | between-SD   7.592
+  Net_Density            mean    0.120 sd   0.067 min    0.016 p50    0.105 max    0.500 | between-SD   0.040
+  Network_Coreness       mean    1.557 sd   0.874 min    0.300 p50    1.350 max    7.000 | between-SD   0.509
+  n_components           mean    6.033 sd   3.444 min    1.000 p50    6.000 max   17.000 | between-SD   2.190
+  largest_comp_share     mean    0.678 sd   0.226 min    0.100 p50    0.700 max    1.000 | between-SD   0.129
+  Degree_Gini            mean    0.429 sd   0.126 min    0.111 p50    0.441 max    0.810 | between-SD   0.078
+  kappa                  mean    3.551 sd   1.261 min    1.000 p50    3.372 max   10.116 | between-SD   0.717
+  Coreness_Z             mean    0.446 sd   1.547 min   -4.254 p50    0.240 max   10.493 | between-SD   0.294
+  Degree_Gini_Z          mean    1.550 sd   1.611 min   -4.146 p50    1.445 max    6.826 | between-SD   0.764
+  gateway_centrality     mean    0.063 sd   0.046 min    0.000 p50    0.054 max    0.240 | between-SD   0.023
+  eca_capres             mean    0.053 sd   0.258 min   -0.574 p50    0.030 max    0.837 | between-SD   0.068
+  mean_abs_corr          mean    0.113 sd   0.021 min    0.070 p50    0.112 max    0.191 | between-SD   0.015
+  Market_Integration     mean    0.064 sd   0.020 min    0.022 p50    0.060 max    0.163 | between-SD   0.016
+  k_factors              mean    2.338 sd   1.917 min    1.000 p50    2.000 max    8.000 | between-SD   1.215
+  stars_lambda           mean    0.208 sd   0.024 min    0.100 p50    0.214 max    0.301 | between-SD   0.010
+  Spillover_Reception    mean   87.975 sd   5.342 min   59.010 p50   89.823 max   93.396 | between-SD   3.862
+  share of country-months with max shell index >= 2: n/a (panel stores the mean shell index only)
+  isolated-node share = not stored; mean n_components 6.03, mean largest-component share 0.678
+
+== 2. H1 robustness measures (country means, n = 18): r with reception | with contagion
+  Coreness_Z_ER          -0.074 (p 0.770) | +0.147 (p 0.560)
+  Net_Density            -0.078 (p 0.759) | +0.276 (p 0.267)
+  largest_comp_share     +0.183 (p 0.466) | +0.117 (p 0.645)
+  Network_Coreness       -0.101 (p 0.690) | +0.284 (p 0.253)
+  Coreness_Z             -0.108 (p 0.671) | +0.114 (p 0.652)
+
+== 3. Within-region subsamples (country means): Europe n=10, non-Europe n=8
+  Coreness_Z             Europe -0.163 (p 0.65) | non-Europe +0.019 (p 0.96)
+  Degree_Gini_Z          Europe -0.292 (p 0.41) | non-Europe -0.293 (p 0.48)
+  gateway_centrality     Europe +0.227 (p 0.53) | non-Europe +0.522 (p 0.18)
+  eca_capres             Europe +0.261 (p 0.47) | non-Europe +0.146 (p 0.73)
+  Market_Integration     Europe +0.413 (p 0.24) | non-Europe +0.582 (p 0.13)
+
+== 4. Macro controls (country means): partial r given [ka_open, trade_gdp] (n=18) and + mcap_gdp
+  Coreness_Z             -0.161 (p 0.552, n 18) | -0.050 (p 0.877, n 15)
+  Degree_Gini_Z          -0.364 (p 0.165, n 18) | -0.417 (p 0.177, n 15)
+  gateway_centrality     +0.193 (p 0.474, n 18) | +0.510 (p 0.090, n 15)
+  eca_capres             +0.148 (p 0.585, n 18) | +0.207 (p 0.518, n 15)
+  Market_Integration     +0.521 (p 0.039, n 18) | +0.555 (p 0.061, n 15)
+  control ka_open        r with reception +0.759 (p 0.000, n 18)
+  control trade_gdp      r with reception +0.099 (p 0.696, n 18)
+  control mcap_gdp       r with reception -0.052 (p 0.855, n 15)
+
+== 5. Specification ladder, coefficient per pooled SD of the regressor, country-clustered SE
+  Coreness_Z             M1 month FE: -0.135 (p 0.529) | M4 country FE: -0.118 (p 0.428) | M5 two-way FE: -0.116 (p 0.339)
+  Degree_Gini_Z          M1 month FE: -0.897 (p 0.022) | M4 country FE: -0.332 (p 0.183) | M5 two-way FE: -0.263 (p 0.274)
+  gateway_centrality     M1 month FE: +0.664 (p 0.160) | M4 country FE: +0.294 (p 0.015) | M5 two-way FE: -0.182 (p 0.235)
+  eca_capres             M1 month FE: +0.150 (p 0.488) | M4 country FE: -0.157 (p 0.566) | M5 two-way FE: -0.179 (p 0.401)
+  Market_Integration     M1 month FE: +2.074 (p 0.000) | M4 country FE: -0.797 (p 0.076) | M5 two-way FE: -0.030 (p 0.858)
+  note: M1 with 18 clusters over-rejects for between-identified coefficients; shown for completeness, not for decisions.
+
+== 6. Reliability of country means (Spearman-Brown from split-half) and implied attenuation
+  Coreness_Z             split-half +0.51  full-sample reliability 0.67  attenuation factor 0.82
+  Degree_Gini_Z          split-half +0.71  full-sample reliability 0.83  attenuation factor 0.91
+  gateway_centrality     split-half +0.92  full-sample reliability 0.96  attenuation factor 0.98
+  eca_capres             split-half +0.48  full-sample reliability 0.65  attenuation factor 0.81
+  Market_Integration     split-half +0.97  full-sample reliability 0.99  attenuation factor 0.99
+  Network_Coreness       split-half +0.93  full-sample reliability 0.96  attenuation factor 0.98
+
+== 7. Dyadic design: analytic SEs clustered by receiver, and two-way (receiver, month)
+  Coreness_Z             beta +0.102 | receiver-clustered se 0.045 (t +2.26) | two-way se 0.045 (t +2.27; p t(17) 0.036)
+  Degree_Gini_Z          beta -0.089 | receiver-clustered se 0.046 (t -1.92) | two-way se 0.046 (t -1.93; p t(17) 0.071)
+  gateway_centrality     beta +0.117 | receiver-clustered se 0.036 (t +3.26) | two-way se 0.036 (t +3.29; p t(17) 0.004)
+  Market_Integration     beta +0.109 | receiver-clustered se 0.052 (t +2.07) | two-way se 0.052 (t +2.09; p t(17) 0.052)
+
+== 8. Dyadic table, all columns: restricted wild cluster bootstrap over receivers (Rademacher, B = 999, seed 11)
+  29268 dyad-months, 18 receivers, mean theta 3.381
+  Coreness_Z           sxm +0.102 (p 0.154) | sxm+wbar +0.102 (p 0.118) | +region +0.105 (p 0.084) | +region+wbar +0.102 (p 0.041) | bound 5.7%
+  Network_Coreness     sxm +0.065 (p 0.256) | sxm+wbar +0.047 (p 0.335) | +region +0.078 (p 0.200) | +region+wbar +0.048 (p 0.409) | bound 4.8%
+  Degree_Gini_Z        sxm -0.089 (p 0.177) | sxm+wbar -0.077 (p 0.150) | +region -0.126 (p 0.140) | +region+wbar -0.115 (p 0.083) | bound 5.4%
+  Kappa_Z              sxm -0.087 (p 0.237) | sxm+wbar -0.080 (p 0.124) | +region -0.114 (p 0.167) | +region+wbar -0.112 (p 0.087) | bound 5.7%
+  gateway_centrality   sxm +0.117 (p 0.032) | sxm+wbar +0.102 (p 0.030) | +region +0.120 (p 0.016) | +region+wbar +0.090 (p 0.071) | bound 5.6%
+  mean_abs_corr        sxm +0.075 (p 0.266) | sxm+wbar +0.058 (p 0.300) | +region +0.085 (p 0.166) | +region+wbar +0.056 (p 0.330) | bound 5.3%
+  Market_Integration   sxm +0.109 (p 0.084) | sxm+wbar    ---           | +region +0.151 (p 0.015) | +region+wbar    ---           | bound 6.3%
+
+== 9. Country-level correlations excluding Sweden (12 of its 20 node tickers are foreign listing lines), n = 17
+  Coreness_Z             reception -0.033 (p 0.899) | contagion +0.059 (p 0.822)
+  Degree_Gini_Z          reception -0.367 (p 0.147) | contagion +0.106 (p 0.686)
+  gateway_centrality     reception +0.401 (p 0.111) | contagion +0.007 (p 0.979)
+  eca_capres             reception +0.409 (p 0.103) | contagion -0.287 (p 0.265)
+  Market_Integration     reception +0.667 (p 0.003) | contagion -0.423 (p 0.091)
+  Network_Coreness       reception -0.078 (p 0.765) | contagion +0.270 (p 0.295)

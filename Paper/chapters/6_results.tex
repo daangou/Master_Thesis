@@ -1,0 +1,497 @@
+\jadschapter{Results}\label{chapter:results}
+
+The chapter opens with diagnostics of the measures (Section~\ref{sec:res:measurement}) and a look at how the inference procedure of the original analysis plan behaves (Section~\ref{sec:res:inference}). It then presents the country-level tests of H1 to H3 and their sensitivity to controls and specifications (Sections~\ref{sec:res:h1} to~\ref{sec:res:controls}), the composition of the dependent variable (Sections~\ref{sec:res:dv} to~\ref{sec:res:contagion}), the dyadic design (Section~\ref{sec:res:dyadic}), the directional, regime, and out-of-sample tests (Section~\ref{sec:res:directional}), the firm-level test (Section~\ref{sec:res:firm}), and finally the robustness checks (Section~\ref{sec:res:robust}). Unless stated otherwise, the outcome is weekly generalised reception from January 2013 to December 2023, and $n = 18$ markets.
+
+In short, none of the measures of domestic network topology shows a detectable cross-sectional association with cross-border spillover reception, whether in total or in its cross-region component. For most measures, reliability is high enough to read this as a statement about the constructs as measured rather than as an artefact of measurement error; for the primary cohesion measure reliability is only moderate, so the result excludes a narrower range of effect sizes. The dyadic and regime designs reveal two weaker patterns. Gateway centrality is associated with cross-region transmission between pairs of markets, though not robustly, and the association of cohesion and concentration with reception is stronger in months of high spillover, a pattern the out-of-sample test does not confirm. The firm-level test of the propagation mechanism finds no effect.
+
+Table~\ref{tab:res:verdicts} sets each result against its prediction and can serve as a map for the rest of the chapter. Each section opens with its main finding in one sentence. Readers mainly interested in the answer to the research question can read Sections~\ref{sec:res:h1} to~\ref{sec:res:baseline} and~\ref{sec:res:summary}; the other sections examine the measures, the outcome, and alternative designs, and Section~\ref{sec:res:robust} documents the robustness checks.
+
+\begin{table}[t]
+\centering
+\caption{Results against the predictions.}
+\label{tab:res:verdicts}
+\small
+\begin{tabular}{p{0.6cm} >{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{6.8cm} >{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+ & Prediction & Result & Verdict \\
+\midrule
+H1 & $\beta > 0$; long $>$ short; stronger in high regimes & $r = -0.11$ (CI $[-0.55, +0.38]$) with a moderately reliable measure; long$-$short $+0.41$ ($p = 0.29$); regime slope $+0.077$ in sample ($p = 0.007$), $-0.135$ out of sample 2024--2026 (one-sided $p = 0.99$; two-sided $p = 0.015$ against) & Not supported; regime pattern not replicated \\
+H2 & $\beta > 0$; bad $>$ good & $r = -0.36$, negative in every construction; bad$-$good $0.00$ & Not supported (opposite sign) \\
+H3 & $\beta > 0$; firm-level propagation & Country level $+0.35$ ($p = 0.15$), $+0.11$ given $\overline{w}$; dyadic $+0.12$ ($p = 0.03$), measure added after an earlier panel, not robust to $N = 17$; firm-level $\beta_2 = -0.03$ ($p = 0.11$), fails placebos & Not supported; dyadic suggestive \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Measurement Diagnostics}\label{sec:res:measurement}
+
+\noindent\textbf{Main finding.} With the node set fixed, every measure distinguishes between markets: reliably for concentration and entry structure, moderately for normalised coreness, and too weakly for alignment, which therefore becomes exploratory.
+
+
+Table~\ref{tab:res:diag} reports four statistics for each measure: its persistence within countries, the share of its variance that lies between countries, a one-way analysis of variance testing whether the country means differ, and the split-half reliability of the country means. The last of these, the cross-market correlation between country means computed on even and on odd calendar years, is the most relevant for a between-country design. The columns on the right repeat the statistics for the earlier version of the panel, in which nodes were selected by their return variance in each window (Section~\ref{sec:data:source}).
+
+\begin{table}[t]
+\centering
+\caption{Measurement diagnostics. AR(1) is within-country first-order autocorrelation averaged across markets; ``Between'' is the share of variance due to country means; $p_F$ tests equality of country means; ``Split'' correlates country means on even and odd calendar years. ``Earlier build'' is the variance-selected node construction.}
+\label{tab:res:diag}
+\small
+\begin{tabular}{l l r r r r r r r}
+\toprule
+ & & \multicolumn{4}{c}{Estimation panel} & \multicolumn{3}{c}{Earlier build} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+ & Measure & AR(1) & Between & $p_F$ & Split & AR(1) & Between & Split \\
+\midrule
+H1 & Coreness, $z$ (degree null) & 0.19 & 3.6\% & $<$0.001 & 0.50 & 0.17 & 1.1\% & $-0.10$ \\
+H1 & Coreness, $z$ (ER null) & 0.22 & 6.9\% & $<$0.001 & 0.63 & 0.20 & 0.7\% & 0.18 \\
+H1 & Coreness, raw & 0.69 & 33.9\% & $<$0.001 & 0.95 & 0.54 & 19.3\% & 0.88 \\
+H2 & Degree Gini, $z$ & 0.64 & 22.5\% & $<$0.001 & 0.68 & 0.50 & 9.7\% & 0.60 \\
+H2 & Degree Gini, raw & 0.67 & 38.6\% & $<$0.001 & 0.95 & 0.38 & 19.3\% & 0.95 \\
+H2 & $\kappa$, raw & 0.71 & 32.2\% & $<$0.001 & 0.90 & 0.58 & 17.8\% & 0.78 \\
+H2 & Freeman centralisation & 0.55 & 14.4\% & $<$0.001 & 0.83 & 0.46 & 12.5\% & 0.70 \\
+H3 & Gateway centrality & 0.50 & 24.7\% & $<$0.001 & 0.93 & 0.34 & 20.8\% & 0.92 \\
+H3 & Alignment & 0.62 & 6.7\% & $<$0.001 & 0.43 & 0.48 & 6.8\% & 0.60 \\
+\midrule
+ & Mean residual corr.\ $\bar c$ & 0.89 & 49.0\% & $<$0.001 & 0.99 & 0.78 & 31.1\% & 0.95 \\
+ & Mean exposure $\overline{w}$ & 0.86 & 58.3\% & $<$0.001 & 0.98 & 0.81 & 51.5\% & 0.97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The country means differ significantly for every measure ($p_F < 0.001$). Split-half reliabilities range from $0.43$ to $0.95$ and stand at $0.50$ for the primary cohesion measure. By the Spearman--Brown formula \parencite{Spearman1910,Brown1910}, the full-sample reliability of the country means is $0.67$ for normalised coreness, $0.81$ for the normalised Gini, and above $0.95$ for raw coreness and gateway centrality. Since measurement error in a predictor attenuates its correlation with the outcome by the square root of its reliability, the observed correlation for normalised coreness is about $0.82$ times the true one. That is not nearly enough to turn the observed $-0.11$ into a detectable positive association, but it does mean that the null result for cohesion rules out only large effects.
+
+In the earlier version of the panel, normalised coreness did not distinguish between countries at all (split-half $-0.10$). In the corrected panel its between-country share is more than three times as high, and the persistence of most measures has risen by $0.1$ to $0.3$. Selecting nodes by window variance had replaced most nodes every month in the larger markets, and it was this churn in the node set, rather than the network statistics as such, that generated most of the noise. Network statistics estimated on node sets that change over time cannot meaningfully be compared over time or between markets.
+
+With the number of nodes fixed, raw cohesion is close to a restatement of density. The mean shell index correlates $+0.99$ with the number of edges across all country--months and $+0.998$ with density across country means, so on this panel the raw cohesion measure mostly records how many edges the stability criterion retains.
+
+The normalised measures, by contrast, are unrelated to the number of edges, with correlations of $+0.00$ for coreness, $-0.05$ for the degree Gini, and $-0.04$ for $\kappa$, compared with $-0.76$ for the raw degree Gini. The three normalised primary measures are also nearly uncorrelated with each other, both across country--months (pairwise $+0.02$, $-0.08$, and $-0.18$) and across country means ($-0.22$, $+0.14$, and $-0.18$). As one would expect of two concentration measures, $\kappa$ correlates $+0.97$ with the normalised Gini and only $+0.01$ with normalised coreness.
+
+Alignment fails the reliability requirement: its persistence ($0.62$) clears the threshold, but its between-country share ($6.7$ percent) does not, so it is treated as exploratory. Its placebo version, built on foreign loadings from an earlier window, correlates $+0.08$ with reception, against $+0.21$ for the actual measure.
+
+\section{The Originally Planned Decision Test}\label{sec:res:inference}
+
+\noindent\textbf{Main finding.} The decision test of the analysis plan is not valid for coefficients identified from country means: it rejects a true null in $84$ percent of placebo draws, whereas the procedures used for the decisions stay close to five percent.
+
+
+Table~\ref{tab:res:mundlak} reports the between-country coefficient of the Mundlak specification with three different inference procedures.
+
+\begin{table}[t]
+\centering
+\caption{Between-country coefficient of the Mundlak specification (M3) with month fixed effects; regressor standardised over the pooled panel before its country mean is taken. $p$-values from Driscoll--Kraay standard errors (automatic and $24$-month bandwidth) and from a restricted wild cluster bootstrap over $18$ countries ($999$ draws, Webb weights), without and with $\overline{w}$. The final row is the rejection rate at nominal $5\%$ when the regressor is replaced by noise drawn once per country: $300$ draws for Driscoll--Kraay, $600$ draws ($399$ bootstrap replications each) for the wild bootstrap and the analytic country-clustered test. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:mundlak}
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+ & & \multicolumn{2}{c}{Driscoll--Kraay} & \multicolumn{2}{c}{Wild cluster bootstrap} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Measure & $\hat\beta_B$ & auto & bw $24$ & & $+\overline{w}$ \\
+\midrule
+Coreness ($z$)           & $-0.71$ & $0.333$ & $0.596$ & $0.899$ & $0.878$ \\
+Coreness (raw)           & $-0.55$ & $0.004$ & $0.065$ & $0.777$ & $0.417$ \\
+Degree Gini ($z$)        & $-2.91$ & $<0.001$ & $<0.001$ & $0.043$ & $0.407$ \\
+Degree Gini (raw)        & $-1.39$ & $<0.001$ & $<0.001$ & $0.285$ & $0.771$ \\
+$\kappa$ (raw)           & $-1.24$ & $<0.001$ & $0.001$ & $0.572$ & $0.382$ \\
+Gateway centrality       & $+2.98$ & $<0.001$ & $<0.001$ & $0.141$ & $0.889$ \\
+Alignment                & $+6.24$ & $<0.001$ & $<0.001$ & $0.109$ & $0.014$ \\
+Mean residual corr.\ $\bar c$          & $-0.36$ & $0.031$ & $0.145$ & $0.820$ & $0.503$ \\
+Mean exposure $\overline{w}$ & $+3.37$ & $<0.001$ & $<0.001$ & $0.001$ & --- \\
+\midrule
+\multicolumn{2}{l}{Rejection rate, country-level noise} & $84\%$ & $69\%$ & $7\%$ & \\
+\multicolumn{4}{l}{\quad analytic country-clustered SE, same draws} & $12\%$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Under the procedure of the analysis plan, seven of the nine measures are significant at the one percent level, and measures meant to capture related mechanisms carry opposite signs. The last row of the table explains why. When the topology measure is replaced by random noise drawn once per country, the Driscoll--Kraay test rejects the true null in $84$ percent of the draws, and lengthening the bandwidth to two years only brings this down to $69$ percent. The test is simply not valid for coefficients identified from country means. The procedures used for the decisions in this thesis fare much better under the same placebo. The wild cluster bootstrap rejects in $7.3$ percent of $600$ draws and the exact $t$-test on the correlation across country means in $6.7$ percent, both within about one and a half Monte Carlo standard errors ($1.1$ points) of the nominal five percent. Analytic standard errors clustered by country, without the bootstrap, reject in $12$ percent of the draws, so $p$-values based on them, which appear in Table~\ref{tab:res:ladder} and Section~\ref{sec:res:dyadic}, are somewhat too small.
+
+With the wild cluster bootstrap, the normalised degree Gini is significant at the five percent level without controls, but with a negative sign, opposite to the prediction, and the result vanishes once mean exposure is controlled for. Alignment becomes significant only with $\overline{w}$ as a control ($p = 0.014$), and it is exploratory because it failed the reliability requirement. No primary measure is significant in the predicted direction.
+
+\section{H1: Cohesion}\label{sec:res:h1}
+
+H1 is not supported. Normalised core depth correlates $-0.108$ with reception across markets ($p = 0.671$; $95\%$ CI $[-0.55, +0.38]$). None of the partial correlations in Table~\ref{tab:res:main} exceeds $0.12$ in absolute value, and the correlation with the contagion component is $+0.114$ ($p = 0.65$). The raw measure gives $-0.101$ ($p = 0.690$), or $+0.042$ once regional means are removed. With eighteen markets, the confidence interval excludes associations stronger than about $+0.38$ in the predicted direction, or about $+0.46$ after correcting for the moderate reliability of the measure. The raw measure, whose country means are highly reliable, points to the same conclusion.
+
+An exploratory measure tells a slightly different story. The graph measures of cohesion are computed after the domestic common factor has been removed, whereas the absorption ratio measures the strength of that factor directly. For the twenty nodes it averages $0.38$, is highly persistent ($\mathrm{AR}(1) = 0.95$), and is, after mean exposure, the most reliable country characteristic in the thesis (split-half $0.97$, with $47$ percent of its variance between countries). Its relation to the graph measures is weak, with correlations across country means of $+0.26$ with raw coreness and $-0.10$ with normalised coreness. With reception it correlates $+0.39$ ($p = 0.11$), in the predicted direction and more strongly than any graph measure of cohesion; the mean pairwise correlation gives $+0.41$ ($p = 0.09$). Neither is significant, and both weaken when mean exposure ($+0.28$ and $+0.31$) or region ($+0.35$) is controlled for. With cross-region contagion the absorption ratio correlates $-0.14$, and with contagion per sender outside the region (Section~\ref{sec:res:clustered}) $+0.24$ ($p = 0.34$), so its association with reception runs mainly through co-movement. It shows no regime dependence (slope $-0.01$, $p = 0.87$) and no association within countries. At the level of the common factor, then, the pattern is consistent with the cohesion hypothesis, but with eighteen markets it cannot be separated from the regional pattern.
+
+\section{H2: Concentration}\label{sec:res:h2}
+
+H2 is not supported either, and the sign runs against the prediction. The normalised degree Gini correlates $-0.360$ with reception ($p = 0.143$; CI $[-0.71, +0.13]$), $-0.315$ after removing regional means, and $-0.359$ given the co-movement control. The robustness measures share the sign: $-0.225$ for the raw Gini, $-0.201$ for $\kappa$, and $-0.373$ for the normalised $\kappa$. Against a predicted $\beta > 0$, every version of the measure points the other way, although none significantly, and the same holds across all sample constructions in Section~\ref{sec:res:robust}.
+
+\section{H3: Entry Structure}\label{sec:res:h3}
+
+At country level H3 is not supported. Gateway centrality was not part of the analysis plan; it became a co-primary measure in September 2026, after an earlier version of the panel had been estimated (Appendix~\ref{app:changes}). Its correlation with reception is $+0.354$ ($p = 0.150$; CI $[-0.14, +0.70]$), in the predicted direction, with a Holm-adjusted one-sided $p$-value of $0.30$. Controlling for mean exposure, which the design requires because gateway centrality is weighted by the same exposure, lowers the correlation to $+0.112$, and with contagion it is $+0.034$. Alignment correlates $+0.206$ ($p = 0.412$) and remains exploratory. Relative to a null that keeps each graph fixed and shuffles the exposures over its twenty nodes (500 permutations), gateway centrality correlates only $+0.24$ with its raw version across windows. On the seventeen markets for which the networks were stored (the United States is not among them), the permutation $z$-score correlates $+0.13$ with reception ($p = 0.62$), $+0.36$ given mean exposure ($p = 0.16$), and $-0.09$ with contagion, so normalising the measure does not change the conclusion (\texttt{a49\_gateway\_permutation.py}).
+
+\section{What the Topology Measures Compete Against}\label{sec:res:baseline}
+
+\noindent\textbf{Main finding.} The average foreign exposure of a market's constituents, which needs no network, explains $43$ percent of the between-country variation in reception, and no topology measure adds to it.
+
+
+\begin{table}[t]
+\centering
+\caption{Between-country association with weekly reception, country means, $n = 18$ (detection threshold $|r| \geq 0.47$). Partial correlations condition on $\overline{w}$, on the mean residual correlation $\bar c$, and on regional means. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:main}
+\small
+\begin{tabular}{l l r r l r r r}
+\toprule
+ & Measure & $r$ & $p$ & 95\% CI & $\mid \overline{w}$ & $\mid \bar c$ & $\mid$ region \\
+\midrule
+H1 & Coreness ($z$) & $-0.108$ & $0.671$ & $[-0.55,+0.38]$ & $+0.088$ & $-0.115$ & $-0.076$ \\
+H1 & Coreness (raw) & $-0.101$ & $0.690$ & $[-0.54,+0.38]$ & $-0.228$ & $-0.068$ & $+0.042$ \\
+H2 & Degree Gini ($z$) & $-0.360$ & $0.143$ & $[-0.71,+0.13]$ & $-0.233$ & $-0.359$ & $-0.315$ \\
+H2 & Degree Gini (raw) & $-0.225$ & $0.369$ & $[-0.63,+0.27]$ & $+0.017$ & $-0.501$ & $-0.270$ \\
+H2 & $\kappa$ (raw) & $-0.201$ & $0.424$ & $[-0.61,+0.29]$ & $-0.295$ & $-0.326$ & $-0.034$ \\
+H3 & Gateway centrality & $+0.354$ & $0.150$ & $[-0.14,+0.70]$ & $+0.112$ & $+0.661$ & $+0.380$ \\
+H3 & Alignment & $+0.206$ & $0.412$ & $[-0.29,+0.61]$ & $+0.409$ & $+0.196$ & $+0.198$ \\
+\midrule
+ & Freeman centralisation & $-0.135$ & $0.593$ & $[-0.57,+0.35]$ & $-0.220$ & $-0.108$ & $+0.024$ \\
+ & Mean residual corr.\ $\bar c$ & $-0.082$ & $0.746$ & $[-0.53,+0.40]$ & $-0.193$ & --- & $+0.064$ \\
+ & \textbf{Mean exposure} $\overline{w}$ & $\mathbf{+0.654}$ & $\mathbf{0.003}$ & $[+0.27,+0.86]$ & --- & $+0.668$ & $+0.446$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The average foreign exposure of a market's constituents, which involves no network, explains $43$ percent of the between-country variation in reception (Table~\ref{tab:res:main}), and none of the topology measures adds to it. One partial correlation stands out, that of gateway centrality given the co-movement control ($+0.661$). This is not the planned test, which controls for $\overline{w}$, and it is a suppression effect: gateway centrality is positively related both to reception and to the mean residual correlation $\bar c$, which is itself weakly negatively related to reception. It is reported for completeness but not interpreted.
+
+Figure~\ref{fig:res:forest} plots the same correlations with their confidence intervals for total reception and for cross-region contagion, and Figure~\ref{fig:res:scatter} shows the country means for three of the measures. Whatever the measure, the European markets form a cluster with high reception, and within that cluster none of the topology measures puts the markets in any order.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/fig_forest.pdf}
+\caption{Correlation of each measure with weekly reception (circles) and with its cross-region contagion share (squares) across the eighteen country means, with Fisher-$z$ $95\%$ confidence intervals. The shaded band, $|r| < 0.47$, is the range not detectable at the five percent level with $n = 18$.}
+\label{fig:res:forest}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_country_scatter.pdf}
+\caption{Country means of weekly reception against mean foreign exposure $\wbar$, normalised coreness, and gateway centrality, coloured by region.}
+\label{fig:res:scatter}
+\end{figure}
+
+\section{Controls, Specifications, and Subsamples}\label{sec:res:controls}
+
+\noindent\textbf{Main finding.} Macroeconomic, sector, and trade controls, specifications with fixed effects, and regional subsamples leave every topology measure insignificant.
+
+
+Among the macroeconomic controls, capital-account openness correlates $+0.76$ with reception across markets. Because it is at its maximum in every developed market, it mostly picks out the group of developed, largely European markets. Trade openness and capitalisation relative to GDP are unrelated to reception ($+0.10$ and $-0.05$). Controlling for capital-account openness and trade openness leaves every topology measure insignificant: normalised coreness $-0.16$ ($p = 0.55$), normalised Gini $-0.36$ ($p = 0.17$), gateway centrality $+0.19$ ($p = 0.47$), and alignment $+0.15$ ($p = 0.59$). Adding capitalisation relative to GDP, available for fifteen markets, changes nothing; the largest partial correlation is $+0.51$ for gateway centrality ($p = 0.09$). Mean exposure stays associated with reception after controlling for both openness measures ($+0.52$, $p = 0.04$).
+
+The analysis plan also listed sector weights (energy, materials, and financials), sector concentration, and trade-network centrality as controls. Trade centrality is unrelated to reception ($+0.13$) and controlling for it leaves all measures insignificant. The three sector weights do change two measures: the normalised Gini becomes $-0.55$ ($p = 0.04$), once more against the predicted sign, and gateway centrality $+0.53$ ($p = 0.04$), in the predicted direction. Because gateway centrality is weighted by exposure, however, the planned test also controls for mean exposure, and with both the sector weights and mean exposure gateway centrality drops to $+0.32$ ($p = 0.27$) and the Gini to $-0.45$ ($p = 0.11$). The gateway result with sector controls thus reflects the association with exposure, not the network position of exposed firms.
+
+Table~\ref{tab:res:ladder} reports the pooled specifications of Section~\ref{sec:design:estimation}, with standard errors clustered by country. With month fixed effects only, the normalised Gini is significantly negative ($p = 0.02$), again against the prediction; but this specification mixes variation between and within countries, and with eighteen clusters and a regressor that varies mostly between countries it tends to over-reject. With country fixed effects gateway centrality is positive ($p = 0.02$), yet its sign flips once month fixed effects are added. With both sets of fixed effects nothing is significant, as the analysis plan anticipated.
+
+\begin{table}[t]
+\centering
+\caption{Pooled specifications, coefficient per pooled standard deviation of the regressor, weekly reception, $2{,}226$ country--months. Standard errors clustered by country (18 clusters); $p$-values in parentheses. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:ladder}
+\small
+\begin{tabular}{l r r r}
+\toprule
+ & M1: month FE & M4: country FE & M5: two-way FE \\
+\midrule
+Coreness ($z$)        & $-0.135$ ($0.53$) & $-0.118$ ($0.43$) & $-0.116$ ($0.34$) \\
+Degree Gini ($z$)     & $-0.897$ ($0.02$) & $-0.332$ ($0.18$) & $-0.263$ ($0.27$) \\
+Gateway centrality    & $+0.664$ ($0.16$) & $+0.294$ ($0.02$) & $-0.182$ ($0.24$) \\
+Alignment             & $+0.150$ ($0.49$) & $-0.157$ ($0.57$) & $-0.179$ ($0.40$) \\
+Mean exposure $\wbar$ & $+2.074$ ($<0.001$) & $-0.797$ ($0.08$) & $-0.030$ ($0.86$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Within Europe (ten markets) and outside it (eight markets), no measure is significantly associated with reception. Normalised coreness is $-0.16$ in Europe and $+0.02$ elsewhere, the normalised Gini $-0.29$ in both groups, gateway centrality $+0.23$ and $+0.52$ ($p = 0.18$), and mean exposure $+0.41$ and $+0.58$.
+
+The robustness measures for H1 agree with the primary measure. Coreness normalised against the Erdős--Rényi null correlates $-0.07$ with reception, density $-0.08$, and the share of the largest component $+0.18$, and none of them is significant for either reception or contagion.
+
+It is worth being explicit about which effect sizes these results exclude. With eighteen markets, a one-sided test at the five percent level reaches eighty percent power only for $|r| \geq 0.57$. The one-sided $95\%$ bounds in the predicted direction are $+0.31$ for normalised coreness, $+0.05$ for the normalised Gini, $+0.66$ for gateway centrality, and $+0.56$ for alignment. The data thus exclude a moderate positive association for cohesion and virtually any positive association for concentration, but leave room for a strong positive association for both measures of entry structure. An equivalence test agrees: the smallest symmetric bound within which a correlation is significantly contained is $0.49$ for normalised coreness and between $0.56$ and $0.67$ for the others. At this sample size, none of the measures can be shown to be unrelated to reception.
+
+\section{The Structure of the Dependent Variable}\label{sec:res:dv}
+
+\noindent\textbf{Main finding.} Reception differs between countries mainly by region: high European reception is largely co-movement within Europe, and low European contagion partly reflects the size of the European cluster.
+
+
+Weekly reception averages $90.3$ in Europe, $85.2$ in the Americas, and $85.6$ in Asia-Pacific. A Europe dummy explains $42$ percent of the variation between countries, or $61$ percent with Israel excluded, out of a total standard deviation of $3.9$ points.
+
+\subsection{Co-movement versus contagion}\label{sec:res:clustered}
+
+The clustered decomposition separates co-movement within regions from transmission between them (Table~\ref{tab:res:clustered}). For European markets the own share is $12.9$, the co-movement share $51.2$, and the contagion share $36.0$; for the other markets the corresponding figures are $25.8$, $19.3$, and $54.9$. The ordering is thus reversed, with the European markets that receive most under the generalised measure receiving least contagion, and a Europe dummy accounts for $89$ percent of the variation in contagion between countries.
+
+Part of this reversal is mechanical. The contagion share is a sum over the senders outside the receiver's region, and in the twenty-two-market VAR a European receiver has ten such senders, an Asia-Pacific receiver sixteen, and a receiver in the Americas eighteen (Section~\ref{sec:meth:clustered}). Expressed per sender outside the region, contagion averages $3.6$ points for European markets, $3.4$ for Asia-Pacific, and $3.1$ for the Americas. On this measure Europe receives slightly more contagion than the other regions, and the Europe dummy explains $31$ instead of $89$ percent of the variation. Israel illustrates the point within the table: its own share and co-movement resemble those of the non-European markets, yet because it sits in the European cluster its contagion is as low as that of the other European markets. A country's contagion share therefore mixes transmission with the size of its region. The dyadic design of Section~\ref{sec:res:dyadic}, which compares receivers pair by pair, does not suffer from this.
+
+\begin{table}[t]
+\centering
+\caption{Weekly generalised reception and its clustered decomposition, country means 2013--2023, ordered by contagion.}
+\label{tab:res:clustered}
+\small
+\begin{tabular}{l l r r r r}
+\toprule
+Market & Region & Gen. & Own & Co-movement & Contagion \\
+\midrule
+Italy        & Europe       & 90.5 & 12.9 & 56.0 & 31.1 \\
+Belgium      & Europe       & 91.2 & 11.0 & 54.3 & 34.7 \\
+Israel       & Europe       & 83.1 & 28.3 & 36.7 & 35.1 \\
+Finland      & Europe       & 90.9 & 11.8 & 53.1 & 35.1 \\
+France       & Europe       & 92.0 &  9.1 & 55.5 & 35.4 \\
+Switzerland  & Europe       & 89.8 & 13.8 & 50.2 & 36.0 \\
+Germany      & Europe       & 91.8 &  9.5 & 54.3 & 36.2 \\
+Netherlands  & Europe       & 91.6 &  9.8 & 53.2 & 37.0 \\
+Sweden       & Europe       & 90.8 & 12.0 & 49.2 & 38.8 \\
+UK           & Europe       & 91.3 & 10.4 & 49.3 & 40.3 \\
+Brazil       & Americas     & 80.3 & 32.8 & 17.3 & 49.9 \\
+Mexico       & Americas     & 82.3 & 31.3 & 18.4 & 50.3 \\
+India        & Asia-Pacific & 81.8 & 31.1 & 18.3 & 50.6 \\
+Hong Kong    & Asia-Pacific & 85.9 & 24.3 & 22.4 & 53.3 \\
+Japan        & Asia-Pacific & 87.2 & 24.1 & 18.8 & 57.1 \\
+Australia    & Asia-Pacific & 87.7 & 22.0 & 20.8 & 57.3 \\
+Canada       & Americas     & 88.3 & 21.3 & 19.4 & 59.3 \\
+USA          & Americas     & 89.9 & 19.9 & 18.7 & 61.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Daily versus weekly}\label{sec:res:frequency}
+
+Figure~\ref{fig:res:frequency} compares the decompositions of the daily and weekly measures over the same period. On daily data, European co-movement is $65.8$ and contagion $16.9$; on weekly data, co-movement falls to $51.2$ and contagion doubles to $36.0$. Some of the regional pattern in daily data thus stems from non-synchronous trading, as markets with the same trading hours register common news as same-day co-movement. Most of the pattern survives aggregation, though: a Europe dummy explains $85$ percent of the variation in daily contagion and $89$ percent in weekly contagion. Trading hours account for only part of the regional pattern, and the remainder reflects regional integration and, in the case of contagion, the size of the European cluster (Section~\ref{sec:res:clustered}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_frequency_decomposition.pdf}
+\caption{Clustered decomposition of reception on the daily ($330$-day VAR) and weekly ($156$-week VAR) measures, 2013--2023, averaged over European and non-European receivers.}
+\label{fig:res:frequency}
+\end{figure}
+
+Across markets, overlap in trading hours and region are almost interchangeable. A market's average overlap in trading hours with the other markets correlates $+0.93$ with weekly co-movement and $-0.93$ with weekly contagion, and $+0.56$ with mean exposure, or $+0.67$ without the lag correction.
+
+\subsection{The hypotheses against each component}\label{sec:res:contagion}
+
+\begin{table}[t]
+\centering
+\caption{Between-country correlation of each measure with the components of weekly reception, and with daily reception and daily contagion; $n = 18$. ``$\mid$ region'' removes regional means from both variables. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:contagion}
+\small
+\begin{tabular}{l r r r r r r}
+\toprule
+ & \multicolumn{4}{c}{Weekly} & \multicolumn{2}{c}{Daily} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Measure & Total & Co-mov. & Contagion & Cont.\,$\mid$\,region & Total & Contagion \\
+\midrule
+Coreness ($z$)        & $-0.108$ & $-0.143$ & $+0.114$ & $+0.090$ & $-0.125$ & $+0.227$ \\
+Coreness (raw)        & $-0.101$ & $-0.240$ & $+0.284$ & $+0.327$ & $-0.153$ & $+0.200$ \\
+Degree Gini ($z$)     & $-0.360$ & $-0.242$ & $+0.103$ & $-0.374$ & $-0.334$ & $+0.256$ \\
+Gateway centrality    & $+0.354$ & $+0.140$ & $+0.034$ & $+0.400$ & $+0.323$ & $+0.020$ \\
+Alignment             & $+0.206$ & $+0.174$ & $-0.136$ & $-0.171$ & $+0.245$ & $-0.016$ \\
+\midrule
+Mean $\overline{w}$   & $+0.654$ & $+0.611$ & $-0.431$ & $+0.459$ & $+0.684$ & $-0.435$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the topology measures is significantly associated with any component (Table~\ref{tab:res:contagion}); the largest correlation, $+0.400$ ($p = 0.10$), is that between gateway centrality and contagion within regions. Mean exposure is positively associated with total reception and co-movement and negatively with contagion ($-0.431$), but the negative sign is a product of the cluster sizes described in Section~\ref{sec:res:clustered}. Once regional means are removed, its correlation with contagion becomes $+0.459$, and with contagion per sender outside the region $+0.63$ ($p = 0.005$), so mean exposure goes together with both co-movement and transmission between regions. The topology measures show no association with per-sender contagion either: normalised coreness $+0.11$, normalised Gini $-0.29$, gateway centrality $+0.31$ ($p = 0.21$), and alignment $-0.13$.
+
+\section{Dyadic Cross-Region Transmission}\label{sec:res:dyadic}
+
+\noindent\textbf{Main finding.} Among receivers facing the same sender in the same month, only gateway centrality is associated with cross-region transmission, and that association does not survive a change in the number of nodes.
+
+
+The weekly dyadic panel contains $29{,}268$ receiver--sender--month observations with $18$ receivers, and average pairwise transmission is $3.38$ percentage points of the receiver's forecast-error variance. Table~\ref{tab:res:dyadic} reports the coefficients on receiver topology.
+
+\begin{table}[t]
+\centering
+\caption{Dyadic cross-region transmission, weekly, $29{,}268$ receiver--sender--months. Receiver topology enters as the receiver's country mean, per between-country standard deviation; dependent variable $\theta_{i \leftarrow j}$ in percentage points. $p$-values from a restricted wild cluster bootstrap over the $18$ receivers (Rademacher weights, $999$ draws). ``Bound'' is the larger absolute end of the $95\%$ interval in the first column, relative to mean transmission. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:dyadic}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l r r r r r}
+\toprule
+ & \multicolumn{2}{c}{Sender $\times$ month FE} & \multicolumn{2}{c}{Sender $\times$ month $\times$ receiver region FE} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Receiver measure & & $+\wbar$ & & $+\wbar$ & Bound \\
+\midrule
+Coreness ($z$)        & $+0.102$ ($0.15$) & $+0.102$ ($0.12$) & $+0.105$ ($0.08$) & $+0.102$ ($0.04$) & $5.7\%$ \\
+Coreness (raw)        & $+0.065$ ($0.26$) & $+0.047$ ($0.34$) & $+0.078$ ($0.20$) & $+0.048$ ($0.41$) & $4.8\%$ \\
+Degree Gini ($z$)     & $-0.089$ ($0.18$) & $-0.077$ ($0.15$) & $-0.126$ ($0.14$) & $-0.115$ ($0.08$) & $5.4\%$ \\
+$\kappa$ ($z$)        & $-0.087$ ($0.24$) & $-0.080$ ($0.12$) & $-0.114$ ($0.17$) & $-0.112$ ($0.09$) & $5.7\%$ \\
+Gateway centrality    & $+0.117$ ($0.03$) & $+0.102$ ($0.03$) & $+0.120$ ($0.02$) & $+0.090$ ($0.07$) & $5.6\%$ \\
+Mean residual corr.\ $\bar c$       & $+0.075$ ($0.27$) & $+0.058$ ($0.30$) & $+0.085$ ($0.17$) & $+0.056$ ($0.33$) & $5.3\%$ \\
+Mean $\wbar$          & $+0.109$ ($0.08$) & ---               & $+0.151$ ($0.02$) & ---               & $6.3\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Gateway centrality is the only receiver measure consistently associated with transmission. A receiver whose gateway centrality is one between-country standard deviation higher receives $0.12$ percentage points more transmission from a given sender in a given month, about $3.5$ percent of the mean ($p = 0.03$). The association holds when mean exposure is controlled for ($p = 0.03$) and when only receivers within the same region are compared ($p = 0.02$), and weakens when both are combined ($p = 0.07$). It has the predicted sign, it concerns the component of reception closest to transmission, and the comparison holds sender and month fixed.
+
+Several considerations call for caution. Although the number of observations is large, receiver topology is constant within each receiver, so the regressor effectively has only eighteen independent observations. The wild bootstrap over receivers accounts for this; analytical standard errors clustered by receiver, or by receiver and month, are less conservative and give $p = 0.004$ for gateway centrality and $p = 0.04$ for normalised coreness, but in the placebo test of Section~\ref{sec:res:inference} such standard errors rejected a true null in $12$ percent of the draws. Gateway centrality was, moreover, added as a primary measure only after an earlier version of the panel had been estimated (Section~\ref{sec:design:prereg}), it is one of seven measures in the table, and it does not survive a Holm correction. The result also depends on the number of nodes: with $N = 17$, the coefficient falls to $+0.071$ ($p = 0.21$), and to $+0.039$ ($p = 0.51$) with mean exposure as a control. It does hold on the daily measure ($p = 0.02$ to $0.07$, except with both region and exposure controls, where $p = 0.16$), with a $104$-week window ($p = 0.02$ to $0.10$), and with Israel as its own cluster ($p = 0.02$ to $0.11$). It is the strongest evidence for H3 in this thesis, but not robust enough to count as an established result. Normalised coreness reaches $p = 0.04$ only in the specification with the most controls. For every measure, the confidence intervals exclude effects larger than about six percent of mean transmission per between-country standard deviation. That bound looks small for a single pair, but it adds up across senders. Six percent of the mean is about $0.2$ percentage points per sender, and with ten to eighteen senders outside the region this corresponds to $2$ to $3.6$ points of cross-region contagion, against a cross-country standard deviation of contagion of $10.3$ points. Per standard deviation of topology, the dyadic design therefore excludes effects larger than roughly a fifth to a third of that standard deviation: large effects are ruled out, moderate ones are not.
+
+\section{Directional, Regime, and Out-of-Sample Predictions}\label{sec:res:directional}
+
+\noindent\textbf{Main finding.} The directional predictions are not supported, and the regime pattern predicted for cohesion appears in sample but reverses in the out-of-sample test.
+
+
+\subsection{Frequency and sign}
+
+\begin{table}[t]
+\centering
+\caption{Directional predictions on the daily decompositions, between-country, $n = 18$. $t$ and $p$ test the difference between dependent correlations (Hotelling--Williams, $15$ df; \cite{Williams1959,Steiger1980}), two-sided. For the normalised degree Gini and $\kappa$ the bad and good correlations coincide to three decimals ($-0.38587$ against $-0.38572$, and $-0.41157$ against $-0.41166$); this is not a transcription error but reflects the correlation of $0.98$ between the two components across markets.}
+\label{tab:res:directional}
+\small
+\begin{tabular}{l r r r r r}
+\toprule
+\multicolumn{6}{l}{\textbf{H1: long $>$ short?} \quad $\mathrm{corr}(\text{long},\text{short}) = -0.153$} \\
+Measure & Long & Short & Diff & $t$ & $p$ \\
+\midrule
+\textbf{Coreness ($z$)} & $+0.269$ & $-0.143$ & $+0.413$ & $1.10$ & $0.290$ \\
+Degree Gini ($z$)       & $+0.303$ & $-0.446$ & $+0.749$ & $2.21$ & $0.043$ \\
+$\kappa$ ($z$)          & $+0.286$ & $-0.468$ & $+0.754$ & $2.24$ & $0.041$ \\
+Gateway centrality      & $-0.076$ & $+0.337$ & $-0.413$ & $-1.11$ & $0.284$ \\
+Mean exposure           & $-0.067$ & $+0.694$ & $-0.761$ & $-2.54$ & $0.023$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{H2: bad $>$ good?} \quad $\mathrm{corr}(\text{bad},\text{good}) = +0.983$} \\
+Measure & Bad & Good & Diff & $t$ & $p$ \\
+\midrule
+\textbf{Degree Gini ($z$)} & $-0.386$ & $-0.386$ & $0.000$ & $0.00$ & $0.997$ \\
+$\kappa$ ($z$)             & $-0.412$ & $-0.412$ & $0.000$ & $0.00$ & $0.998$ \\
+Coreness ($z$)             & $-0.034$ & $-0.092$ & $+0.058$ & $1.28$ & $0.222$ \\
+Gateway centrality         & $+0.357$ & $+0.297$ & $+0.059$ & $1.40$ & $0.183$ \\
+Mean exposure              & $+0.689$ & $+0.677$ & $+0.011$ & $0.33$ & $0.749$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cohesion is more strongly related to the long-horizon band than to the short-horizon band, as predicted, but the difference is not significant ($+0.413$, $p = 0.290$). Concentration is not related differently to bad and good reception, which is hardly surprising given that the two components correlate $0.98$ across markets; the sign decomposition carries almost no independent information for comparisons between countries. Two unpredicted patterns are worth reporting. The concentration measures relate positively to the long band and negatively to the short band ($p \approx 0.04$), and mean exposure relates almost exclusively to the short band ($p = 0.023$), in keeping with its link to co-movement within the same week.
+
+\subsection{Regime dependence}\label{sec:res:regime}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_regime.pdf}
+\caption{Monthly cross-sectional correlation of normalised coreness (left) and normalised degree Gini (right) with next-month daily reception, against the month's standardised mean reception; $152$ months, $18$ markets.}
+\label{fig:res:regime}
+\end{figure}
+
+For each month, the cross-market correlation between a topology measure and daily reception in the following month is regressed on that month's standardised mean reception (Figure~\ref{fig:res:regime}).
+
+For normalised coreness the slope is $+0.077$ per standard deviation (Newey--West $p = 0.007$ with $12$ lags; permutation $p = 0.031$; $R^2 = 0.10$), with the correlation rising from about $-0.16$ in calm months to $+0.14$ in turbulent ones. The result survives the exclusion of 2020 or of 2020--2021 and the removal of a Europe dummy in each month, but it is weaker for rank correlations ($p = 0.09$). All in-sample regime regressions use twelve lags, one year of monthly observations; with six or twenty-four lags the $p$-value for normalised coreness is $0.002$ or $0.011$. The normalised degree Gini shows the same pattern more strongly, with a slope of $+0.104$ ($p < 0.001$; permutation $p < 0.001$; $R^2 = 0.22$), its correlation with reception moving from clearly negative in calm months to about zero in the most turbulent ones. Raw coreness and gateway centrality show no such pattern ($p = 0.41$ for both).
+
+Pooled quantile regressions point the same way without reaching significance. The coefficient for coreness rises from $-0.37$ at $\tau = 0.10$ to about zero above the median, and that for the Gini from $-1.01$ to $-0.02$, but all bootstrap intervals over countries include zero.
+
+Taken together, topology goes with lower reception in calm periods and with higher, or at least no longer lower, reception in turbulent ones, much as the robust-yet-fragile result of \textcite{AcemogluOzdaglarTahbazSalehi2015} would suggest. For cohesion the analysis plan predicted this pattern. It first emerged in an exploratory analysis of the earlier panel and replicated on the corrected one, but the out-of-sample test below does not confirm it. For concentration it was not predicted.
+
+\subsection{Out-of-sample confirmation (H1-R)}
+
+The regime test for normalised coreness was repeated on the months with reception between January 2024 and October 2026, as specified before any post-2023 data had been collected, using the same tickers and code, prices downloaded only after the test had been specified, and the in-sample mean and standard deviation of monthly reception for the standardisation. Sweden is not part of the extended panel, so the test covers seventeen markets and $34$ months.
+
+The prediction is not confirmed. The out-of-sample slope is $-0.135$ (one-sided $p = 0.99$, Newey--West with six lags as specified in advance, the shorter lag length reflecting the sample of $34$ months), the opposite sign to the in-sample slope of $+0.081$ ($p = 0.001$, twelve lags) estimated on the newly downloaded data for 2011--2023. That in-sample value differs slightly from the $+0.077$ above because the prices were downloaded afresh. The secondary measure, the normalised degree Gini, behaves the same way, with $-0.164$ out of sample against $+0.105$ in sample. In fact, the out-of-sample slope is significantly negative when tested two-sided ($t = -2.43$, $p = 0.015$): the 2024--2026 data therefore point against the prediction rather than simply failing to support it.
+
+What the test can show is limited by the nature of the out-of-sample period. Low power was anticipated when the test was specified, but not for the reason that turned out to matter. Every month from 2024 to 2026 lies below the in-sample mean of reception, with standardised values between $-2.4$ and $-0.6$ and a standard deviation of $0.40$, against $1$ in sample. Even the months following the tariff-driven sell-off of April 2025 stay at least one and a half standard deviations below the in-sample mean, because the reception measure averages over more than a year. The period thus contains no months of high spillover, precisely where the in-sample results located the positive association. Strictly, the test shows that the linear slope fails within a calm period in which the regressor varies little; it does not show that topology is unrelated to reception in turbulent months.
+
+Two features of the extended data could in principle produce such a result mechanically, but neither does. The system of markets is unchanged: over the overlapping months 2011--2023, reception from the extended download correlates $0.9996$ with the original measure, so the low level of reception in 2024--2026, similar to that of 2015 and 2018, is not an artefact of a changed VAR. And although the Tel Aviv Stock Exchange switched to a Monday-to-Friday week in January 2026 (Section~\ref{sec:data:calendar}), altering the daily Israeli series in the last ten months, the slope without Israel is still $-0.168$ (two-sided $p = 0.08$). None of this alters the conclusion specified in advance, and the in-sample regime pattern is reported as an in-sample result that did not replicate.
+
+\subsection{The ex-ante check}
+
+Topology averaged over December 2015 to December 2019 is not significantly related to weekly reception in 2020 ($n = 17$, since Sweden enters the panel too late). The largest correlation, $-0.42$ ($p = 0.09$) for normalised coreness, has the wrong sign, and no measure is related to contagion in 2020. Mean exposure once again correlates strongly with reception ($+0.61$, $p = 0.009$) and negatively with contagion ($-0.50$, $p = 0.04$), the latter again reflecting the cluster sizes discussed in Section~\ref{sec:res:clustered}.
+
+\section{Firm-Level Propagation of US Monetary Policy Shocks}\label{sec:res:firm}
+
+\noindent\textbf{Main finding.} Internationally exposed stocks react more strongly to US monetary policy surprises, but the reaction does not spread to their neighbours in the network.
+
+
+The firm-level design (Section~\ref{sec:meth:firm}) covers $110$ US monetary policy events between 2011 and 2023 in seventeen non-US markets, giving $26{,}684$ stock--event observations once stocks without neighbours are dropped. All networks are estimated before the event. Table~\ref{tab:res:firm} presents the results.
+
+\begin{table}[t]
+\centering
+\caption{Firm-level responses to US monetary policy surprises. Dependent variable: two-day log return around the event, in percent. Coefficients per standard deviation of the shock times one standard deviation of the stock characteristic. Country $\times$ event fixed effects; standard errors clustered by event ($110$ clusters).}
+\label{tab:res:firm}
+\small
+\begin{tabular}{l r r r}
+\toprule
+ & $\beta$ & SE & $p$ \\
+\midrule
+Shock $\times$ own exposure $w_k$ ($\beta_1$) & $-0.066$ & $0.021$ & $0.002$ \\
+Shock $\times$ neighbour exposure $N_k$ ($\beta_2$, hypothesis) & $-0.029$ & $0.024$ & $0.114$ (one-sided) \\
+Shock $\times$ strength $s_k$ & $-0.040$ & $0.031$ & $0.195$ \\
+\midrule
+\multicolumn{4}{l}{Placebo P1, rewired networks: share of draws $\leq$ observed $\beta_2$: $0.065$} \\
+\multicolumn{4}{l}{Placebo P2, random non-event days: share of draws $\leq$ observed $\beta_2$: $0.100$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The hypothesis is not supported. Stocks with internationally exposed neighbours do fall slightly more after a hawkish surprise ($\beta_2 = -0.029$), but not significantly so ($p = 0.114$). Against the placebos the coefficient sits at the $6.5$th percentile of the rewired networks and the $10$th percentile of the random days, so it meets none of the criteria of the pre-specified decision rule. The sign stays negative across the robustness checks without ever becoming significant: $p = 0.16$ with two-way clustering, $p = 0.12$ with the wild bootstrap, $p = 0.09$ with the pure monetary policy shock of \textcite{JarocinskiKaradi2020}, $p = 0.14$ without March 2020, and $p = 0.13$ with unweighted neighbour exposure. With sector-by-event fixed effects it turns positive ($+0.026$).
+
+A stock's own exposure, on the other hand, does matter. Stocks with higher foreign exposure react more strongly ($\beta_1 = -0.066$, $p = 0.002$), which confirms that $w_k$ captures real exposure. In a check that was not part of the plan, however, this coefficient vanishes within cells of country, sector, and event ($+0.001$), so the exposure that matters is determined by a market's sector composition rather than by differences between firms within the same sector.
+
+The shock is also weak. The average market responds to a one-standard-deviation surprise with a change of $-0.13$ percentage points (SE $0.19$), against a standard deviation of two-day returns of $3.4$ percentage points, which leaves little for the network to pass on. The networks are sparse as well: $22$ percent of the nodes have no neighbours, and the mean degree is $2.3$, or $2.9$ among nodes with at least one neighbour. The result is therefore informative about this shock series and these networks, not about propagation through observed economic links. Within those limits the test has reasonable power. The minimum detectable neighbour effect at the five percent level with eighty percent power is $0.060$, close to the own-exposure effect of $0.066$, and the one-sided $95\%$ bound excludes neighbour effects larger than $0.069$ in absolute value. A neighbour effect as large as the direct exposure effect would very probably have been detected.
+
+\section{Within-Country Variation}\label{sec:res:within}
+
+As the analysis plan anticipated, the specifications with country and month fixed effects find nothing: normalised coreness $-0.12$ ($p = 0.35$), normalised Gini $-0.26$ ($p = 0.26$), and $p > 0.2$ for raw coreness, gateway centrality, and mean exposure with two-way clustering. A negative within-country association found in the earlier panel, with nodes selected by window variance, disappears in the corrected panel and turns out to have been caused by the shifting node sets.
+
+\section{Robustness}\label{sec:res:robust}
+
+\noindent\textbf{Main finding.} No alternative sample, outcome, or network construction supports any of the predictions.
+
+
+\begin{table}[t]
+\centering
+\caption{Between-country correlation with reception across constructions. All columns except ``Daily'' use weekly reception; ``$N = 17$'' re-estimates every network on seventeen nodes (adds Spain, $19$ markets).}
+\label{tab:res:robust}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l r r r r r r r r r r}
+\toprule
+ & Primary & Balanced & 2019+ & ex-Israel & ex-Sweden & Developed & 104 wk & Israel cl. & Daily & $N{=}17$ \\
+ & ($18$) & ($16$) & ($18$) & ($17$) & ($17$) & ($15$) & ($18$) & ($18$) & ($18$) & ($19$) \\
+\midrule
+Coreness ($z$)     & $-0.11$ & $-0.02$ & $+0.07$ & $-0.06$ & $-0.03$ & $-0.08$ & $+0.01$ & $-0.11$ & $-0.06$ & $-0.13$ \\
+Degree Gini ($z$)  & $-0.36$ & $-0.36$ & $-0.26$ & $-0.33$ & $-0.37$ & $-0.41$ & $-0.37$ & $-0.36$ & $-0.35$ & $-0.20$ \\
+Gateway            & $+0.35$ & $+0.38$ & $+0.43$ & $+0.35$ & $+0.40$ & $+0.14$ & $+0.33$ & $+0.35$ & $+0.31$ & $+0.28$ \\
+Alignment          & $+0.21$ & $+0.39$ & $+0.21$ & $+0.17$ & $+0.41$ & $+0.24$ & $+0.27$ & $+0.21$ & $+0.26$ & $-0.18$ \\
+Coreness (raw)     & $-0.10$ & $-0.08$ & $-0.22$ & $-0.05$ & $-0.08$ & $-0.27$ & --- & --- & --- & --- \\
+\midrule
+Mean $\overline{w}$ & $+0.65$ & $+0.66$ & $+0.62$ & $+0.63$ & $+0.67$ & $+0.53$ & $+0.60$ & $+0.65$ & $+0.67$ & $+0.66$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The corrected measures are far more stable across sample constructions than those of the earlier panel (Table~\ref{tab:res:robust}). Normalised coreness stays close to zero throughout, the normalised Gini is negative in every version ($-0.20$ to $-0.41$), and gateway centrality positive in every version ($+0.14$ to $+0.43$), without any of them reaching significance at the five percent level. Alignment changes sign with $N = 17$, as its low reliability would lead one to expect. Excluding Sweden, whose node set contains foreign listings (Section~\ref{sec:data:source}), changes no conclusion. Mean exposure is the only measure with a stable and significant association.
+
+Topology and reception are estimated on overlapping windows. Relating topology in month $t$ to weekly reception dated $t+36$, whose $156$-week VAR window starts only after $t$, gives similar results for the primary measures ($n = 17$): normalised coreness $+0.03$, normalised Gini $-0.38$, and gateway centrality $+0.33$, none significant, and mean exposure $+0.63$ ($p = 0.007$). Alignment, which failed the reliability requirement, reaches $+0.49$ ($p = 0.04$) in this version only. With the daily outcome dated $t+16$, the correlations of the three primary topology measures lie within $0.02$ of their primary values, and alignment is $+0.26$.
+
+Table~\ref{tab:res:sens} shows what happens when all networks are re-estimated with the stability thresholds that the analysis plan named for the sensitivity analysis, $\beta = 0.05$ and $\beta = 0.15$, and with a $500$-day instead of a $250$-day window, all else unchanged. With the primary settings, the re-estimation reproduces the original networks exactly. The thresholds change the graphs considerably: the mean number of edges is $10$ with $\beta = 0.05$, $23$ with the primary value of $0.10$, and $39$ with $0.15$, while the share of nodes in the largest component rises from a third to nine-tenths.
+
+\begin{table}[t]
+\centering
+\caption{Construction sensitivity: correlation of each measure with weekly reception across the eighteen country means, for networks re-estimated with different stability thresholds $\beta$ and window length. $p$-values in parentheses. The $500$-day window starts one year later, so its panel has $2{,}205$ country--months. All $p$-values are two-sided; the decisions use one-sided tests in the predicted direction (Section~\ref{sec:design:inference}).}
+\label{tab:res:sens}
+\small
+\begin{tabular}{l r r r r}
+\toprule
+ & $\beta = 0.05$ & Primary ($\beta = 0.10$) & $\beta = 0.15$ & $500$-day window \\
+\midrule
+Mean edges (of 190)   & $10.1$ & $22.9$ & $39.1$ & $18.3$ \\
+Largest-component share & $0.32$ & $0.68$ & $0.91$ & $0.52$ \\
+\midrule
+Coreness ($z$)        & $-0.04$ ($0.87$) & $-0.11$ ($0.67$) & $+0.03$ ($0.91$) & $+0.01$ ($0.98$) \\
+Coreness (raw)        & $-0.16$ ($0.54$) & $-0.10$ ($0.69$) & $-0.03$ ($0.91$) & $-0.03$ ($0.92$) \\
+Degree Gini ($z$)     & $-0.19$ ($0.45$) & $-0.36$ ($0.14$) & $-0.49$ ($0.04$) & $-0.34$ ($0.17$) \\
+Gateway centrality    & $-0.17$ ($0.51$) & $+0.35$ ($0.15$) & $+0.42$ ($0.09$) & $+0.27$ ($0.28$) \\
+Alignment             & $+0.31$ ($0.21$) & $+0.21$ ($0.41$) & $+0.15$ ($0.55$) & $+0.28$ ($0.26$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No construction supports a prediction. Cohesion stays close to zero. Concentration is negative throughout and reaches nominal significance at $\beta = 0.15$ ($r = -0.49$, two-sided $p = 0.04$), again against the predicted sign and not robust to a correction for the number of constructions. Gateway centrality is the least stable measure: positive with the primary threshold, the higher threshold, and the longer window, but negative with $\beta = 0.05$. At that threshold the graphs consist of twelve components on average, two-thirds of the nodes lie outside the largest component, and mean gateway centrality shrinks to a fifth of its primary value, a dependence on the threshold that mirrors the dependence on the number of nodes in the dyadic design. The penalty grid $[0.10, 0.50]$ does not constrain the selection; the selected penalty sits at the lower end of the grid in $0.2$ percent of the windows and never at the upper end.
+
+Figure~\ref{fig:res:speccurve} crosses five network constructions (the primary construction, the two other thresholds, the longer window, and seventeen nodes) with four outcomes (weekly reception with $156$- and $104$-week windows, daily reception, and weekly contagion), giving twenty specifications per measure. Normalised coreness has a median correlation of $-0.02$ and is never significant. The normalised Gini is negative in eighteen of the twenty specifications and significant in two, both times with a negative sign. Gateway centrality and alignment are positive in fourteen and thirteen specifications respectively, with medians of $+0.26$ and $+0.19$, but never significant. Not a single specification supports a prediction.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_speccurve.pdf}
+\caption{Specification curve: correlation of each primary measure with reception across country means, with $95\%$ confidence intervals, for five network constructions (marker) and four outcome definitions (colour), sorted within each measure. The shaded band, $|r| < 0.47$, is not detectable at five percent with eighteen markets.}
+\label{fig:res:speccurve}
+\end{figure}
+
+\section{Summary}\label{sec:res:summary}
+
+Table~\ref{tab:res:verdicts}, at the start of this chapter, sets each result against its prediction.
+
+
+
+Across eighteen markets and eleven years, the topology of the domestic equity market shows no detectable association with the amount of cross-border spillover a market receives. The regime prediction for cohesion holds in sample, but on data from 2024--2026, a period without months of high spillover, the slope is significantly negative. Gateway centrality is associated with cross-region transmission between pairs of markets, though not robustly, and neither the dyadic results nor the firm-level test provide firm evidence for the propagation mechanism behind H3.
+

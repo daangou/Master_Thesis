@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+logs/
+.pytest_cache/
+Paper/**/*.aux
+Paper/**/*.log
+Paper/**/*.bbl
+Paper/**/*.bcf
+Paper/**/*.blg
+Paper/**/*.fdb_latexmk
+Paper/**/*.fls
+Paper/**/*.out
+Paper/**/*.run.xml
+Paper/**/*.toc
+Paper/**/*.xdv

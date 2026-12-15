@@ -1,0 +1,6 @@
+2440 windows, 17 markets; z undefined in 2 windows (no betweenness)
+corr(raw, z) across windows: 0.24
+
+Between-country, n = 17 (non-US markets)
+  gateway          reception r +0.361 (p 0.154) | given w +0.115 (p 0.661) | contagion r +0.066 (p 0.801)
+  gateway_z_perm   reception r +0.129 (p 0.621) | given w +0.359 (p 0.157) | contagion r -0.091 (p 0.727)

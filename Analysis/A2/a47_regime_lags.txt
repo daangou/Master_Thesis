@@ -1,0 +1,16 @@
+Coreness_Z           slope +0.077 R2 0.095 n=152 | HAC6 p=0.002 | HAC12 p=0.007 | HAC24 p=0.011
+Degree_Gini_Z        slope +0.104 R2 0.222 n=152 | HAC6 p=0.000 | HAC12 p=0.000 | HAC24 p=0.000
+Network_Coreness     slope +0.044 R2 0.030 n=152 | HAC6 p=0.339 | HAC12 p=0.412 | HAC24 p=0.434
+gateway_centrality   slope +0.033 R2 0.017 n=152 | HAC6 p=0.365 | HAC12 p=0.413 | HAC24 p=0.421
+
+Robustness on the current panel, HAC 12:
+  Coreness_Z     spearman           slope +0.052 p 0.085
+  Coreness_Z     ex-2020            slope +0.089 p 0.004
+  Coreness_Z     ex-2020-21         slope +0.118 p 0.000
+  Coreness_Z     region-partialled  slope +0.089 p 0.003
+  Coreness_Z     circular-shift permutation p 0.031
+  Degree_Gini_Z  spearman           slope +0.076 p 0.000
+  Degree_Gini_Z  ex-2020            slope +0.095 p 0.001
+  Degree_Gini_Z  ex-2020-21         slope +0.107 p 0.001
+  Degree_Gini_Z  region-partialled  slope +0.103 p 0.009
+  Degree_Gini_Z  circular-shift permutation p 0.000

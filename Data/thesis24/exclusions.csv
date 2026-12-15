@@ -1,0 +1,311 @@
+country,ticker,rule,detail
+Australia,S32.AX,coverage,60.9% of 3457 days
+Australia,WTC.AX,coverage,54.6% of 3457 days
+Australia,MPL.AX,coverage,64.2% of 3457 days
+Australia,AZJ.AX,halt_run,222 days
+Australia,COL.AX,coverage,36.0% of 3457 days
+Australia,SCG.AX,halt_run,236 days
+Australia,DXS.AX,stale,8.9%
+Australia,NST.AX,stale,8.5%
+Australia,GPT.AX,stale,10.9%
+Australia,MGR.AX,stale,13.4%
+Australia,TAH.AX,stale,10.3%
+Australia,AMP.AX,stale,9.6%
+Australia,TWE.AX,coverage,89.3% of 3457 days
+Australia,XRO.AX,coverage,78.7% of 3457 days
+Australia,QAN.AX,stale,8.2%
+Australia,EVN.AX,stale,8.2%
+Australia,SGP.AX,stale,9.4%
+Australia,VCX.AX,coverage,85.2% of 3457 days
+Australia,TLS.AX,stale,11.7%
+Belgium,0NHV.IL,stale,57.5%
+Belgium,XIOR.BR,coverage,57.4% of 3457 days
+Belgium,ARGX.BR,coverage,67.6% of 3457 days
+Belgium,ONTEX.BR,coverage,67.9% of 3457 days
+Belgium,BPOST.BR,coverage,75.1% of 3457 days
+Canada,BAM.TO,coverage,7.5% of 3457 days
+Canada,H.TO,coverage,57.0% of 3457 days
+Canada,ATD.TO,stale,10.4%
+Canada,QSR.TO,coverage,63.6% of 3457 days
+Canada,WSP.TO,coverage,70.2% of 3457 days
+Canada,NTR.TO,coverage,42.1% of 3457 days
+Canada,GFL.TO,coverage,26.8% of 3457 days
+Canada,SHOP.TO,coverage,60.5% of 3457 days
+Finland,PUUILO.HE,coverage,17.6% of 3457 days
+Finland,V4OC.DU,coverage,19.7% of 3457 days
+Finland,KEMPOWR.HE,coverage,14.2% of 3457 days
+Finland,TOKMAN.HE,coverage,53.7% of 3457 days
+Finland,MUSTI.HE,coverage,27.1% of 3457 days
+Finland,QTCOM.HE,coverage,53.7% of 3457 days
+Finland,TNOM.HE,coverage,59.9% of 3457 days
+Finland,FSECURE.HE,coverage,10.5% of 3457 days
+Finland,VALMT.HE,coverage,70.0% of 3457 days
+Finland,ANORA.HE,coverage,40.3% of 3457 days
+Finland,AKTIA.HE,stale,9.8%
+Finland,ICP1V.HE,stale,23.9%
+Finland,CTY1S.HE,stale,8.6%
+Finland,MEKKO.HE,stale,10.8%
+Finland,REG1V.HE,stale,14.1%
+France,AMUN.PA,coverage,57.9% of 3457 days
+France,ORP2.VI,coverage,22.8% of 3457 days
+France,URW.PA,coverage,5.1% of 3457 days
+France,EDEN.PA,halt_run,123 days
+Germany,SHL.DE,coverage,40.4% of 3457 days
+Germany,ZAL.DE,coverage,65.4% of 3457 days
+Germany,VNA.DE,coverage,74.1% of 3457 days
+Germany,BNR.DE,halt_run,59 days
+Germany,G24.DE,coverage,58.4% of 3457 days
+Germany,KBX.DE,coverage,36.8% of 3457 days
+Germany,EVK.DE,coverage,74.2% of 3457 days
+Germany,ENR.DE,coverage,23.0% of 3457 days
+Germany,DHER.DE,coverage,46.0% of 3457 days
+Germany,LEG.DE,coverage,74.2% of 3457 days
+Germany,AT1.DE,coverage,54.0% of 3457 days
+Germany,1COV.F,coverage,58.3% of 3457 days
+Germany,UN0.F,coverage,51.7% of 3457 days
+Germany,KGX.DE,coverage,74.2% of 3457 days
+Germany,HFG.DE,coverage,43.5% of 3457 days
+Germany,DTG.DE,coverage,14.5% of 3457 days
+Hong Kong,1997.HK,coverage,42.0% of 3457 days
+Hong Kong,1299.HK,halt_run,206 days
+Hong Kong,0823.HK,stale,8.0%
+Hong Kong,2388.HK,stale,9.8%
+Hong Kong,0017.HK,stale,8.7%
+Hong Kong,1876.HK,coverage,29.2% of 3457 days
+Hong Kong,FUTU,coverage,34.3% of 3457 days
+Hong Kong,2638.HK,coverage,68.3% of 3457 days
+Hong Kong,1113.HK,coverage,59.1% of 3457 days
+Hong Kong,0288.HK,coverage,64.8% of 3457 days
+Hong Kong,1038.HK,stale,8.5%
+Hong Kong,0036.HK,stale,48.0%
+Hong Kong,0101.HK,stale,8.3%
+Hong Kong,0006.HK,stale,8.4%
+Hong Kong,1308.HK,halt_run,189 days
+Hong Kong,1972.HK,stale,9.1%
+Hong Kong,0078.HK,stale,21.5%
+Hong Kong,6823.HK,stale,10.0%
+Hong Kong,0083.HK,stale,8.1%
+Hong Kong,0012.HK,stale,8.1%
+Hong Kong,1929.HK,coverage,82.8% of 3457 days
+Hong Kong,0066.HK,stale,9.3%
+Hong Kong,0003.HK,stale,9.6%
+Ireland,GVR.IR,coverage,44.3% of 3457 days
+Ireland,PTSB.L,stale,39.3%
+Ireland,UPR.IR,coverage,31.8% of 3457 days
+Ireland,C5H.IR,coverage,45.8% of 3457 days
+Ireland,IRES.IR,coverage,69.1% of 3457 days
+Ireland,A5G.IR,stale,8.2%
+Ireland,EG7.IR,stale,12.8%
+Ireland,OIZ.IR,stale,12.8%
+Ireland,IR5B.IR,stale,8.6%
+Israel,OPCE.TA,coverage,34.5% of 3457 days
+Israel,KEN.TA,coverage,27.0% of 3457 days
+Israel,LUMI.TA,coverage,75.4% of 3457 days
+Israel,ASHG.TA,coverage,51.9% of 3457 days
+Israel,FOX.TA,coverage,76.2% of 3457 days
+Israel,DORL.TA,coverage,18.9% of 3457 days
+Israel,POLI.TA,coverage,76.2% of 3457 days
+Israel,YHNF.TA,coverage,21.9% of 3457 days
+Israel,FIBI.TA,coverage,76.4% of 3457 days
+Israel,ENRG.TA,coverage,65.8% of 3457 days
+Israel,TSEM.TA,coverage,76.8% of 3457 days
+Israel,BLSR.TA,coverage,76.2% of 3457 days
+Israel,BEZQ.TA,coverage,76.8% of 3457 days
+Israel,MGOR.TA,coverage,76.9% of 3457 days
+Israel,MZTF.TA,coverage,76.2% of 3457 days
+Israel,HLAN.TA,coverage,76.2% of 3457 days
+Israel,MTRX.TA,coverage,76.2% of 3457 days
+Israel,ORL.TA,coverage,76.2% of 3457 days
+Israel,HARL.TA,coverage,76.9% of 3457 days
+Israel,ARPT.TA,coverage,76.2% of 3457 days
+Israel,AZRG.TA,coverage,70.8% of 3457 days
+Israel,ILCO.TA,coverage,77.0% of 3457 days
+Israel,AMOT.TA,coverage,76.2% of 3457 days
+Israel,ISRS.TA,coverage,76.8% of 3457 days
+Israel,PHOE.TA,coverage,76.2% of 3457 days
+Israel,FIBIH.TA,coverage,76.2% of 3457 days
+Israel,BIG.TA,coverage,76.2% of 3457 days
+Israel,MVNE.TA,coverage,76.9% of 3457 days
+Israel,CAMT.TA,coverage,76.2% of 3457 days
+Israel,DIMRI.TA,coverage,76.2% of 3457 days
+Israel,ICL.TA,coverage,76.8% of 3457 days
+Israel,FTAL.TA,coverage,31.7% of 3457 days
+Israel,NVMI.TA,coverage,76.8% of 3457 days
+Israel,NICE.TA,coverage,76.2% of 3457 days
+Israel,FORTY.TA,coverage,76.6% of 3457 days
+Israel,ELCO.TA,coverage,76.8% of 3457 days
+Israel,DELG.TA,coverage,76.8% of 3457 days
+Israel,EQTL.TA,coverage,76.2% of 3457 days
+Israel,ENLT.TA,coverage,77.2% of 3457 days
+Israel,RIT1.TA,coverage,76.2% of 3457 days
+Israel,ELTR.TA,coverage,76.2% of 3457 days
+Israel,MMHD.TA,coverage,76.2% of 3457 days
+Israel,DLEKG.TA,coverage,76.2% of 3457 days
+Israel,ALHE.TA,coverage,76.8% of 3457 days
+Israel,STRS.TA,coverage,77.5% of 3457 days
+Israel,MLSR.TA,coverage,76.2% of 3457 days
+Israel,SPEN.TA,coverage,49.1% of 3457 days
+Israel,ESLT.TA,coverage,76.8% of 3457 days
+Israel,ONE.TA,coverage,76.5% of 3457 days
+Israel,RMLI.TA,coverage,76.2% of 3457 days
+Israel,PTNR.TA,coverage,76.2% of 3457 days
+Israel,DSCT.TA,coverage,76.8% of 3457 days
+Israel,CLIS.TA,coverage,76.2% of 3457 days
+Israel,AFPR.TA,coverage,76.7% of 3457 days
+Israel,SKBN.TA,coverage,76.5% of 3457 days
+Israel,SAE.TA,coverage,77.0% of 3457 days
+Israel,MGDL.TA,coverage,76.2% of 3457 days
+Israel,CEL.TA,coverage,76.2% of 3457 days
+Israel,TEVA.TA,coverage,76.8% of 3457 days
+Italy,NEXI.MI,coverage,33.2% of 3457 days
+Italy,CNHI.VI,coverage,43.7% of 3457 days
+Italy,FBK.MI,coverage,67.3% of 3457 days
+Italy,INW.MI,coverage,60.5% of 3457 days
+Italy,PST.MI,coverage,57.9% of 3457 days
+Italy,RACE.MI,coverage,56.6% of 3457 days
+Italy,MONC.MI,coverage,71.0% of 3457 days
+Italy,EXOA.XC,stale,16.0%
+Japan,8411.T,stale,12.2%
+Japan,7011.T,stale,8.2%
+Japan,8750.T,halt_run,62 days
+Japan,4519.T,stale,8.5%
+Japan,6723.T,stale,8.2%
+Japan,8015.T,stale,8.2%
+Japan,4578.T,coverage,88.2% of 3457 days
+Japan,6701.T,stale,13.2%
+Japan,7182.T,coverage,55.3% of 3457 days
+Japan,6178.T,coverage,55.3% of 3457 days
+Japan,9432.T,stale,8.1%
+Japan,4661.T,stale,8.1%
+Japan,6098.T,coverage,62.4% of 3457 days
+Japan,9434.T,coverage,33.6% of 3457 days
+Japan,8630.T,halt_run,62 days
+Japan,4502.T,stale,8.6%
+Japan,8308.T,stale,8.2%
+Netherlands,CMCOM.AS,coverage,41.7% of 3457 days
+Netherlands,R1D.SG,coverage,76.3% of 3457 days
+Netherlands,CCEP.AS,coverage,54.1% of 3457 days
+Netherlands,ABN.AS,coverage,57.8% of 3457 days
+Netherlands,ECMPA.AS,coverage,15.6% of 3457 days
+Netherlands,ADYEN.AS,coverage,39.5% of 3457 days
+Netherlands,FFARM.AS,coverage,54.2% of 3457 days
+Netherlands,ALFEN.AS,coverage,41.1% of 3457 days
+Netherlands,PRX.AS,coverage,30.7% of 3457 days
+Netherlands,ASRNL.AS,coverage,53.9% of 3457 days
+Netherlands,IMCD.AS,coverage,67.8% of 3457 days
+Netherlands,SIFG.AS,coverage,54.5% of 3457 days
+Netherlands,VLK.AS,stale,8.2%
+Netherlands,BFIT.AS,coverage,53.9% of 3457 days
+Netherlands,FLOW.AS,coverage,60.5% of 3457 days
+Netherlands,OCI.AS,coverage,77.9% of 3457 days
+Netherlands,LIGHT.AS,coverage,54.2% of 3457 days
+Netherlands,NN.AS,coverage,67.7% of 3457 days
+Netherlands,PHARM.AS,penny_price,median 0.82 < 1.0
+New Zealand,OCA.NZ,coverage,46.5% of 3457 days
+New Zealand,FPH.NZ,stale,8.2%
+New Zealand,ATM.NZ,stale,25.8%
+New Zealand,AIR.NZ,stale,17.2%
+New Zealand,GNE.NZ,coverage,67.8% of 3457 days
+New Zealand,SUM.NZ,coverage,85.0% of 3457 days
+New Zealand,SKC.NZ,stale,11.6%
+New Zealand,MCY.NZ,coverage,74.4% of 3457 days
+New Zealand,IFT.NZ,stale,15.0%
+New Zealand,MEL.NZ,coverage,71.1% of 3457 days
+New Zealand,AIA.NZ,stale,9.5%
+New Zealand,WHS.NZ,stale,19.5%
+New Zealand,CEN.NZ,stale,9.6%
+New Zealand,KPG.NZ,stale,24.2%
+New Zealand,EBO.NZ,stale,12.1%
+New Zealand,FBU.NZ,stale,41.8%
+New Zealand,RYM.NZ,stale,12.0%
+New Zealand,SPK.NZ,stale,8.0%
+Singapore,5180.KL,halt_run,133 days
+Singapore,N2IU.SI,coverage,88.1% of 3457 days
+Singapore,C38U.SI,stale,17.9%
+Singapore,A17U.SI,stale,18.3%
+Singapore,Z74.SI,stale,15.3%
+Singapore,S63.SI,stale,14.5%
+Singapore,S68.SI,stale,8.4%
+Singapore,F34.SI,stale,12.6%
+Singapore,C6L.SI,stale,8.2%
+Singapore,M44U.SI,stale,23.9%
+Singapore,G13.SI,stale,20.0%
+Singapore,T82U.SI,stale,21.8%
+Singapore,U14.SI,stale,9.2%
+Singapore,BN4.SI,stale,8.9%
+Spain,CLNX.MC,coverage,61.7% of 3457 days
+Spain,AENA.MC,coverage,63.3% of 3457 days
+Spain,IBEE.XC,stale,57.0%
+Spain,AMS.MC,halt_run,80 days
+Sweden,EQT.ST,coverage,29.9% of 3457 days
+Sweden,0QE6.IL,halt_run,315 days
+Sweden,0GRX.L,stale,15.6%
+Sweden,0NWX.IL,halt_run,315 days
+Sweden,HRZA.F,coverage,38.0% of 3457 days
+Sweden,EVO.ST,coverage,61.5% of 3457 days
+Sweden,0YSU.L,coverage,37.9% of 3457 days
+Sweden,0YSV.L,coverage,37.2% of 3457 days
+Sweden,0IAH.IL,halt_run,315 days
+Sweden,0HBT.IL,halt_run,315 days
+Sweden,NDA-FI.HE,penny_price,median 4.42 < 5.0
+Sweden,0MHU.IL,stale,29.6%
+Sweden,0MDT.IL,stale,15.9%
+Sweden,ERCA.SG,stale,89.9%
+Sweden,OGBCX,stale,100.0%
+Sweden,0HTP.IL,halt_run,276 days
+Switzerland,ALC.SW,coverage,33.2% of 3457 days
+Switzerland,HVXA.F,stale,85.1%
+Switzerland,UHRN.SW,twin,rho=0.954 with UHR.SW
+UK,MNG.L,coverage,29.9% of 3457 days
+UK,GLEN.L,halt_run,340 days
+UK,CCH.L,coverage,76.3% of 3457 days
+UK,AUTO.L,coverage,62.8% of 3457 days
+USA,TSLA,halt_run,121 days
+USA,PANW,coverage,81.8% of 3457 days
+USA,DELL,coverage,52.6% of 3457 days
+USA,ABBV,coverage,78.6% of 3457 days
+USA,CRWD,coverage,32.5% of 3457 days
+USA,ANET,coverage,68.4% of 3457 days
+USA,GOOG,twin,rho=0.995 with GOOGL
+Brazil,BBSE3.SA,coverage,73.5% of 3457 days
+Brazil,BPAC11.SA,coverage,47.1% of 3457 days
+Brazil,PCAR3.SA,stale,72.5%
+Brazil,SUZB3.SA,stale,58.3%
+Brazil,UGPA3.SA,stale,16.7%
+Brazil,HAPV3.SA,coverage,38.9% of 3457 days
+Brazil,RAIL3.SA,coverage,60.1% of 3457 days
+Brazil,BBDC4.SA,stale,8.9%
+Brazil,ENGI11.SA,stale,32.1%
+Brazil,MGLU3.SA,coverage,87.0% of 3457 days
+Brazil,KLBN11.SA,coverage,68.4% of 3457 days
+Brazil,GGBR4.SA,stale,8.6%
+India,SBILIFE.NS,coverage,42.4% of 3457 days
+India,HAL.NS,coverage,39.0% of 3457 days
+India,DMART.NS,coverage,46.1% of 3457 days
+India,JIOFIN.NS,coverage,2.5% of 3457 days
+India,ADANIGREEN.NS,coverage,37.5% of 3457 days
+India,VBL.NS,coverage,48.6% of 3457 days
+India,COALINDIA.NS,coverage,89.2% of 3457 days
+India,INDIGO.NS,coverage,55.3% of 3457 days
+Mexico,BBAJIOO.MX,coverage,45.6% of 3457 days
+Mexico,Q.MX,coverage,58.8% of 3457 days
+Mexico,FIBRAPL14.MX,coverage,66.6% of 3457 days
+Mexico,DANHOS13.MX,coverage,71.0% of 3457 days
+Mexico,VESTF,coverage,77.7% of 3457 days
+Mexico,CUERVO.MX,coverage,47.9% of 3457 days
+Mexico,NEMAKA.MX,coverage,59.1% of 3457 days
+Mexico,AJZ.F,coverage,9.5% of 3457 days
+Mexico,CMPRF,coverage,85.4% of 3457 days
+Mexico,GUZOF,stale,74.2%
+Mexico,AXTELCPO.MX,stale,8.4%
+Mexico,CHDRAUIB.MX,halt_run,82 days
+Mexico,IPOAF,stale,25.5%
+Mexico,KOFUBL.MX,coverage,32.7% of 3457 days
+Mexico,4FZ.F,stale,87.9%
+Mexico,FUNO11.MX,coverage,88.7% of 3457 days
+Mexico,VOLARA.MX,coverage,71.2% of 3457 days
+Mexico,RA.MX,coverage,86.4% of 3457 days
+Mexico,LACOMERUBC.MX,coverage,55.6% of 3457 days
+Mexico,FIBRAMQ12.MX,coverage,70.8% of 3457 days
+Mexico,PINFRAL.MX,coverage,65.8% of 3457 days
+Mexico,ALPEKA.MX,coverage,81.0% of 3457 days

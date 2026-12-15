@@ -1,0 +1,4 @@
+Sample length chosen by the Raddant & Kenett (2021) §2 drop-out rule.
+Probed: half-year steps back from 2023-12-31, up to 15.0 years.
+Chosen: 14.0 years  (2009-12-31 to 2023-12-31)
+Reason: attrition jumped to 26 stocks at 14.5y vs median 10; sample set to 14.0y

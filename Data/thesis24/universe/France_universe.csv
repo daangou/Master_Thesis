@@ -1,0 +1,61 @@
+raw_ticker,name,sector,yf_ticker,market_cap,mktcap_rank,sector_rk
+MC,LVMH,Consumer Discretionary,MC.PA,236539699191.9,1,Consumer Discretionary
+OR,LOREAL SA,Consumer Staples,OR.PA,206987717720.40002,2,Consumer Staples
+AIR,AIRBUS GROUP,Industrials,AIR.PA,170128731110.55,3,Industrials
+SU,SCHNEIDER ELECTRIC,Industrials,SU.PA,169333766218.0,4,Industrials
+RMS,HERMES INTERNATIONAL,Consumer Discretionary,RMS.PA,161927747806.0,5,Consumer Discretionary
+SAF,SAFRAN SA,Industrials,SAF.PA,148567486756.5,6,Industrials
+BNP,BNP PARIBAS SA,Financials,BNP.PA,122883520000.0,7,Financials
+AI,LAIR LIQUIDE SOCIETE ANONYME POUR,Materials,AI.PA,110374122967.68001,8,Materials
+CS,AXA SA,Financials,CS.PA,90878840046.24,9,Financials
+SAN,SANOFI SA,Health Care,SAN.PA,90450377511.5,10,Health Care
+EL,ESSILORLUXOTTICA SA,Consumer Discretionary,EL.PA,78796975533.75,11,Consumer Discretionary
+DG,VINCI SA,Industrials,DG.PA,69799179203.59999,12,Industrials
+ENGI,ENGIE SA,Utilities,ENGI.PA,67232891799.36,13,Utilities
+GLE,SOCIETE GENERALE SA,Financials,GLE.PA,61722174096.6,14,Financials
+ACA,CREDIT AGRICOLE SA,Financials,ACA.PA,58558263839.53,15,Financials
+HO,THALES SA,Industrials,HO.PA,53776068282.0,16,Industrials
+MT,ARCELORMITTAL SA,Materials,MT.AS,48711093690.799995,17,Materials
+STM,STMICROELECTRONICS NV,Information Technology,STM,47053495700.72473,18,Information Technology
+BN,DANONE SA,Consumer Staples,BN.PA,43663864608.0,19,Consumer Staples
+ORA,ORANGE SA,Communication,ORA.PA,42258532442.4,20,Telecommunication Services
+SGO,COMPAGNIE DE SAINT GOBAIN SA,Industrials,SGO.PA,41848407950.44,21,Industrials
+LR,LEGRAND SA,Industrials,LR.PA,36068460131.2,22,Industrials
+KER,KERING SA,Consumer Discretionary,KER.PA,34860397189.3,23,Consumer Discretionary
+DSY,DASSAULT SYSTEMES,Information Technology,DSY.PA,28106414653.2,24,Information Technology
+VIE,VEOLIA ENVIRON. SA,Utilities,VIE.PA,25844599209.649998,25,Utilities
+PUB,PUBLICIS GROUPE SA,Communication,PUB.PA,24262900035.64,26,Telecommunication Services
+AM,DASSAULT AVIATION SA,Industrials,AM.PA,23946335338.8,27,Industrials
+AMUN,AMUNDI SA,Financials,AMUN.PA,19515127130.399998,28,Financials
+EN,BOUYGUES SA,Industrials,EN.PA,18838575813.0,29,Industrials
+CAP,CAPGEMINI,Information Technology,CAP.PA,18094239800.0,30,Information Technology
+RI,PERNOD RICARD SA,Consumer Staples,RI.PA,17168580477.160002,31,Consumer Staples
+DIM,SARTORIUS STEDIM BIOTECH SA,Health Care,DIM.PA,16909098632.800001,32,Health Care
+URW,UNIBAIL RODAMCO WE STAPLED UNITS,Real Estate,URW.PA,15082940588.400002,33,Financials
+IPN,IPSEN SA,Health Care,IPN.PA,13197348806.9,34,Health Care
+BVI,BUREAU VERITAS SA,Industrials,BVI.PA,12629971247.04,35,Industrials
+FGR,EIFFAGE SA,Industrials,FGR.PA,12210800000.0,36,Industrials
+ERF,EUROFINS SCIENTIFIC,Health Care,ERF.PA,12033619216.320002,37,Health Care
+ADP,AEROPORTS DE PARIS SA,Industrials,ADP.PA,11655640424.8,38,Industrials
+LI,KLEPIERRE REIT SA,Real Estate,LI.PA,11465641791.259998,39,Financials
+CA,CARREFOUR SA,Consumer Staples,CA.PA,11225582086.51,40,Consumer Staples
+AC,ACCOR SA,Consumer Discretionary,AC.PA,11008446646.68,41,Consumer Discretionary
+BOL,BOLLORE,Communication,BOL.PA,10637841474.372,42,Telecommunication Services
+GET,GETLINK,Industrials,GET.PA,10063576834.38,43,Industrials
+BIM,BIOMERIEUX SA,Health Care,BIM.PA,8462060839.6,44,Health Care
+SW,SODEXO SA,Consumer Discretionary,SW.PA,8350345081.0,45,Consumer Discretionary
+RNO,RENAULT SA,Consumer Discretionary,RNO.PA,8153208679.809999,46,Consumer Discretionary
+ALO,ALSTOM SA,Industrials,ALO.PA,7658608277.32,47,Industrials
+EDEN,EDENRED SA,Information Technology,EDEN.PA,6940985536.07,48,Information Technology
+SCR,SCOR,Financials,SCR.PA,6088848535.679999,49,Financials
+COV,COVIVIO SA,Real Estate,COV.PA,5789482927.25,50,Financials
+GFC,GECINA SA,Real Estate,GFC.PA,5587860952.5,51,Financials
+AKE,ARKEMA SA,Materials,AKE.PA,4612232448.0,52,Materials
+TEP,TELEPERFORMANCE,Industrials,TEP.PA,3997271761.12,53,Industrials
+FR,VALEO SA,Consumer Discretionary,FR.PA,3638418744.5899997,54,Consumer Discretionary
+SK,SEB SA,Consumer Discretionary,SK.PA,3344204356.2000003,55,Consumer Discretionary
+RF,EURAZEO,Financials,RF.PA,3304384781.6,56,Financials
+MF,WENDEL,Financials,MF.PA,3283890624.2999997,57,Financials
+RCO,REMY COINTREAU SA,Consumer Staples,RCO.PA,2346014227.2,58,Consumer Staples
+ORP,ORPEA SA,Health Care,ORP2.VI,2311438085.7999997,59,Health Care
+SESG,SES SA FDR,Communication,SESG.PA,2253437730.88,60,Telecommunication Services

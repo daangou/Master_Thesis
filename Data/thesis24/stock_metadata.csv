@@ -1,0 +1,606 @@
+id,ticker,country,iso,sector,n_obs
+AUS|MFG.AX,MFG.AX,Australia,AUS,Financials,3457
+AUS|REA.AX,REA.AX,Australia,AUS,Telecommunication Services,3457
+AUS|APA.AX,APA.AX,Australia,AUS,Utilities,3457
+AUS|CPU.AX,CPU.AX,Australia,AUS,Information Technology,3457
+AUS|ALL.AX,ALL.AX,Australia,AUS,Consumer Discretionary,3457
+AUS|CSL.AX,CSL.AX,Australia,AUS,Health Care,3457
+AUS|ORI.AX,ORI.AX,Australia,AUS,Materials,3457
+AUS|RHC.AX,RHC.AX,Australia,AUS,Health Care,3457
+AUS|SOL.AX,SOL.AX,Australia,AUS,Energy,3457
+AUS|ORG.AX,ORG.AX,Australia,AUS,Energy,3457
+AUS|RIO.AX,RIO.AX,Australia,AUS,Materials,3457
+AUS|ANZ.AX,ANZ.AX,Australia,AUS,Financials,3457
+AUS|COH.AX,COH.AX,Australia,AUS,Health Care,3457
+AUS|BXB.AX,BXB.AX,Australia,AUS,Industrials,3457
+AUS|STO.AX,STO.AX,Australia,AUS,Energy,3457
+AUS|JHX.AX,JHX.AX,Australia,AUS,Materials,3457
+AUS|ALD.AX,ALD.AX,Australia,AUS,Energy,3457
+AUS|TCL.AX,TCL.AX,Australia,AUS,Industrials,3457
+AUS|WOW.AX,WOW.AX,Australia,AUS,Consumer Staples,3457
+AUS|SEK.AX,SEK.AX,Australia,AUS,Telecommunication Services,3457
+AUS|AGL.AX,AGL.AX,Australia,AUS,Utilities,3457
+AUS|SHL.AX,SHL.AX,Australia,AUS,Health Care,3457
+AUS|LLC.AX,LLC.AX,Australia,AUS,Financials,3457
+AUS|SUN.AX,SUN.AX,Australia,AUS,Financials,3457
+AUS|WES.AX,WES.AX,Australia,AUS,Consumer Discretionary,3457
+AUS|BSL.AX,BSL.AX,Australia,AUS,Materials,3457
+AUS|ASX.AX,ASX.AX,Australia,AUS,Financials,3457
+AUS|GMG.AX,GMG.AX,Australia,AUS,Financials,3457
+AUS|NAB.AX,NAB.AX,Australia,AUS,Financials,3457
+AUS|FMG.AX,FMG.AX,Australia,AUS,Materials,3457
+AUS|MQG.AX,MQG.AX,Australia,AUS,Financials,3457
+AUS|CBA.AX,CBA.AX,Australia,AUS,Financials,3457
+AUS|TPG.AX,TPG.AX,Australia,AUS,Telecommunication Services,3457
+AUS|QBE.AX,QBE.AX,Australia,AUS,Financials,3457
+AUS|WBC.AX,WBC.AX,Australia,AUS,Financials,3457
+AUS|BHP.AX,BHP.AX,Australia,AUS,Materials,3457
+AUS|IAG.AX,IAG.AX,Australia,AUS,Financials,3457
+BEL|AGS.BR,AGS.BR,Belgium,BEL,Financials,3457
+BEL|AED.BR,AED.BR,Belgium,BEL,Financials,3457
+BEL|ECONB.BR,ECONB.BR,Belgium,BEL,Information Technology,3457
+BEL|FAGR.BR,FAGR.BR,Belgium,BEL,Health Care,3457
+BEL|COLR.BR,COLR.BR,Belgium,BEL,Consumer Staples,3457
+BEL|GBLB.BR,GBLB.BR,Belgium,BEL,Financials,3457
+BEL|VAN.BR,VAN.BR,Belgium,BEL,Consumer Discretionary,3457
+BEL|KBCA.BR,KBCA.BR,Belgium,BEL,Financials,3457
+BEL|ELI.BR,ELI.BR,Belgium,BEL,Utilities,3457
+BEL|MONT.BR,MONT.BR,Belgium,BEL,Financials,3457
+BEL|IBAB.BR,IBAB.BR,Belgium,BEL,Health Care,3457
+BEL|TESB.BR,TESB.BR,Belgium,BEL,Materials,3457
+BEL|WDP.BR,WDP.BR,Belgium,BEL,Financials,3457
+BEL|MELE.BR,MELE.BR,Belgium,BEL,Information Technology,3457
+BEL|RET.BR,RET.BR,Belgium,BEL,Financials,3457
+BEL|KIN.BR,KIN.BR,Belgium,BEL,Telecommunication Services,3457
+BEL|CFEB.BR,CFEB.BR,Belgium,BEL,Industrials,3457
+BEL|OBEL.BR,OBEL.BR,Belgium,BEL,Telecommunication Services,3457
+BEL|KBC.BR,KBC.BR,Belgium,BEL,Financials,3457
+BEL|GIMB.BR,GIMB.BR,Belgium,BEL,Financials,3457
+BEL|UMI.BR,UMI.BR,Belgium,BEL,Materials,3457
+BEL|BAR.BR,BAR.BR,Belgium,BEL,Information Technology,3457
+BEL|PROX.BR,PROX.BR,Belgium,BEL,Telecommunication Services,3457
+BEL|SOF.BR,SOF.BR,Belgium,BEL,Financials,3457
+BEL|EURN.BR,EURN.BR,Belgium,BEL,Energy,3457
+BEL|AGFB.BR,AGFB.BR,Belgium,BEL,Health Care,3457
+BEL|ACKB.BR,ACKB.BR,Belgium,BEL,Financials,3457
+BEL|UCB.BR,UCB.BR,Belgium,BEL,Health Care,3457
+BEL|BEKB.BR,BEKB.BR,Belgium,BEL,Materials,3457
+BEL|SOLB.BR,SOLB.BR,Belgium,BEL,Materials,3457
+BEL|DIE.BR,DIE.BR,Belgium,BEL,Consumer Discretionary,3457
+CAN|EMA.TO,EMA.TO,Canada,CAN,Utilities,3457
+CAN|GIL.TO,GIL.TO,Canada,CAN,Consumer Discretionary,3457
+CAN|CSU.TO,CSU.TO,Canada,CAN,Information Technology,3457
+CAN|RY.TO,RY.TO,Canada,CAN,Financials,3457
+CAN|AEM.TO,AEM.TO,Canada,CAN,Materials,3457
+CAN|TRI.TO,TRI.TO,Canada,CAN,Industrials,3457
+CAN|TD.TO,TD.TO,Canada,CAN,Financials,3457
+CAN|WPM.TO,WPM.TO,Canada,CAN,Materials,3457
+CAN|X.TO,X.TO,Canada,CAN,Financials,3457
+CAN|CCO.TO,CCO.TO,Canada,CAN,Energy,3457
+CAN|CU.TO,CU.TO,Canada,CAN,Utilities,3457
+CAN|POW.TO,POW.TO,Canada,CAN,Financials,3457
+CAN|FTS.TO,FTS.TO,Canada,CAN,Utilities,3457
+CAN|FFH.TO,FFH.TO,Canada,CAN,Financials,3457
+CAN|SAP.TO,SAP.TO,Canada,CAN,Consumer Staples,3457
+CAN|BCE.TO,BCE.TO,Canada,CAN,Telecommunication Services,3457
+CAN|IMO.TO,IMO.TO,Canada,CAN,Energy,3457
+CAN|CVE.TO,CVE.TO,Canada,CAN,Energy,3457
+CAN|SU.TO,SU.TO,Canada,CAN,Energy,3457
+CAN|BMO.TO,BMO.TO,Canada,CAN,Financials,3457
+CAN|TRP.TO,TRP.TO,Canada,CAN,Energy,3457
+CAN|CP.TO,CP.TO,Canada,CAN,Industrials,3457
+CAN|SLF.TO,SLF.TO,Canada,CAN,Financials,3457
+CAN|CNQ.TO,CNQ.TO,Canada,CAN,Energy,3457
+CAN|IFC.TO,IFC.TO,Canada,CAN,Financials,3457
+CAN|ABX.TO,ABX.TO,Canada,CAN,Materials,3457
+CAN|IGM.TO,IGM.TO,Canada,CAN,Financials,3457
+CAN|TIH.TO,TIH.TO,Canada,CAN,Industrials,3457
+CAN|CM.TO,CM.TO,Canada,CAN,Financials,3457
+CAN|DOL.TO,DOL.TO,Canada,CAN,Consumer Discretionary,3457
+CAN|LUN.TO,LUN.TO,Canada,CAN,Materials,3457
+CAN|ALA.TO,ALA.TO,Canada,CAN,Utilities,3457
+CAN|ENB.TO,ENB.TO,Canada,CAN,Energy,3457
+CAN|CNR.TO,CNR.TO,Canada,CAN,Industrials,3457
+CAN|RBA.TO,RBA.TO,Canada,CAN,Industrials,3457
+CAN|WN.TO,WN.TO,Canada,CAN,Consumer Staples,3457
+CAN|GWO.TO,GWO.TO,Canada,CAN,Financials,3457
+CAN|FNV.TO,FNV.TO,Canada,CAN,Materials,3457
+CAN|IAG.TO,IAG.TO,Canada,CAN,Financials,3457
+CAN|MFC.TO,MFC.TO,Canada,CAN,Financials,3457
+CAN|MRU.TO,MRU.TO,Canada,CAN,Consumer Staples,3457
+CAN|CINF,CINF,Canada,CAN,Financials,3457
+CAN|MG.TO,MG.TO,Canada,CAN,Consumer Discretionary,3457
+CAN|T.TO,T.TO,Canada,CAN,Telecommunication Services,3457
+CAN|K.TO,K.TO,Canada,CAN,Materials,3457
+CAN|GIB-A.TO,GIB-A.TO,Canada,CAN,Information Technology,3457
+CAN|BNS.TO,BNS.TO,Canada,CAN,Financials,3457
+CAN|PAAS.TO,PAAS.TO,Canada,CAN,Materials,3457
+CAN|KEY.TO,KEY.TO,Canada,CAN,Energy,3457
+CAN|L.TO,L.TO,Canada,CAN,Consumer Staples,3457
+CAN|PPL.TO,PPL.TO,Canada,CAN,Energy,3457
+CAN|FM.TO,FM.TO,Canada,CAN,Materials,3457
+FIN|YIT.HE,YIT.HE,Finland,FIN,Consumer Discretionary,3456
+FIN|OUT1V.HE,OUT1V.HE,Finland,FIN,Materials,3456
+FIN|NOKIA.HE,NOKIA.HE,Finland,FIN,Information Technology,3456
+FIN|SANOMA.HE,SANOMA.HE,Finland,FIN,Telecommunication Services,3456
+FIN|FORTUM.HE,FORTUM.HE,Finland,FIN,Utilities,3456
+FIN|HUH1V.HE,HUH1V.HE,Finland,FIN,Materials,3456
+FIN|ORNBV.HE,ORNBV.HE,Finland,FIN,Health Care,3456
+FIN|TYRES.HE,TYRES.HE,Finland,FIN,Consumer Discretionary,3456
+FIN|FIA1S.HE,FIA1S.HE,Finland,FIN,Industrials,3456
+FIN|NESTE.HE,NESTE.HE,Finland,FIN,Energy,3456
+FIN|STERV.HE,STERV.HE,Finland,FIN,Materials,3456
+FIN|ELISA.HE,ELISA.HE,Finland,FIN,Telecommunication Services,3456
+FIN|KNEBV.HE,KNEBV.HE,Finland,FIN,Industrials,3456
+FIN|METSO.HE,METSO.HE,Finland,FIN,Industrials,3456
+FIN|TIETO.HE,TIETO.HE,Finland,FIN,Information Technology,3456
+FIN|METSB.HE,METSB.HE,Finland,FIN,Materials,3456
+FIN|KESKOB.HE,KESKOB.HE,Finland,FIN,Consumer Staples,3456
+FIN|KCR.HE,KCR.HE,Finland,FIN,Industrials,3456
+FIN|WRT1V.HE,WRT1V.HE,Finland,FIN,Industrials,3456
+FIN|KEMIRA.HE,KEMIRA.HE,Finland,FIN,Materials,3456
+FIN|UPM.HE,UPM.HE,Finland,FIN,Materials,3456
+FIN|SAMPO.HE,SAMPO.HE,Finland,FIN,Financials,3456
+FRA|PUB.PA,PUB.PA,France,FRA,Telecommunication Services,3457
+FRA|STM,STM,France,FRA,Information Technology,3457
+FRA|RNO.PA,RNO.PA,France,FRA,Consumer Discretionary,3457
+FRA|SW.PA,SW.PA,France,FRA,Consumer Discretionary,3457
+FRA|AIR.PA,AIR.PA,France,FRA,Industrials,3457
+FRA|RMS.PA,RMS.PA,France,FRA,Consumer Discretionary,3457
+FRA|SU.PA,SU.PA,France,FRA,Industrials,3457
+FRA|ORA.PA,ORA.PA,France,FRA,Telecommunication Services,3457
+FRA|KER.PA,KER.PA,France,FRA,Consumer Discretionary,3457
+FRA|MC.PA,MC.PA,France,FRA,Consumer Discretionary,3457
+FRA|COV.PA,COV.PA,France,FRA,Financials,3457
+FRA|BOL.PA,BOL.PA,France,FRA,Telecommunication Services,3457
+FRA|LR.PA,LR.PA,France,FRA,Industrials,3457
+FRA|AI.PA,AI.PA,France,FRA,Materials,3457
+FRA|SK.PA,SK.PA,France,FRA,Consumer Discretionary,3457
+FRA|BNP.PA,BNP.PA,France,FRA,Financials,3457
+FRA|EN.PA,EN.PA,France,FRA,Industrials,3457
+FRA|GET.PA,GET.PA,France,FRA,Industrials,3457
+FRA|RF.PA,RF.PA,France,FRA,Financials,3457
+FRA|BN.PA,BN.PA,France,FRA,Consumer Staples,3457
+FRA|BIM.PA,BIM.PA,France,FRA,Health Care,3457
+FRA|OR.PA,OR.PA,France,FRA,Consumer Staples,3457
+FRA|FGR.PA,FGR.PA,France,FRA,Industrials,3457
+FRA|MT.AS,MT.AS,France,FRA,Materials,3457
+FRA|EL.PA,EL.PA,France,FRA,Consumer Discretionary,3457
+FRA|GLE.PA,GLE.PA,France,FRA,Financials,3457
+FRA|HO.PA,HO.PA,France,FRA,Industrials,3457
+FRA|LI.PA,LI.PA,France,FRA,Financials,3457
+FRA|RI.PA,RI.PA,France,FRA,Consumer Staples,3457
+FRA|ADP.PA,ADP.PA,France,FRA,Industrials,3457
+FRA|IPN.PA,IPN.PA,France,FRA,Health Care,3457
+FRA|SESG.PA,SESG.PA,France,FRA,Telecommunication Services,3457
+FRA|SCR.PA,SCR.PA,France,FRA,Financials,3457
+FRA|ENGI.PA,ENGI.PA,France,FRA,Utilities,3457
+FRA|RCO.PA,RCO.PA,France,FRA,Consumer Staples,3457
+FRA|FR.PA,FR.PA,France,FRA,Consumer Discretionary,3457
+FRA|AM.PA,AM.PA,France,FRA,Industrials,3457
+FRA|SAF.PA,SAF.PA,France,FRA,Industrials,3457
+FRA|ERF.PA,ERF.PA,France,FRA,Health Care,3457
+FRA|AKE.PA,AKE.PA,France,FRA,Materials,3457
+FRA|VIE.PA,VIE.PA,France,FRA,Utilities,3457
+FRA|ALO.PA,ALO.PA,France,FRA,Industrials,3457
+FRA|SGO.PA,SGO.PA,France,FRA,Industrials,3457
+FRA|AC.PA,AC.PA,France,FRA,Consumer Discretionary,3457
+FRA|CA.PA,CA.PA,France,FRA,Consumer Staples,3457
+FRA|CAP.PA,CAP.PA,France,FRA,Information Technology,3457
+FRA|DG.PA,DG.PA,France,FRA,Industrials,3457
+FRA|DSY.PA,DSY.PA,France,FRA,Information Technology,3457
+FRA|MF.PA,MF.PA,France,FRA,Financials,3457
+FRA|GFC.PA,GFC.PA,France,FRA,Financials,3457
+FRA|BVI.PA,BVI.PA,France,FRA,Industrials,3457
+FRA|ACA.PA,ACA.PA,France,FRA,Financials,3457
+FRA|DIM.PA,DIM.PA,France,FRA,Health Care,3457
+FRA|TEP.PA,TEP.PA,France,FRA,Industrials,3457
+FRA|CS.PA,CS.PA,France,FRA,Financials,3457
+FRA|SAN.PA,SAN.PA,France,FRA,Health Care,3457
+DEU|DBK.DE,DBK.DE,Germany,DEU,Financials,3456
+DEU|MUV2.DE,MUV2.DE,Germany,DEU,Financials,3456
+DEU|G1A.DE,G1A.DE,Germany,DEU,Industrials,3456
+DEU|DB1.DE,DB1.DE,Germany,DEU,Financials,3456
+DEU|MTX.DE,MTX.DE,Germany,DEU,Industrials,3456
+DEU|RWE.DE,RWE.DE,Germany,DEU,Utilities,3456
+DEU|SIE.DE,SIE.DE,Germany,DEU,Industrials,3456
+DEU|CON.DE,CON.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|SY1.DE,SY1.DE,Germany,DEU,Materials,3456
+DEU|LHA.DE,LHA.DE,Germany,DEU,Industrials,3456
+DEU|HEN.DE,HEN.DE,Germany,DEU,Consumer Staples,3456
+DEU|FME.DE,FME.DE,Germany,DEU,Health Care,3456
+DEU|MRK.DE,MRK.DE,Germany,DEU,Health Care,3456
+DEU|PUM.DE,PUM.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|DTE.DE,DTE.DE,Germany,DEU,Telecommunication Services,3456
+DEU|EOAN.DE,EOAN.DE,Germany,DEU,Utilities,3456
+DEU|HEN3.DE,HEN3.DE,Germany,DEU,Consumer Staples,3456
+DEU|PAH3.DE,PAH3.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|NEM.DE,NEM.DE,Germany,DEU,Information Technology,3456
+DEU|MBG.DE,MBG.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|BC8.DE,BC8.DE,Germany,DEU,Information Technology,3456
+DEU|QIA.DE,QIA.DE,Germany,DEU,Health Care,3456
+DEU|VOW3.DE,VOW3.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|VOW.DE,VOW.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|BAS.DE,BAS.DE,Germany,DEU,Materials,3456
+DEU|HNR1.DE,HNR1.DE,Germany,DEU,Financials,3456
+DEU|IFX.DE,IFX.DE,Germany,DEU,Information Technology,3456
+DEU|UTDI.DE,UTDI.DE,Germany,DEU,Telecommunication Services,3456
+DEU|ALV.DE,ALV.DE,Germany,DEU,Financials,3456
+DEU|ADS.DE,ADS.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|BMW.DE,BMW.DE,Germany,DEU,Consumer Discretionary,3456
+DEU|CBK.DE,CBK.DE,Germany,DEU,Financials,3456
+DEU|FPE3.DE,FPE3.DE,Germany,DEU,Materials,3456
+DEU|AFX.DE,AFX.DE,Germany,DEU,Health Care,3456
+DEU|RAA.DE,RAA.DE,Germany,DEU,Industrials,3456
+DEU|LXS.DE,LXS.DE,Germany,DEU,Materials,3456
+DEU|BEI.DE,BEI.DE,Germany,DEU,Consumer Staples,3456
+DEU|SRT3.DE,SRT3.DE,Germany,DEU,Health Care,3456
+DEU|BAYN.DE,BAYN.DE,Germany,DEU,Health Care,3456
+DEU|HEI.DE,HEI.DE,Germany,DEU,Materials,3456
+DEU|SAP.DE,SAP.DE,Germany,DEU,Information Technology,3456
+DEU|FRE.DE,FRE.DE,Germany,DEU,Health Care,3456
+HKG|0019.HK,0019.HK,Hong Kong,HKG,Financials,3435
+HKG|MLCO,MLCO,Hong Kong,HKG,Consumer Discretionary,3457
+HKG|0669.HK,0669.HK,Hong Kong,HKG,Industrials,3435
+HKG|0002.HK,0002.HK,Hong Kong,HKG,Utilities,3435
+HKG|0001.HK,0001.HK,Hong Kong,HKG,Industrials,3435
+HKG|0027.HK,0027.HK,Hong Kong,HKG,Consumer Discretionary,3435
+HKG|1928.HK,1928.HK,Hong Kong,HKG,Consumer Discretionary,3435
+HKG|0016.HK,0016.HK,Hong Kong,HKG,Financials,3435
+HKG|0388.HK,0388.HK,Hong Kong,HKG,Financials,3435
+HKG|0868.HK,0868.HK,Hong Kong,HKG,Industrials,3435
+IRL|ICLR,ICLR,Ireland,IRL,Health Care,3457
+IRL|KRX.IR,KRX.IR,Ireland,IRL,Industrials,3457
+IRL|GFTU.L,GFTU.L,Ireland,IRL,Industrials,3457
+IRL|GL9.IR,GL9.IR,Ireland,IRL,Consumer Staples,3457
+IRL|BIRG.IR,BIRG.IR,Ireland,IRL,Financials,3457
+IRL|CRH,CRH,Ireland,IRL,Materials,3457
+IRL|KRZ.IR,KRZ.IR,Ireland,IRL,Consumer Staples,3457
+IRL|FLTR.L,FLTR.L,Ireland,IRL,Consumer Discretionary,3457
+ITA|G.MI,G.MI,Italy,ITA,Financials,3456
+ITA|ISP.MI,ISP.MI,Italy,ITA,Financials,3456
+ITA|TRN.MI,TRN.MI,Italy,ITA,Utilities,3456
+ITA|MB.MI,MB.MI,Italy,ITA,Financials,3456
+ITA|CPR.MI,CPR.MI,Italy,ITA,Consumer Staples,3456
+ITA|TIT.MI,TIT.MI,Italy,ITA,Telecommunication Services,3456
+ITA|SRG.MI,SRG.MI,Italy,ITA,Utilities,3456
+ITA|ENI.MI,ENI.MI,Italy,ITA,Energy,3456
+ITA|REC.MI,REC.MI,Italy,ITA,Health Care,3456
+ITA|PRY.MI,PRY.MI,Italy,ITA,Industrials,3456
+ITA|AMP.MI,AMP.MI,Italy,ITA,Health Care,3456
+ITA|DIA.MI,DIA.MI,Italy,ITA,Health Care,3456
+ITA|TEN.MI,TEN.MI,Italy,ITA,Energy,3456
+ITA|ENEL.MI,ENEL.MI,Italy,ITA,Utilities,3456
+ITA|UCG.MI,UCG.MI,Italy,ITA,Financials,3456
+JPN|6301.T,6301.T,Japan,JPN,Industrials,3419
+JPN|7974.T,7974.T,Japan,JPN,Telecommunication Services,3419
+JPN|8053.T,8053.T,Japan,JPN,Industrials,3419
+JPN|6857.T,6857.T,Japan,JPN,Information Technology,3419
+JPN|9433.T,9433.T,Japan,JPN,Telecommunication Services,3419
+JPN|6752.T,6752.T,Japan,JPN,Consumer Discretionary,3419
+JPN|6861.T,6861.T,Japan,JPN,Information Technology,3419
+JPN|6503.T,6503.T,Japan,JPN,Industrials,3419
+JPN|6367.T,6367.T,Japan,JPN,Industrials,3419
+JPN|5802.T,5802.T,Japan,JPN,Consumer Discretionary,3419
+JPN|8058.T,8058.T,Japan,JPN,Industrials,3419
+JPN|7203.T,7203.T,Japan,JPN,Consumer Discretionary,3419
+JPN|6971.T,6971.T,Japan,JPN,Information Technology,3419
+JPN|6146.T,6146.T,Japan,JPN,Information Technology,3419
+JPN|8591.T,8591.T,Japan,JPN,Financials,3419
+JPN|6762.T,6762.T,Japan,JPN,Information Technology,3419
+JPN|9983.T,9983.T,Japan,JPN,Consumer Discretionary,3419
+JPN|8725.T,8725.T,Japan,JPN,Financials,3419
+JPN|6758.T,6758.T,Japan,JPN,Consumer Discretionary,3419
+JPN|7741.T,7741.T,Japan,JPN,Health Care,3419
+JPN|8306.T,8306.T,Japan,JPN,Financials,3419
+JPN|4062.T,4062.T,Japan,JPN,Information Technology,3419
+JPN|7267.T,7267.T,Japan,JPN,Consumer Discretionary,3419
+JPN|8001.T,8001.T,Japan,JPN,Industrials,3419
+JPN|5108.T,5108.T,Japan,JPN,Consumer Discretionary,3419
+JPN|2802.T,2802.T,Japan,JPN,Consumer Staples,3419
+JPN|6273.T,6273.T,Japan,JPN,Industrials,3419
+JPN|8035.T,8035.T,Japan,JPN,Information Technology,3419
+JPN|8766.T,8766.T,Japan,JPN,Financials,3419
+JPN|6954.T,6954.T,Japan,JPN,Industrials,3419
+JPN|4063.T,4063.T,Japan,JPN,Materials,3419
+JPN|8002.T,8002.T,Japan,JPN,Industrials,3419
+JPN|8316.T,8316.T,Japan,JPN,Financials,3419
+JPN|4901.T,4901.T,Japan,JPN,Information Technology,3419
+JPN|3382.T,3382.T,Japan,JPN,Consumer Staples,3419
+JPN|2914.T,2914.T,Japan,JPN,Consumer Staples,3419
+JPN|6501.T,6501.T,Japan,JPN,Information Technology,3419
+JPN|4568.T,4568.T,Japan,JPN,Health Care,3419
+JPN|6902.T,6902.T,Japan,JPN,Consumer Discretionary,3419
+JPN|6702.T,6702.T,Japan,JPN,Information Technology,3419
+JPN|9984.T,9984.T,Japan,JPN,Telecommunication Services,3419
+JPN|6981.T,6981.T,Japan,JPN,Information Technology,3419
+JPN|8031.T,8031.T,Japan,JPN,Industrials,3419
+NLD|SLIGR.AS,SLIGR.AS,Netherlands,NLD,Consumer Staples,3457
+NLD|BRNL.AS,BRNL.AS,Netherlands,NLD,Industrials,3457
+NLD|HEIA.AS,HEIA.AS,Netherlands,NLD,Consumer Staples,3457
+NLD|ASM.AS,ASM.AS,Netherlands,NLD,Information Technology,3457
+NLD|KPN.AS,KPN.AS,Netherlands,NLD,Telecommunication Services,3457
+NLD|AKZA.AS,AKZA.AS,Netherlands,NLD,Materials,3457
+NLD|AD.AS,AD.AS,Netherlands,NLD,Consumer Staples,3457
+NLD|HEIO.AS,HEIO.AS,Netherlands,NLD,Consumer Staples,3457
+NLD|TOM2.AS,TOM2.AS,Netherlands,NLD,Consumer Discretionary,3457
+NLD|RAND.AS,RAND.AS,Netherlands,NLD,Industrials,3457
+NLD|SBMO.AS,SBMO.AS,Netherlands,NLD,Energy,3457
+NLD|WKL.AS,WKL.AS,Netherlands,NLD,Industrials,3457
+NLD|AALB.AS,AALB.AS,Netherlands,NLD,Industrials,3457
+NLD|PNL.AS,PNL.AS,Netherlands,NLD,Industrials,3457
+NLD|WHA.AS,WHA.AS,Netherlands,NLD,Financials,3457
+NLD|AMG.AS,AMG.AS,Netherlands,NLD,Materials,3457
+NLD|PHIA.AS,PHIA.AS,Netherlands,NLD,Health Care,3457
+NLD|ASML.AS,ASML.AS,Netherlands,NLD,Information Technology,3457
+NLD|ARCAD.AS,ARCAD.AS,Netherlands,NLD,Industrials,3457
+NLD|BESI.AS,BESI.AS,Netherlands,NLD,Information Technology,3457
+NLD|TWEKA.AS,TWEKA.AS,Netherlands,NLD,Industrials,3457
+NLD|VPK.AS,VPK.AS,Netherlands,NLD,Energy,3457
+NLD|CRBN.AS,CRBN.AS,Netherlands,NLD,Materials,3457
+NLD|NSI.AS,NSI.AS,Netherlands,NLD,Financials,3457
+NLD|AGN.AS,AGN.AS,Netherlands,NLD,Financials,3457
+NLD|BAMNB.AS,BAMNB.AS,Netherlands,NLD,Industrials,3457
+NLD|INGA.AS,INGA.AS,Netherlands,NLD,Financials,3457
+NLD|FUR.AS,FUR.AS,Netherlands,NLD,Energy,3457
+SGP|V03.SI,V03.SI,Singapore,SGP,Information Technology,3447
+SGP|C09.SI,C09.SI,Singapore,SGP,Financials,3447
+SGP|U11.SI,U11.SI,Singapore,SGP,Financials,3447
+SGP|D05.SI,D05.SI,Singapore,SGP,Financials,3447
+SGP|O39.SI,O39.SI,Singapore,SGP,Financials,3447
+ESP|SAN.MC,SAN.MC,Spain,ESP,Financials,3456
+ESP|FER.MC,FER.MC,Spain,ESP,Industrials,3456
+ESP|CABK.MC,CABK.MC,Spain,ESP,Financials,3456
+ESP|ELE.MC,ELE.MC,Spain,ESP,Utilities,3456
+ESP|ENG.MC,ENG.MC,Spain,ESP,Utilities,3456
+ESP|REP.MC,REP.MC,Spain,ESP,Energy,3456
+ESP|IBE.MC,IBE.MC,Spain,ESP,Utilities,3456
+ESP|TEF.MC,TEF.MC,Spain,ESP,Telecommunication Services,3456
+ESP|GRF.MC,GRF.MC,Spain,ESP,Health Care,3456
+ESP|BBVA.MC,BBVA.MC,Spain,ESP,Financials,3456
+ESP|ACS.MC,ACS.MC,Spain,ESP,Industrials,3456
+ESP|ITX.MC,ITX.MC,Spain,ESP,Consumer Discretionary,3456
+ESP|NTGY.MC,NTGY.MC,Spain,ESP,Utilities,3456
+SWE|HM-B.ST,HM-B.ST,Sweden,SWE,Consumer Discretionary,3455
+SWE|SAND.ST,SAND.ST,Sweden,SWE,Industrials,3455
+SWE|TELIA.ST,TELIA.ST,Sweden,SWE,Telecommunication Services,3455
+SWE|ALFA.ST,ALFA.ST,Sweden,SWE,Industrials,3455
+SWE|BOL.ST,BOL.ST,Sweden,SWE,Materials,3455
+SWE|SWED-A.ST,SWED-A.ST,Sweden,SWE,Financials,3455
+CHE|SLHN.SW,SLHN.SW,Switzerland,CHE,Financials,3452
+CHE|BAER.SW,BAER.SW,Switzerland,CHE,Financials,3452
+CHE|GIVN.SW,GIVN.SW,Switzerland,CHE,Materials,3452
+CHE|LISP.SW,LISP.SW,Switzerland,CHE,Consumer Staples,3452
+CHE|UBSG.SW,UBSG.SW,Switzerland,CHE,Financials,3452
+CHE|LOGN.SW,LOGN.SW,Switzerland,CHE,Information Technology,3452
+CHE|ZURN.SW,ZURN.SW,Switzerland,CHE,Financials,3452
+CHE|SCHN.SW,SCHN.SW,Switzerland,CHE,Industrials,3452
+CHE|NESN.SW,NESN.SW,Switzerland,CHE,Consumer Staples,3452
+CHE|SIKA.SW,SIKA.SW,Switzerland,CHE,Materials,3452
+CHE|NOVN.SW,NOVN.SW,Switzerland,CHE,Health Care,3452
+CHE|CFR.SW,CFR.SW,Switzerland,CHE,Consumer Discretionary,3452
+CHE|GEBN.SW,GEBN.SW,Switzerland,CHE,Industrials,3452
+CHE|BCVN.SW,BCVN.SW,Switzerland,CHE,Financials,3452
+CHE|SREN.SW,SREN.SW,Switzerland,CHE,Financials,3452
+CHE|STMN.SW,STMN.SW,Switzerland,CHE,Health Care,3452
+CHE|BARN.SW,BARN.SW,Switzerland,CHE,Consumer Staples,3452
+CHE|UHR.SW,UHR.SW,Switzerland,CHE,Consumer Discretionary,3452
+CHE|ABBN.SW,ABBN.SW,Switzerland,CHE,Industrials,3452
+CHE|EMSN.SW,EMSN.SW,Switzerland,CHE,Materials,3452
+CHE|SCHP.SW,SCHP.SW,Switzerland,CHE,Industrials,3452
+CHE|SCMN.SW,SCMN.SW,Switzerland,CHE,Telecommunication Services,3452
+CHE|LISN.SW,LISN.SW,Switzerland,CHE,Consumer Staples,3452
+CHE|CLN.SW,CLN.SW,Switzerland,CHE,Materials,3452
+CHE|KNIN.SW,KNIN.SW,Switzerland,CHE,Industrials,3452
+CHE|TEMN.SW,TEMN.SW,Switzerland,CHE,Information Technology,3452
+CHE|SOON.SW,SOON.SW,Switzerland,CHE,Health Care,3452
+CHE|SPSN.SW,SPSN.SW,Switzerland,CHE,Financials,3452
+CHE|PGHN.SW,PGHN.SW,Switzerland,CHE,Financials,3452
+CHE|LONN.SW,LONN.SW,Switzerland,CHE,Health Care,3452
+CHE|ADEN.SW,ADEN.SW,Switzerland,CHE,Industrials,3452
+CHE|SGSN.SW,SGSN.SW,Switzerland,CHE,Industrials,3452
+GBR|LSEG.L,LSEG.L,UK,GBR,Financials,3457
+GBR|STJ.L,STJ.L,UK,GBR,Financials,3457
+GBR|HSBA.L,HSBA.L,UK,GBR,Financials,3457
+GBR|DCC.L,DCC.L,UK,GBR,Industrials,3457
+GBR|PRU.L,PRU.L,UK,GBR,Financials,3457
+GBR|WPP.L,WPP.L,UK,GBR,Telecommunication Services,3457
+GBR|SGRO.L,SGRO.L,UK,GBR,Financials,3457
+GBR|MNDI.L,MNDI.L,UK,GBR,Materials,3457
+GBR|BRBY.L,BRBY.L,UK,GBR,Consumer Discretionary,3457
+GBR|BLND.L,BLND.L,UK,GBR,Financials,3457
+GBR|BARC.L,BARC.L,UK,GBR,Financials,3457
+GBR|ADM.L,ADM.L,UK,GBR,Financials,3457
+GBR|BHP.L,BHP.L,UK,GBR,Materials,3457
+GBR|RTO.L,RTO.L,UK,GBR,Industrials,3457
+GBR|III.L,III.L,UK,GBR,Financials,3457
+GBR|BNZL.L,BNZL.L,UK,GBR,Industrials,3457
+GBR|AAL.L,AAL.L,UK,GBR,Materials,3457
+GBR|TSCO.L,TSCO.L,UK,GBR,Consumer Staples,3457
+GBR|SGE.L,SGE.L,UK,GBR,Information Technology,3457
+GBR|LLOY.L,LLOY.L,UK,GBR,Financials,3457
+GBR|CRDA.L,CRDA.L,UK,GBR,Materials,3457
+GBR|MRO.L,MRO.L,UK,GBR,Industrials,3457
+GBR|SMIN.L,SMIN.L,UK,GBR,Industrials,3457
+GBR|LGEN.L,LGEN.L,UK,GBR,Financials,3457
+GBR|WTB.L,WTB.L,UK,GBR,Consumer Discretionary,3457
+GBR|RIO.L,RIO.L,UK,GBR,Materials,3457
+GBR|PSON.L,PSON.L,UK,GBR,Telecommunication Services,3457
+GBR|SDR.L,SDR.L,UK,GBR,Financials,3457
+GBR|SSE.L,SSE.L,UK,GBR,Utilities,3457
+GBR|NXT.L,NXT.L,UK,GBR,Consumer Discretionary,3457
+GBR|AZN.L,AZN.L,UK,GBR,Health Care,3457
+GBR|LAND.L,LAND.L,UK,GBR,Financials,3457
+GBR|HLMA.L,HLMA.L,UK,GBR,Information Technology,3457
+GBR|AV.L,AV.L,UK,GBR,Financials,3457
+GBR|BT-A.L,BT-A.L,UK,GBR,Telecommunication Services,3457
+GBR|ULVR.L,ULVR.L,UK,GBR,Consumer Staples,3457
+GBR|ABF.L,ABF.L,UK,GBR,Consumer Staples,3457
+GBR|KGF.L,KGF.L,UK,GBR,Consumer Discretionary,3457
+GBR|REL.L,REL.L,UK,GBR,Industrials,3457
+GBR|STAN.L,STAN.L,UK,GBR,Financials,3457
+GBR|ANTO.L,ANTO.L,UK,GBR,Materials,3457
+GBR|BATS.L,BATS.L,UK,GBR,Consumer Staples,3457
+GBR|NWG.L,NWG.L,UK,GBR,Financials,3457
+GBR|SBRY.L,SBRY.L,UK,GBR,Consumer Staples,3457
+GBR|FRES.L,FRES.L,UK,GBR,Materials,3457
+GBR|IMB.L,IMB.L,UK,GBR,Consumer Staples,3457
+GBR|DGE.L,DGE.L,UK,GBR,Consumer Staples,3457
+GBR|BA.L,BA.L,UK,GBR,Industrials,3457
+GBR|VOD.L,VOD.L,UK,GBR,Telecommunication Services,3457
+GBR|SPX.L,SPX.L,UK,GBR,Industrials,3457
+GBR|GSK.L,GSK.L,UK,GBR,Health Care,3457
+GBR|SVT.L,SVT.L,UK,GBR,Utilities,3457
+GBR|INF.L,INF.L,UK,GBR,Telecommunication Services,3457
+GBR|EXPN.L,EXPN.L,UK,GBR,Industrials,3457
+GBR|ITRK.L,ITRK.L,UK,GBR,Industrials,3457
+GBR|RKT.L,RKT.L,UK,GBR,Consumer Staples,3457
+USA|NVDA,NVDA,USA,USA,Information Technology,3457
+USA|V,V,USA,USA,Information Technology,3457
+USA|WMT,WMT,USA,USA,Consumer Staples,3457
+USA|STX,STX,USA,USA,Information Technology,3457
+USA|LIN,LIN,USA,USA,Materials,3457
+USA|AMD,AMD,USA,USA,Information Technology,3457
+USA|NFLX,NFLX,USA,USA,Telecommunication Services,3457
+USA|AAPL,AAPL,USA,USA,Information Technology,3457
+USA|KLAC,KLAC,USA,USA,Information Technology,3457
+USA|UNH,UNH,USA,USA,Health Care,3457
+USA|AXP,AXP,USA,USA,Financials,3457
+USA|CVX,CVX,USA,USA,Energy,3457
+USA|PG,PG,USA,USA,Consumer Staples,3457
+USA|GS,GS,USA,USA,Financials,3457
+USA|JPM,JPM,USA,USA,Financials,3457
+USA|INTC,INTC,USA,USA,Information Technology,3457
+USA|MA,MA,USA,USA,Information Technology,3457
+USA|RTX,RTX,USA,USA,Industrials,3457
+USA|AMAT,AMAT,USA,USA,Information Technology,3457
+USA|CSCO,CSCO,USA,USA,Information Technology,3457
+USA|LLY,LLY,USA,USA,Health Care,3457
+USA|MRK,MRK,USA,USA,Health Care,3457
+USA|TMO,TMO,USA,USA,Health Care,3457
+USA|BA,BA,USA,USA,Industrials,3457
+USA|BAC,BAC,USA,USA,Financials,3457
+USA|MCD,MCD,USA,USA,Consumer Discretionary,3457
+USA|KO,KO,USA,USA,Consumer Staples,3457
+USA|MU,MU,USA,USA,Information Technology,3457
+USA|LRCX,LRCX,USA,USA,Information Technology,3457
+USA|PM,PM,USA,USA,Consumer Staples,3457
+USA|GOOGL,GOOGL,USA,USA,Telecommunication Services,3457
+USA|AVGO,AVGO,USA,USA,Information Technology,3457
+USA|JNJ,JNJ,USA,USA,Health Care,3457
+USA|VZ,VZ,USA,USA,Telecommunication Services,3457
+USA|XOM,XOM,USA,USA,Energy,3457
+USA|MRVL,MRVL,USA,USA,Information Technology,3457
+USA|C,C,USA,USA,Financials,3457
+USA|CAT,CAT,USA,USA,Industrials,3457
+USA|PEP,PEP,USA,USA,Consumer Staples,3457
+USA|SCHW,SCHW,USA,USA,Financials,3457
+USA|IBM,IBM,USA,USA,Information Technology,3457
+USA|ORCL,ORCL,USA,USA,Information Technology,3457
+USA|COST,COST,USA,USA,Consumer Staples,3457
+USA|MSFT,MSFT,USA,USA,Information Technology,3457
+USA|TXN,TXN,USA,USA,Information Technology,3457
+USA|MS,MS,USA,USA,Financials,3457
+USA|AMGN,AMGN,USA,USA,Health Care,3457
+USA|TMUS,TMUS,USA,USA,Telecommunication Services,3457
+USA|WFC,WFC,USA,USA,Financials,3457
+USA|AMZN,AMZN,USA,USA,Consumer Discretionary,3457
+USA|HD,HD,USA,USA,Consumer Discretionary,3457
+USA|APH,APH,USA,USA,Information Technology,3457
+USA|GE,GE,USA,USA,Industrials,3457
+BRA|SANB11.SA,SANB11.SA,Brazil,BRA,Financials,3446
+BRA|TIMS3.SA,TIMS3.SA,Brazil,BRA,Telecommunication Services,3446
+BRA|EQTL3.SA,EQTL3.SA,Brazil,BRA,Utilities,3446
+BRA|B3SA3.SA,B3SA3.SA,Brazil,BRA,Financials,3445
+BRA|HYPE3.SA,HYPE3.SA,Brazil,BRA,Health Care,3446
+BRA|PETR4.SA,PETR4.SA,Brazil,BRA,Energy,3446
+BRA|BRAP4.SA,BRAP4.SA,Brazil,BRA,Materials,3446
+BRA|PETR3.SA,PETR3.SA,Brazil,BRA,Energy,3446
+BRA|BBDC3.SA,BBDC3.SA,Brazil,BRA,Financials,3446
+BRA|ABEV3.SA,ABEV3.SA,Brazil,BRA,Consumer Staples,3446
+BRA|TOTS3.SA,TOTS3.SA,Brazil,BRA,Information Technology,3446
+BRA|SBSP3.SA,SBSP3.SA,Brazil,BRA,Utilities,3446
+BRA|VALE3.SA,VALE3.SA,Brazil,BRA,Materials,3446
+BRA|CSNA3.SA,CSNA3.SA,Brazil,BRA,Materials,3446
+BRA|EGIE3.SA,EGIE3.SA,Brazil,BRA,Utilities,3446
+BRA|RENT3.SA,RENT3.SA,Brazil,BRA,Industrials,3446
+BRA|LREN3.SA,LREN3.SA,Brazil,BRA,Consumer Discretionary,3446
+BRA|RADL3.SA,RADL3.SA,Brazil,BRA,Consumer Staples,3446
+BRA|WEGE3.SA,WEGE3.SA,Brazil,BRA,Industrials,3446
+BRA|MULT3.SA,MULT3.SA,Brazil,BRA,Financials,3446
+BRA|ITUB4.SA,ITUB4.SA,Brazil,BRA,Financials,3446
+BRA|CSAN3.SA,CSAN3.SA,Brazil,BRA,Energy,3446
+BRA|CMIG4.SA,CMIG4.SA,Brazil,BRA,Utilities,3446
+BRA|ITSA4.SA,ITSA4.SA,Brazil,BRA,Financials,3446
+BRA|VIVT3.SA,VIVT3.SA,Brazil,BRA,Telecommunication Services,3446
+BRA|BBAS3.SA,BBAS3.SA,Brazil,BRA,Financials,3446
+BRA|CPFE3.SA,CPFE3.SA,Brazil,BRA,Utilities,3446
+BRA|ALPA4.SA,ALPA4.SA,Brazil,BRA,Consumer Discretionary,3446
+IND|BAJAJ-AUTO.BO,BAJAJ-AUTO.BO,India,IND,Consumer Discretionary,3448
+IND|DIVISLAB.NS,DIVISLAB.NS,India,IND,Health Care,3448
+IND|ABB.NS,ABB.NS,India,IND,Industrials,3448
+IND|NTPC.NS,NTPC.NS,India,IND,Utilities,3448
+IND|HINDUNILVR.NS,HINDUNILVR.NS,India,IND,Consumer Staples,3448
+IND|KOTAKBANK.NS,KOTAKBANK.NS,India,IND,Financials,3448
+IND|BAJFINANCE.NS,BAJFINANCE.NS,India,IND,Financials,3448
+IND|ADANIPOWER.NS,ADANIPOWER.NS,India,IND,Utilities,3448
+IND|NESTLEIND.NS,NESTLEIND.NS,India,IND,Consumer Staples,3448
+IND|ONGC.NS,ONGC.NS,India,IND,Energy,3448
+IND|ADANIENT.NS,ADANIENT.NS,India,IND,Industrials,3448
+IND|PIDILITIND.NS,PIDILITIND.NS,India,IND,Materials,3448
+IND|TCS.NS,TCS.NS,India,IND,Information Technology,3448
+IND|IOC.NS,IOC.NS,India,IND,Energy,3448
+IND|RELIANCE.NS,RELIANCE.NS,India,IND,Energy,3448
+IND|MARUTI.NS,MARUTI.NS,India,IND,Consumer Discretionary,3448
+IND|BHARTIARTL.NS,BHARTIARTL.NS,India,IND,Telecommunication Services,3448
+IND|EICHERMOT.NS,EICHERMOT.NS,India,IND,Consumer Discretionary,3448
+IND|M&M.NS,M&M.NS,India,IND,Consumer Discretionary,3448
+IND|BPCL.NS,BPCL.NS,India,IND,Energy,3448
+IND|JSWSTEEL.NS,JSWSTEEL.NS,India,IND,Materials,3448
+IND|CUMMINSIND.NS,CUMMINSIND.NS,India,IND,Industrials,3448
+IND|DLF.NS,DLF.NS,India,IND,Financials,3448
+IND|GRASIM.NS,GRASIM.NS,India,IND,Materials,3448
+IND|BEL.NS,BEL.NS,India,IND,Industrials,3448
+IND|TVSMOTOR.NS,TVSMOTOR.NS,India,IND,Consumer Discretionary,3448
+IND|TATASTEEL.NS,TATASTEEL.NS,India,IND,Materials,3448
+IND|BAJAJFINSV.NS,BAJAJFINSV.NS,India,IND,Financials,3448
+IND|ICICIBANK.NS,ICICIBANK.NS,India,IND,Financials,3448
+IND|ADANIPORTS.NS,ADANIPORTS.NS,India,IND,Industrials,3448
+IND|SBIN.NS,SBIN.NS,India,IND,Financials,3448
+IND|ULTRACEMCO.NS,ULTRACEMCO.NS,India,IND,Materials,3448
+IND|CGPOWER.NS,CGPOWER.NS,India,IND,Industrials,3448
+IND|MOTHERSON.NS,MOTHERSON.NS,India,IND,Consumer Discretionary,3448
+IND|SUNPHARMA.NS,SUNPHARMA.NS,India,IND,Health Care,3448
+IND|CHOLAFIN.NS,CHOLAFIN.NS,India,IND,Financials,3448
+IND|HDFCBANK.NS,HDFCBANK.NS,India,IND,Financials,3448
+IND|TRENT.NS,TRENT.NS,India,IND,Consumer Discretionary,3448
+IND|HCLTECH.NS,HCLTECH.NS,India,IND,Information Technology,3448
+IND|HINDALCO.NS,HINDALCO.NS,India,IND,Materials,3448
+IND|POWERGRID.NS,POWERGRID.NS,India,IND,Utilities,3448
+IND|SHRIRAMFIN.NS,SHRIRAMFIN.NS,India,IND,Financials,3448
+IND|ITC.NS,ITC.NS,India,IND,Consumer Staples,3448
+IND|SIEMENS.NS,SIEMENS.NS,India,IND,Industrials,3448
+IND|TECHM.NS,TECHM.NS,India,IND,Information Technology,3448
+IND|WIPRO.NS,WIPRO.NS,India,IND,Information Technology,3448
+IND|TITAN.NS,TITAN.NS,India,IND,Consumer Discretionary,3448
+IND|TORNTPHARM.NS,TORNTPHARM.NS,India,IND,Health Care,3448
+IND|INFY.NS,INFY.NS,India,IND,Information Technology,3448
+IND|LT.NS,LT.NS,India,IND,Industrials,3448
+IND|ASIANPAINT.NS,ASIANPAINT.NS,India,IND,Materials,3448
+IND|AXISBANK.NS,AXISBANK.NS,India,IND,Financials,3448
+MEX|ASURB.MX,ASURB.MX,Mexico,MEX,Industrials,3455
+MEX|CEMEXCPO.MX,CEMEXCPO.MX,Mexico,MEX,Materials,3455
+MEX|BOLSAA.MX,BOLSAA.MX,Mexico,MEX,Financials,3455
+MEX|BIMBOA.MX,BIMBOA.MX,Mexico,MEX,Consumer Staples,3455
+MEX|GCARSOA1.MX,GCARSOA1.MX,Mexico,MEX,Industrials,3455
+MEX|TLEVISACPO.MX,TLEVISACPO.MX,Mexico,MEX,Telecommunication Services,3455
+MEX|GMEXICOB.MX,GMEXICOB.MX,Mexico,MEX,Materials,3455
+MEX|KIMBERA.MX,KIMBERA.MX,Mexico,MEX,Consumer Staples,3455
+MEX|OMAB.MX,OMAB.MX,Mexico,MEX,Industrials,3455
+MEX|GAPB.MX,GAPB.MX,Mexico,MEX,Industrials,3455
+MEX|GFINBURO.MX,GFINBURO.MX,Mexico,MEX,Financials,3455
+MEX|GFNORTEO.MX,GFNORTEO.MX,Mexico,MEX,Financials,3455
+MEX|FEMSAUBD.MX,FEMSAUBD.MX,Mexico,MEX,Consumer Staples,3455
+MEX|GRUMAB.MX,GRUMAB.MX,Mexico,MEX,Consumer Staples,3455
+MEX|LABB.MX,LABB.MX,Mexico,MEX,Health Care,3455
+MEX|MEGACPO.MX,MEGACPO.MX,Mexico,MEX,Telecommunication Services,3455

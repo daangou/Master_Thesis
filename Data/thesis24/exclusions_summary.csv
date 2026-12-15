@@ -1,0 +1,23 @@
+country,coverage,halt_run,penny_price,stale,twin,total
+Australia,7,2,0,10,0,19
+Belgium,4,0,0,1,0,5
+Brazil,6,0,0,6,0,12
+Canada,7,0,0,1,0,8
+Finland,10,0,0,5,0,15
+France,3,1,0,0,0,4
+Germany,15,1,0,0,0,16
+Hong Kong,7,2,0,14,0,23
+India,8,0,0,0,0,8
+Ireland,4,0,0,5,0,9
+Israel,59,0,0,0,0,59
+Italy,7,0,0,1,0,8
+Japan,5,2,0,10,0,17
+Mexico,17,1,0,4,0,22
+Netherlands,17,0,1,1,0,19
+New Zealand,5,0,0,13,0,18
+Singapore,1,1,0,12,0,14
+Spain,2,1,0,1,0,4
+Sweden,5,5,1,5,0,16
+Switzerland,1,0,0,1,1,3
+UK,3,1,0,0,0,4
+USA,5,1,0,0,1,7

@@ -1,0 +1,25 @@
+raw_ticker,name,sector,yf_ticker,market_cap,mktcap_rank,sector_rk
+VOLV B,VOLVO CLASS B,Industrials,0HTP.IL,763051835392.0,1,Industrials
+SAND,SANDVIK,Industrials,SAND.ST,463746491045.42816,2,Industrials
+SWED A,SWEDBANK,Financials,SWED-A.ST,436450769027.39,3,Financials
+EQT,EQT,Financials,EQT.ST,404381552606.0,4,Financials
+HM B,HENNES & MAURITZ,Consumer Discretionary,HM-B.ST,285910414580.7876,5,Consumer Discretionary
+INDU A,INDUSTRIVARDEN A,Financials,0MHU.IL,250510131200.0,6,Financials
+ALFA,ALFA LAVAL,Industrials,ALFA.ST,233694708591.9745,7,Industrials
+TELIA,TELIA COMPANY,Communication,TELIA.ST,170771507534.39453,8,Telecommunication Services
+BOL,BOLIDEN,Materials,BOL.ST,144650471315.63074,9,Materials
+EVO,EVOLUTION GAMING GROUP,Consumer Discretionary,EVO.ST,138392526282.55334,10,Consumer Discretionary
+SKF B,SKF B,Industrials,0NWX.IL,129651433472.0,11,Industrials
+SKA B,SKANSKA B,Industrials,0HBT.IL,121824288768.0,12,Industrials
+TEL2 B,TELE2 B,Communication,0QE6.IL,113550991360.0,13,Telecommunication Services
+SECU B,SECURITAS B,Industrials,0IAH.IL,83916972032.0,14,Industrials
+NDA SE,NORDEA BANK,Financials,NDA-FI.HE,59675145062.11664,15,Financials
+ELUX B,ELECTROLUX B,Consumer Discretionary,0MDT.IL,8728150016.0,16,Consumer Discretionary
+HUSQ B,HUSQVARNA,Consumer Discretionary,HRZA.F,2098788098.22,17,Consumer Discretionary
+ERIC B,ERICSSON B,Information Technology,ERCA.SG,,18,Information Technology
+INVE B,INVESTOR B,Financials,OGBCX,,19,Financials
+ASSA B,ASSA ABLOY B,Industrials,SSASSAB.FGI,,20,Industrials
+HEXA B,HEXAGON B,Information Technology,0GRX.L,,21,Information Technology
+SEB A,SKANDINAVISKA ENSKILDA BANKEN,Financials,SEBCS.XD,,22,Financials
+EPI A,EPIROC CLASS A,Industrials,0YSU.L,,23,Industrials
+EPI B,EPIROC CLASS B,Industrials,0YSV.L,,24,Industrials

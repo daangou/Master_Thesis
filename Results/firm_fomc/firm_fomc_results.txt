@@ -1,0 +1,26 @@
+PRIMARY: 110 events x 17 markets, 26684 stock-events
+corr(w, N) = +0.379; corr(N, s) = -0.011
+          b      se       t   p_two  p_one_neg
+S_w -0.0660  0.0209 -3.1600  0.0020     0.0010
+S_N -0.0294  0.0242 -1.2144  0.2272     0.1136
+S_s -0.0400  0.0307 -1.3041  0.1950     0.0975
+w    0.0266  0.0256  1.0406  0.3003     0.8498
+N    0.0463  0.0240  1.9286  0.0564     0.9718
+s    0.0365  0.0312  1.1731  0.2433     0.8784
+
+P1 network rewiring (200 draws) ...
+  observed b2 -0.0294; placebo mean +0.0000, 5th pct -0.0316; share of placebo <= observed 0.065
+
+P2 random non-event days (200 draws) ...
+  observed b2 -0.0294; placebo mean +0.0015, 5th pct -0.0443; share of placebo <= observed 0.100
+
+HF1 DECISION: NOT SUPPORTED (b2 = -0.0294, one-sided p = 0.1136, P1 share 0.065, P2 share 0.100)
+
+ROBUSTNESS (row S_N: b, se, one-sided p)
+  primary                                    b2 -0.0294 se 0.0242 p1 0.1136 | b1(S_w) -0.0660 (p 0.002)
+  two-way cluster event + country            b2 -0.0294 se 0.0298 p1 0.1634 | b1(S_w) -0.0660 (p 0.040)
+  wild cluster bootstrap over events         one-sided p 0.1162
+  Jarocinski-Karadi pure monetary shock      b2 -0.0309 se 0.0226 p1 0.0874 | b1(S_w) -0.0773 (p 0.000)
+  excluding March 2020                       b2 -0.0325 se 0.0293 p1 0.1352 | b1(S_w) -0.0719 (p 0.003)
+  unweighted neighbour exposure              b2 -0.0345 se 0.0302 p1 0.1279 | b1(S_w) -0.0668 (p 0.002)
+  sector x event FE                          b2 +0.0263 se 0.0235 p1 0.8678 | b1(S_w) -0.0170 (p 0.278)
